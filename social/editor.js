@@ -1,5 +1,5 @@
 // Alba+ Social media editor (prototype). Geen backend: alles draait in de browser.
-import { TEMPLATES, FORMATS, PALETTES, SUN_STYLES, defaultText, render, loadFonts } from './templates.js?v=0.8';
+import { TEMPLATES, FORMATS, PALETTES, SUN_STYLES, defaultText, render, loadFonts } from './templates.js?v=0.9';
 
 const BASE = '../';
 const STORE = 'alba-social-v2';

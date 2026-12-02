@@ -511,7 +511,7 @@
 
         <h3 class="social-sub">Losse posts</h3>
         <div class="social-previews">
-          <figure><canvas data-template="ingredient" width="1080" height="1350" aria-label="Voorbeeld van het template Ingrediënt"></canvas><figcaption><h3>Ingrediënt</h3><p>Eén ingrediënt met dosis en de toegelaten claims.</p></figcaption></figure>
+          <figure><canvas data-template="ingredient" width="1080" height="1350" aria-label="Voorbeeld van het template Ingrediënt"></canvas><figcaption><h3>Ingrediënt</h3><p>Eén ingrediënt met dosis en wat het doet.</p></figcaption></figure>
           <figure><canvas data-template="product" width="1080" height="1350" aria-label="Voorbeeld van het template Product"></canvas><figcaption><h3>Product</h3><p>Packshot met wanneer, waarvoor en wat erin zit.</p></figcaption></figure>
           <figure><canvas data-template="hero" width="1080" height="1350" aria-label="Voorbeeld van het template Beeld + titel"></canvas><figcaption><h3>Beeld + titel</h3><p>Een sterke foto met een titel, zonder kleurvlak.</p></figcaption></figure>
         </div>
@@ -636,7 +636,7 @@
 </script>
 <script type="module">
   // Voorbeelden van de social templates, getekend met dezelfde code als de editor
-  import { render, loadFonts, defaultText, TEMPLATES } from './social/templates.js?v=0.8';
+  import { render, loadFonts, defaultText, TEMPLATES } from './social/templates.js?v=0.9';
   const img = src => Object.assign(new Image(), { src });
   const logo = { night: img('assets/logo/alba-logo-nightwatch.svg'), white: img('assets/logo/alba-logo-wit.svg') };
   const photos = Object.fromEntries(Object.entries(TEMPLATES).filter(([, t]) => t.photo).map(([k, t]) => [k, img(t.defaultPhoto)]));

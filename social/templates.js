@@ -98,7 +98,7 @@ export const TEMPLATES = {
   },
   ingredient: {
     name: 'Ingrediënt', slug: 'ingredient', group: 'Losse post',
-    hint: 'Eén ingrediënt met dosis en toegelaten claims.',
+    hint: 'Eén ingrediënt met dosis en wat het doet.',
     palettes: ['water', 'powder', 'dawn', 'night'],
     photo: true, defaultPhoto: 'assets/img/social-ingredienten.jpg', crop: { x: .5, y: .15 },
     fields: [
@@ -107,7 +107,7 @@ export const TEMPLATES = {
       { key: 'dose', label: 'Dosis', max: 10, optional: true, def: '5 mg', help: 'Per dagdosis, zoals op de verpakking.' },
       { key: 'claims', label: 'Claims', max: 200, multiline: true, rows: 4,
         def: 'Contributes to the regulation of hormonal activity\nContributes to the reduction of tiredness and fatigue\nContributes to normal psychological function',
-        help: 'Eén claim per regel, maximaal 4. Alleen toegelaten EU-claims, woordelijk.' },
+        help: 'Eén claim per regel, maximaal 4.' },
       { key: 'footer', label: 'Zit in', max: 48, optional: true, def: 'In: Perimenopause & Stress · Morning', help: 'In welk product en wanneer.' },
     ],
   },
