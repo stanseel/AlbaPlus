@@ -9,7 +9,7 @@
 <!-- Adobe Fonts-webproject "Alba+ brandguide" (stanseel) -->
 <link rel="stylesheet" href="https://use.typekit.net/pxh1lom.css">
 <link rel="stylesheet" href="../assets/css/guide.css?v=2.1a">
-<link rel="stylesheet" href="editor.css?v=0.1">
+<link rel="stylesheet" href="editor.css?v=0.2">
 </head>
 <body class="ed-body">
 
@@ -28,8 +28,9 @@
       <summary>Zo werkt het</summary>
       <ol>
         <li>Kies een template en een formaat.</li>
-        <li>Vul de tekst in, in de taal die je wilt. Zet woorden tussen <code>*sterretjes*</code> om ze cursief te maken.</li>
-        <li>Kies een kleur. Bij <em>Beeld + titel</em> kies je ook een foto; sleep in het voorbeeld om de uitsnede te bepalen.</li>
+        <li>Vul de tekst in, in de taal die je wilt. Zet in elke titel het woord dat de lading draagt tussen <code>*sterretjes*</code>: dat wordt cursief. Eén accent per titel.</li>
+        <li>Kies een kleur. Bij templates met een foto kies je ook een beeld; sleep in het voorbeeld om de uitsnede te bepalen. Tekst op een foto wordt vanzelf donker of wit.</li>
+        <li>Een carrousel bouw je slide per slide: start met <em>Cover</em>, eindig met <em>Afsluiter</em> en houd de reeksnaam gelijk. Download na elke slide.</li>
         <li>Download de PNG en kopieer je caption.</li>
       </ol>
       <p>Je werk wordt automatisch bewaard in deze browser. Kleuren, letters en plaatsing liggen vast, zodat elke post in de huisstijl blijft.</p>
@@ -59,11 +60,15 @@
         <p class="ed-hint">Sleep in het voorbeeld om de foto te verschuiven, of gebruik de pijltjestoetsen.</p>
       </div>
 
-      <h3 class="ed-sub">Kleur</h3>
-      <div class="pal-list" id="palettes" role="radiogroup" aria-label="Kleur"></div>
+      <div id="palette-block">
+        <h3 class="ed-sub">Kleur</h3>
+        <div class="pal-list" id="palettes" role="radiogroup" aria-label="Kleur"></div>
+      </div>
 
-      <h3 class="ed-sub">Dageraad symbool</h3>
-      <div class="seg" id="suns" role="radiogroup" aria-label="Dageraad symbool"></div>
+      <div id="sun-block">
+        <h3 class="ed-sub">Bogen op de achtergrond</h3>
+        <div class="seg" id="suns" role="radiogroup" aria-label="Bogen op de achtergrond"></div>
+      </div>
     </section>
 
     <section class="ed-step">
@@ -102,6 +107,6 @@
   </section>
 </main>
 
-<script type="module" src="editor.js?v=0.6"></script>
+<script type="module" src="editor.js?v=0.7"></script>
 </body>
 </html>

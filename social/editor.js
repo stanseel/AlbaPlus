@@ -1,9 +1,10 @@
 // Alba+ Social media editor (prototype). Geen backend: alles draait in de browser.
-import { TEMPLATES, FORMATS, PALETTES, SUN_STYLES, defaultText, render, loadFonts } from './templates.js?v=0.6';
+import { TEMPLATES, FORMATS, PALETTES, SUN_STYLES, defaultText, render, loadFonts } from './templates.js?v=0.7';
 
 const BASE = '../';
-const STORE = 'alba-social-v1';
+const STORE = 'alba-social-v2';
 const LIBRARY = [
+  'social-lach-handen.jpg', 'social-slaap-pouch.jpg', 'social-focus-hand.jpg',
   'beeldtaal-lach-liggend.jpg', 'hero-ogen-hr.jpg', 'beeldtaal-lach.jpg', 'beeldtaal-koelkast.jpg',
   'beeldtaal-dekbed.jpg', 'identiteit-wandelaar.jpg', 'dageraad-ingredienten.jpg', 'dageraad-inkt.jpg',
   'evidence-pipet.jpg', 'sfeer-etalage.jpg', 'sfeer-collage.jpg', 'textuur-water.jpg', 'textuur-steen.jpg',
@@ -18,14 +19,21 @@ const canvas = $('preview'), ctx = canvas.getContext('2d');
 
 function freshState() {
   const text = {}, palette = {};
-  for (const k of Object.keys(TEMPLATES)) { text[k] = defaultText(k); palette[k] = TEMPLATES[k].palettes[0]; }
-  return { v: 1, template: 'quote', format: 'feed', sun: 'line', palette, text,
-           photo: { src: TEMPLATES.photo.defaultPhoto, x: .5, y: .5, zoom: 1 }, caption: '' };
+  const photos = {};
+  for (const k of Object.keys(TEMPLATES)) {
+    text[k] = defaultText(k); palette[k] = TEMPLATES[k].palettes[0];
+    if (TEMPLATES[k].photo) photos[k] = freshPhoto(k, TEMPLATES[k].defaultPhoto);
+  }
+  return { v: 2, template: 'cover', format: 'feed', sun: 'line', palette, text, photos, caption: '' };
+}
+function freshPhoto(k, src) {
+  const c = TEMPLATES[k].crop || {};
+  return { src, x: c.x ?? .5, y: c.y ?? .5, zoom: 1 };
 }
 
 function normalise(raw) {
   const s = freshState();
-  if (!raw || raw.v !== 1) return s;
+  if (!raw || raw.v !== 2) return s;
   if (TEMPLATES[raw.template]) s.template = raw.template;
   if (FORMATS[raw.format]) s.format = raw.format;
   if (SUN_STYLES[raw.sun]) s.sun = raw.sun;
@@ -36,10 +44,12 @@ function normalise(raw) {
       if (typeof v === 'string') s.text[k][f.key] = v.slice(0, f.max);
     }
   }
-  const p = raw.photo || {};
-  if (typeof p.src === 'string' && (p.src.startsWith('data:image/') || LIBRARY.includes(p.src))) s.photo.src = p.src;
-  for (const k of ['x', 'y']) if (Number.isFinite(p[k])) s.photo[k] = clamp(p[k], 0, 1);
-  if (Number.isFinite(p.zoom)) s.photo.zoom = clamp(p.zoom, 1, 3);
+  for (const k of Object.keys(s.photos)) {
+    const p = raw.photos?.[k] || {}, d = s.photos[k];
+    if (typeof p.src === 'string' && (p.src.startsWith('data:image/') || LIBRARY.includes(p.src))) d.src = p.src;
+    for (const c of ['x', 'y']) if (Number.isFinite(p[c])) d[c] = clamp(p[c], 0, 1);
+    if (Number.isFinite(p.zoom)) d.zoom = clamp(p.zoom, 1, 3);
+  }
   if (typeof raw.caption === 'string') s.caption = raw.caption.slice(0, 2200);
   return s;
 }
@@ -62,6 +72,7 @@ function save() {
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const tpl = () => TEMPLATES[state.template];
 const fmt = () => FORMATS[state.format];
+const photo = () => state.photos[state.template];
 
 /* ---------- Beelden ---------- */
 
@@ -86,9 +97,9 @@ function schedule() { cancelAnimationFrame(frame); frame = requestAnimationFrame
 
 function designState() {
   return { template: state.template, format: state.format, palette: state.palette[state.template], sun: state.sun,
-           text: state.text[state.template], photo: state.photo };
+           text: state.text[state.template], photo: photo() };
 }
-function designAssets() { return { logo, photo: tpl().photo ? loadImage(state.photo.src) : null }; }
+function designAssets() { return { logo, photo: tpl().photo ? loadImage(photo().src) : null }; }
 
 function paint() {
   const f = fmt();
@@ -156,10 +167,12 @@ function radio(container, items, current, onPick) {
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 function buildTemplates() {
+  let group = null;
   radio($('templates'), Object.entries(TEMPLATES).map(([k, t]) => {
     const p = PALETTES[t.palettes[0]];
+    const head = t.group !== group ? (group = t.group) : null;
     return [k, `<i style="background:${p.bg}"></i><span><strong>${esc(t.name)}</strong><small>${esc(t.hint)}</small></span>`,
-            b => b.classList.add('tpl')];
+            b => { b.classList.add('tpl'); if (head) b.dataset.group = t.group; }];
   }), state.template, k => { state.template = k; changed(true); });
 }
 
@@ -188,7 +201,7 @@ function buildFields() {
     wrap.innerHTML = `<label for="${id}">${esc(f.label)}${f.optional ? ' <em>(optioneel)</em>' : ''}</label>`;
     const input = document.createElement(f.multiline ? 'textarea' : 'input');
     input.className = 'field'; input.id = id; input.maxLength = f.max; input.value = values[f.key] ?? '';
-    if (f.multiline) input.rows = 2; else input.type = 'text';
+    if (f.multiline) input.rows = f.rows || 2; else input.type = 'text';
     if (f.def) input.placeholder = f.def.replace(/\*/g, '');
     input.setAttribute('aria-describedby', id + '-help');
     const meta = document.createElement('div');
@@ -215,17 +228,20 @@ function buildLibrary() {
   }));
 }
 function markLibrary() {
-  document.querySelectorAll('#library button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.src === state.photo.src)));
+  document.querySelectorAll('#library button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.src === photo()?.src)));
 }
 
 function setPhoto(src) {
-  state.photo = { src, x: .5, y: .5, zoom: 1 };
+  state.photos[state.template] = freshPhoto(state.template, src);
   changed();
 }
 
 function syncPhotoControls() {
   $('photo-block').hidden = !tpl().photo;
-  $('zoom').value = Math.round(state.photo.zoom * 100);
+  $('palette-block').hidden = tpl().palettes.length < 2;
+  $('sun-block').hidden = !tpl().sun;
+  if (!tpl().photo) return;
+  $('zoom').value = Math.round(photo().zoom * 100);
   $('zoom-out').textContent = $('zoom').value + '%';
   markLibrary();
 }
@@ -251,13 +267,14 @@ function changed(rebuild = false) {
 
 /* ---------- Foto: uitsnede ---------- */
 
-$('zoom').addEventListener('input', e => { state.photo.zoom = e.target.value / 100; $('zoom-out').textContent = e.target.value + '%'; save(); schedule(); });
-$('reset-crop').addEventListener('click', () => { Object.assign(state.photo, { x: .5, y: .5, zoom: 1 }); changed(); });
+$('zoom').addEventListener('input', e => { photo().zoom = e.target.value / 100; $('zoom-out').textContent = e.target.value + '%'; save(); schedule(); });
+$('reset-crop').addEventListener('click', () => { const c = tpl().crop || {}; Object.assign(photo(), { x: c.x ?? .5, y: c.y ?? .5, zoom: 1 }); changed(); });
 
 function nudge(dxCanvas, dyCanvas) {
   const p = lastInfo.photo; if (!p) return;
-  if (p.dw > p.area.w) state.photo.x = clamp(state.photo.x - dxCanvas / (p.dw - p.area.w), 0, 1);
-  if (p.dh > p.area.h) state.photo.y = clamp(state.photo.y - dyCanvas / (p.dh - p.area.h), 0, 1);
+  const ph = photo();
+  if (p.dw > p.area.w) ph.x = clamp(ph.x - dxCanvas / (p.dw - p.area.w), 0, 1);
+  if (p.dh > p.area.h) ph.y = clamp(ph.y - dyCanvas / (p.dh - p.area.h), 0, 1);
   save(); schedule();
 }
 
@@ -333,7 +350,7 @@ $('open').addEventListener('change', async e => {
   if (!file) return;
   try {
     const raw = JSON.parse(await file.text());
-    if (raw?.v !== 1) throw new Error('versie');
+    if (raw?.v !== 2) throw new Error('versie');
     state = normalise(raw); cap.value = state.caption; capCount();
     changed(true); notice('Ontwerp geopend.', 'info', 3000);
   } catch (err) {
