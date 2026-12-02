@@ -332,6 +332,10 @@ em.lk { font-style: italic; }
 .social-accent-demo { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(28px, 3.2vw, 44px); line-height: 1; margin-bottom: 14px; }
 .social-accent-demo em { font-style: italic; }
 .social-native-lead { font-size: 20px; line-height: 1.45; max-width: 62ch; margin-bottom: 10px; }
+.social-native { display: grid; grid-template-columns: minmax(220px, 340px) 1fr; gap: 40px; align-items: start; }
+.social-native-fig img { width: 100%; height: auto; display: block; }
+.social-native-fig figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.45; }
+@media (max-width: 767px) { .social-native { grid-template-columns: 1fr; } }
 .social-note { color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 62ch; }
 .social-accent .guide-list { max-width: 62ch; margin-top: 16px; }
 .social-accent p:last-child { color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 62ch; margin-top: 8px; }
