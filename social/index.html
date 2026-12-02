@@ -9,7 +9,7 @@
 <!-- Adobe Fonts-webproject "Alba+ brandguide" (stanseel) -->
 <link rel="stylesheet" href="https://use.typekit.net/pxh1lom.css">
 <link rel="stylesheet" href="../assets/css/guide.css?v=2.1a">
-<link rel="stylesheet" href="editor.css?v=0.2">
+<link rel="stylesheet" href="editor.css?v=0.3">
 </head>
 <body class="ed-body">
 
@@ -60,6 +60,21 @@
         <p class="ed-hint">Sleep in het voorbeeld om de foto te verschuiven, of gebruik de pijltjestoetsen.</p>
       </div>
 
+      <div id="title-block" hidden>
+        <h3 class="ed-sub">Titel</h3>
+        <label class="ed-range" for="tscale">Grootte <output id="tscale-out">100%</output></label>
+        <input type="range" id="tscale" min="50" max="180" step="1" value="100">
+        <div class="snap" role="group" aria-label="Titel snel plaatsen">
+          <button type="button" class="btn btn-secondary btn-sm" data-snap="tl">Linksboven</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-snap="tr">Rechtsboven</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-snap="c">Midden</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-snap="bl">Linksonder</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-snap="br">Rechtsonder</button>
+        </div>
+        <button type="button" class="btn btn-text btn-sm" id="reset-title">Titel herstellen</button>
+        <p class="ed-hint">Sleep de titel in het voorbeeld om hem te verplaatsen. Hij blijft altijd binnen de marges. Klik naast de titel om de foto te verschuiven.</p>
+      </div>
+
       <div id="palette-block">
         <h3 class="ed-sub">Kleur</h3>
         <div class="pal-list" id="palettes" role="radiogroup" aria-label="Kleur"></div>
@@ -107,6 +122,6 @@
   </section>
 </main>
 
-<script type="module" src="editor.js?v=0.7"></script>
+<script type="module" src="editor.js?v=0.8"></script>
 </body>
 </html>

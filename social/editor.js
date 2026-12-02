@@ -1,5 +1,5 @@
 // Alba+ Social media editor (prototype). Geen backend: alles draait in de browser.
-import { TEMPLATES, FORMATS, PALETTES, SUN_STYLES, defaultText, render, loadFonts } from './templates.js?v=0.7';
+import { TEMPLATES, FORMATS, PALETTES, SUN_STYLES, defaultText, render, loadFonts } from './templates.js?v=0.8';
 
 const BASE = '../';
 const STORE = 'alba-social-v2';
@@ -13,6 +13,7 @@ const LIBRARY = [
 ].map(f => 'assets/img/' + f);
 
 const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const canvas = $('preview'), ctx = canvas.getContext('2d');
 
 /* ---------- Status ---------- */
@@ -24,7 +25,11 @@ function freshState() {
     text[k] = defaultText(k); palette[k] = TEMPLATES[k].palettes[0];
     if (TEMPLATES[k].photo) photos[k] = freshPhoto(k, TEMPLATES[k].defaultPhoto);
   }
-  return { v: 2, template: 'cover', format: 'feed', sun: 'line', palette, text, photos, caption: '' };
+  const titles = Object.fromEntries(Object.keys(TEMPLATES).filter(k => TEMPLATES[k].movableTitle).map(k => [k, freshTitle()]));
+  return { v: 2, template: 'cover', format: 'feed', sun: 'line', palette, text, photos, titles, caption: '' };
+}
+function freshTitle() {
+  return { x: 0, y: 0, scale: 1 };
 }
 function freshPhoto(k, src) {
   const c = TEMPLATES[k].crop || {};
@@ -50,6 +55,11 @@ function normalise(raw) {
     for (const c of ['x', 'y']) if (Number.isFinite(p[c])) d[c] = clamp(p[c], 0, 1);
     if (Number.isFinite(p.zoom)) d.zoom = clamp(p.zoom, 1, 3);
   }
+  for (const k of Object.keys(s.titles)) {
+    const p = raw.titles?.[k] || {}, d = s.titles[k];
+    for (const c of ['x', 'y']) if (Number.isFinite(p[c])) d[c] = clamp(p[c], 0, 1);
+    if (Number.isFinite(p.scale)) d.scale = clamp(p.scale, .5, 1.8);
+  }
   if (typeof raw.caption === 'string') s.caption = raw.caption.slice(0, 2200);
   return s;
 }
@@ -69,7 +79,6 @@ function save() {
   }, 300);
 }
 
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const tpl = () => TEMPLATES[state.template];
 const fmt = () => FORMATS[state.format];
 const photo = () => state.photos[state.template];
@@ -97,7 +106,7 @@ function schedule() { cancelAnimationFrame(frame); frame = requestAnimationFrame
 
 function designState() {
   return { template: state.template, format: state.format, palette: state.palette[state.template], sun: state.sun,
-           text: state.text[state.template], photo: photo() };
+           text: state.text[state.template], photo: photo(), title: state.titles[state.template] };
 }
 function designAssets() { return { logo, photo: tpl().photo ? loadImage(photo().src) : null }; }
 
@@ -106,7 +115,7 @@ function paint() {
   if (canvas.width !== f.w || canvas.height !== f.h) { canvas.width = f.w; canvas.height = f.h; sizeCanvas(); }
   lastInfo = render(ctx, designState(), designAssets(), { guides: $('guides').checked });
   showWarnings(lastInfo.warnings);
-  canvas.classList.toggle('can-drag', !!lastInfo.photo);
+  canvas.classList.toggle('can-drag', !!(lastInfo.photo || lastInfo.title));
 }
 
 function sizeCanvas() {
@@ -240,6 +249,8 @@ function syncPhotoControls() {
   $('photo-block').hidden = !tpl().photo;
   $('palette-block').hidden = tpl().palettes.length < 2;
   $('sun-block').hidden = !tpl().sun;
+  $('title-block').hidden = !tpl().movableTitle;
+  if (tpl().movableTitle) { const v = Math.round(state.titles[state.template].scale * 100); $('tscale').value = v; $('tscale-out').textContent = v + '%'; }
   if (!tpl().photo) return;
   $('zoom').value = Math.round(photo().zoom * 100);
   $('zoom-out').textContent = $('zoom').value + '%';
@@ -278,18 +289,35 @@ function nudge(dxCanvas, dyCanvas) {
   save(); schedule();
 }
 
+function moveTitle(dx, dy) {
+  const t = lastInfo.title, d = state.titles[state.template]; if (!t || !d) return;
+  if (t.freeX > 0) d.x = clamp(d.x + dx / t.freeX, 0, 1);
+  if (t.freeY > 0) d.y = clamp(d.y + dy / t.freeY, 0, 1);
+  save(); schedule();
+}
+$('tscale').addEventListener('input', e => { state.titles[state.template].scale = e.target.value / 100; $('tscale-out').textContent = e.target.value + '%'; save(); schedule(); });
+$('reset-title').addEventListener('click', () => { state.titles[state.template] = freshTitle(); changed(); });
+const SNAP = { tl: [0, 0], tr: [1, 0], bl: [0, 1], br: [1, 1], c: [.5, .5] };
+document.querySelectorAll('[data-snap]').forEach(btn => btn.addEventListener('click', () => {
+  const [x, y] = SNAP[btn.dataset.snap]; Object.assign(state.titles[state.template], { x, y }); changed();
+}));
+
 let drag = null;
 canvas.addEventListener('pointerdown', e => {
-  const p = lastInfo.photo; if (!p) return;
   const r = canvas.getBoundingClientRect(), k = canvas.width / r.width;
-  const y = (e.clientY - r.top) * k;
-  if (y > p.area.h) return;
-  drag = { x: e.clientX, y: e.clientY, k };
+  const x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k;
+  const t = lastInfo.title, pad = 30;
+  // Op de titel geklikt: titel verplaatsen. Elders: de foto verschuiven.
+  const onTitle = t && x > t.x - pad && x < t.x + t.w + pad && y > t.y - pad && y < t.y + t.h + pad;
+  const p = lastInfo.photo;
+  if (!onTitle && (!p || y > p.area.h)) return;
+  drag = { x: e.clientX, y: e.clientY, k, title: onTitle };
   canvas.setPointerCapture(e.pointerId); canvas.classList.add('dragging');
 });
 canvas.addEventListener('pointermove', e => {
   if (!drag) return;
-  nudge((e.clientX - drag.x) * drag.k, (e.clientY - drag.y) * drag.k);
+  const dx = (e.clientX - drag.x) * drag.k, dy = (e.clientY - drag.y) * drag.k;
+  if (drag.title) moveTitle(dx, dy); else nudge(dx, dy);
   drag.x = e.clientX; drag.y = e.clientY;
 });
 const endDrag = () => { drag = null; canvas.classList.remove('dragging'); };

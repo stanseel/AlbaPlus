@@ -98,3 +98,6 @@
 .tpl[data-group] { position: relative; margin-top: 26px; }
 .tpl[data-group]::before { content: attr(data-group); position: absolute; top: -22px; left: 0; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .tpl-list .tpl:first-child { margin-top: 20px; }
+
+/* Titel vrij plaatsen (Beeld + titel) */
+.snap { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 6px; }

@@ -128,13 +128,14 @@ export const TEMPLATES = {
     ],
   },
   hero: {
+    movableTitle: true,
     name: 'Beeld + titel', slug: 'beeld-titel', group: 'Losse post',
     hint: 'Een sterke foto met een titel, zonder kleurvlak.',
     palettes: ['dawn'],
     photo: true, defaultPhoto: 'assets/img/social-focus-hand.jpg', crop: { x: .5, y: .5 },
     fields: [
       { key: 'label', label: 'Bovenschrift', max: 28, optional: true, def: 'Stress & brain fog', help: 'Productnaam of thema.' },
-      { key: 'title', label: 'Titel', max: 50, multiline: true, def: '*Focus,* in de palm van je hand', help: ITALIC + ' Kies een foto met een rustige zone linksboven.' },
+      { key: 'title', label: 'Titel', max: 50, multiline: true, def: '*Focus,* in de palm van je hand', help: ITALIC + ' Sleep de titel in het voorbeeld naar een rustige plek in de foto.' },
     ],
   },
 };
@@ -555,16 +556,27 @@ function product(ctx, s, a, fmt, pal, warn) {
   return info;
 }
 
-/* 8 · Beeld + titel: foto over de hele post, titel linksboven */
+/* 8 · Beeld + titel: foto over de hele post, titel vrij te plaatsen en te schalen
+   s.title = { x, y, scale }: x en y van 0 (links/boven) tot 1 (rechts/onder) binnen de marges. */
 function hero(ctx, s, a, fmt, pal, warn) {
   const { w: W, h: H } = fmt, b = frame(fmt), t = s.text;
   const info = drawPhoto(ctx, a.photo, s.photo, { x: 0, y: 0, w: W, h: H }, warn);
-  const ink = inkOn(ctx, b.x, b.top, b.w * .7, 380);
-  if (has(t.label)) { const f = eyebrow(ctx, t.label, b.w); draw(ctx, f, b.x, b.top, 'left', ink); if (f.overflow) warn('label'); }
-  const ti = fit(ctx, t.title, { font: LARKEN, max: fmt.story ? 116 : 104, min: 56, lh: 1, maxW: b.w * .72, maxH: fmt.story ? 520 : 400, upper: true });
+  const pos = { x: 0, y: 0, scale: 1, ...(s.title || {}) };
+  const sc = Math.min(1.8, Math.max(.5, pos.scale));
+  const base = fmt.story ? 116 : 104;
+  const ti = fit(ctx, t.title, { font: LARKEN, max: Math.round(base * sc), min: Math.round(40 * Math.min(1, sc)), lh: 1, maxW: b.w * Math.min(1, .72 * Math.max(1, sc)), maxH: (b.bottom - b.top) * .8, upper: true });
   if (ti.overflow) warn('title');
-  draw(ctx, ti, b.x, b.top + 80, 'left', ink);
-  return info;
+  const lb = has(t.label) ? eyebrow(ctx, t.label, b.w) : null;
+  if (lb?.overflow) warn('label');
+  const gap = lb ? Math.round(56 * Math.max(.7, sc)) : 0;
+  const bw = Math.max(ti.lines.length ? Math.max(...ti.lines.map(l => l.w)) : 0, lb ? lb.lines[0].w : 0);
+  const bh = (lb ? lb.h + gap : 0) + ti.h;
+  const freeX = Math.max(0, b.w - bw), freeY = Math.max(0, b.bottom - b.top - bh);
+  const x = b.x + freeX * Math.min(1, Math.max(0, pos.x)), y = b.top + freeY * Math.min(1, Math.max(0, pos.y));
+  const ink = inkOn(ctx, x, y, Math.max(40, bw), Math.max(40, bh));
+  if (lb) draw(ctx, lb, x, y, 'left', ink);
+  draw(ctx, ti, x, y + (lb ? lb.h + gap : 0), 'left', ink);
+  return { ...info, title: { x, y, w: bw, h: bh, freeX, freeY } };
 }
 
 const RENDERERS = { cover, explain, list, myth, closer, ingredient, product, hero };
@@ -586,7 +598,7 @@ function guides(ctx, fmt) {
 }
 
 /**
- * Tekent een ontwerp. state = { template, format, palette, sun, text, photo:{x,y,zoom} }
+ * Tekent een ontwerp. state = { template, format, palette, sun, text, photo:{x,y,zoom}, title:{x,y,scale} }
  * assets = { logo: { night: Image, white: Image }, photo: Image|null }
  * Geeft { warnings: [{type, field}], photo: {area, dw, dh} } terug.
  */
@@ -603,5 +615,5 @@ export function render(ctx, state, assets, opts = {}) {
   const info = RENDERERS[tpl](ctx, s, assets, fmt, pal, warn) || {};
   ctx.restore();
   if (opts.guides) guides(ctx, fmt);
-  return { warnings, photo: info.dw ? info : null };
+  return { warnings, photo: info.dw ? info : null, title: info.title || null };
 }

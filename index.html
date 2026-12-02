@@ -639,7 +639,7 @@
 </script>
 <script type="module">
   // Voorbeelden van de social templates, getekend met dezelfde code als de editor
-  import { render, loadFonts, defaultText, TEMPLATES } from './social/templates.js?v=0.7';
+  import { render, loadFonts, defaultText, TEMPLATES } from './social/templates.js?v=0.8';
   const img = src => Object.assign(new Image(), { src });
   const logo = { night: img('assets/logo/alba-logo-nightwatch.svg'), white: img('assets/logo/alba-logo-wit.svg') };
   const photos = Object.fromEntries(Object.entries(TEMPLATES).filter(([, t]) => t.photo).map(([k, t]) => [k, img(t.defaultPhoto)]));
