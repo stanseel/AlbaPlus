@@ -331,8 +331,12 @@ em.lk { font-style: italic; }
 .social-accent .eyebrow { margin-bottom: 16px; }
 .social-accent-demo { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(28px, 3.2vw, 44px); line-height: 1; margin-bottom: 14px; }
 .social-accent-demo em { font-style: italic; }
+.social-native-lead { font-size: 20px; line-height: 1.45; max-width: 62ch; margin-bottom: 10px; }
+.social-note { color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 62ch; }
+.social-accent .guide-list { max-width: 62ch; margin-top: 16px; }
 .social-accent p:last-child { color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 62ch; margin-top: 8px; }
 #social .rule-grid { grid-template-columns: repeat(3, 1fr); }
+#social .rule-grid + .social-accent { margin-top: 56px; }
 .social-previews canvas { width: 100%; height: auto; aspect-ratio: 4 / 5; background: var(--dawn-25); }
 .social-previews figcaption { margin-top: 12px; }
 .social-previews h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
