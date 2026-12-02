@@ -323,3 +323,11 @@ em.lk { font-style: italic; }
   .guide-sidebar { display: none; }
   .guide-layout { display: block; }
 }
+
+/* ---------- 11 Social media ---------- */
+.social-previews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.social-previews canvas { width: 100%; height: auto; aspect-ratio: 4 / 5; background: var(--dawn-25); }
+.social-previews figcaption { margin-top: 12px; }
+.social-previews h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+.social-previews p { color: var(--muted); font-size: 14px; line-height: 1.5; }
+@media (max-width: 767px) { .social-previews { grid-template-columns: 1fr; } }

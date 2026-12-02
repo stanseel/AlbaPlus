@@ -1,0 +1,359 @@
+// Alba+ Social media editor (prototype). Geen backend: alles draait in de browser.
+import { TEMPLATES, FORMATS, PALETTES, SUN_STYLES, defaultText, render, loadFonts } from './templates.js?v=0.6';
+
+const BASE = '../';
+const STORE = 'alba-social-v1';
+const LIBRARY = [
+  'beeldtaal-lach-liggend.jpg', 'hero-ogen-hr.jpg', 'beeldtaal-lach.jpg', 'beeldtaal-koelkast.jpg',
+  'beeldtaal-dekbed.jpg', 'identiteit-wandelaar.jpg', 'dageraad-ingredienten.jpg', 'dageraad-inkt.jpg',
+  'evidence-pipet.jpg', 'sfeer-etalage.jpg', 'sfeer-collage.jpg', 'textuur-water.jpg', 'textuur-steen.jpg',
+  'packaging-slaap-pouch.jpg', 'packaging-omega3.jpg', 'packaging-brainfog.jpg', 'packaging-slaap-patroon.jpg',
+  ...Array.from({ length: 9 }, (_, i) => `moodboard-${i + 1}.jpg`),
+].map(f => 'assets/img/' + f);
+
+const $ = id => document.getElementById(id);
+const canvas = $('preview'), ctx = canvas.getContext('2d');
+
+/* ---------- Status ---------- */
+
+function freshState() {
+  const text = {}, palette = {};
+  for (const k of Object.keys(TEMPLATES)) { text[k] = defaultText(k); palette[k] = TEMPLATES[k].palettes[0]; }
+  return { v: 1, template: 'quote', format: 'feed', sun: 'line', palette, text,
+           photo: { src: TEMPLATES.photo.defaultPhoto, x: .5, y: .5, zoom: 1 }, caption: '' };
+}
+
+function normalise(raw) {
+  const s = freshState();
+  if (!raw || raw.v !== 1) return s;
+  if (TEMPLATES[raw.template]) s.template = raw.template;
+  if (FORMATS[raw.format]) s.format = raw.format;
+  if (SUN_STYLES[raw.sun]) s.sun = raw.sun;
+  for (const k of Object.keys(TEMPLATES)) {
+    if (TEMPLATES[k].palettes.includes(raw.palette?.[k])) s.palette[k] = raw.palette[k];
+    for (const f of TEMPLATES[k].fields) {
+      const v = raw.text?.[k]?.[f.key];
+      if (typeof v === 'string') s.text[k][f.key] = v.slice(0, f.max);
+    }
+  }
+  const p = raw.photo || {};
+  if (typeof p.src === 'string' && (p.src.startsWith('data:image/') || LIBRARY.includes(p.src))) s.photo.src = p.src;
+  for (const k of ['x', 'y']) if (Number.isFinite(p[k])) s.photo[k] = clamp(p[k], 0, 1);
+  if (Number.isFinite(p.zoom)) s.photo.zoom = clamp(p.zoom, 1, 3);
+  if (typeof raw.caption === 'string') s.caption = raw.caption.slice(0, 2200);
+  return s;
+}
+
+let state;
+try { state = normalise(JSON.parse(localStorage.getItem(STORE))); } catch (e) { state = freshState(); }
+
+let saveTimer, storageWarned = false;
+function save() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try { localStorage.setItem(STORE, JSON.stringify(state)); storageWarned = false; }
+    catch (e) {
+      if (!storageWarned) notice('Je foto is te groot om automatisch te bewaren. Gebruik ‘Bewaren als bestand’ om je ontwerp niet te verliezen.', 'error', 8000);
+      storageWarned = true;
+    }
+  }, 300);
+}
+
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const tpl = () => TEMPLATES[state.template];
+const fmt = () => FORMATS[state.format];
+
+/* ---------- Beelden ---------- */
+
+const imgCache = new Map();
+function loadImage(src) {
+  if (!src) return null;
+  if (imgCache.has(src)) return imgCache.get(src);
+  const img = new Image();
+  img.decoding = 'async';
+  img.onload = schedule;
+  img.onerror = () => notice('Deze foto kon niet geladen worden.', 'error', 5000);
+  img.src = src.startsWith('data:') ? src : BASE + src;
+  imgCache.set(src, img);
+  return img;
+}
+const logo = { night: loadImage('assets/logo/alba-logo-nightwatch.svg'), white: loadImage('assets/logo/alba-logo-wit.svg') };
+
+/* ---------- Tekenen ---------- */
+
+let lastInfo = { warnings: [], photo: null }, frame = 0;
+function schedule() { cancelAnimationFrame(frame); frame = requestAnimationFrame(paint); }
+
+function designState() {
+  return { template: state.template, format: state.format, palette: state.palette[state.template], sun: state.sun,
+           text: state.text[state.template], photo: state.photo };
+}
+function designAssets() { return { logo, photo: tpl().photo ? loadImage(state.photo.src) : null }; }
+
+function paint() {
+  const f = fmt();
+  if (canvas.width !== f.w || canvas.height !== f.h) { canvas.width = f.w; canvas.height = f.h; sizeCanvas(); }
+  lastInfo = render(ctx, designState(), designAssets(), { guides: $('guides').checked });
+  showWarnings(lastInfo.warnings);
+  canvas.classList.toggle('can-drag', !!lastInfo.photo);
+}
+
+function sizeCanvas() {
+  const r = $('wrap').getBoundingClientRect();
+  const s = Math.min(r.width / canvas.width, r.height / canvas.height);
+  canvas.style.width = Math.floor(canvas.width * s) + 'px';
+  canvas.style.height = Math.floor(canvas.height * s) + 'px';
+}
+new ResizeObserver(sizeCanvas).observe($('wrap'));
+
+/* ---------- Meldingen ---------- */
+
+const fontNotice = { el: null };
+function notice(msg, kind = 'error', ms = 0) {
+  const el = document.createElement('p');
+  el.className = 'notice' + (kind === 'info' ? ' info' : '');
+  el.textContent = msg;
+  $('notices').append(el);
+  if (ms) setTimeout(() => el.remove(), ms);
+  return el;
+}
+
+const warnBox = document.createElement('div');
+$('notices').append(warnBox);
+function showWarnings(list) {
+  const labels = Object.fromEntries(tpl().fields.map(f => [f.key, f.label]));
+  const over = new Set(list.filter(w => w.type === 'overflow').map(w => w.field));
+  document.querySelectorAll('.ed-field').forEach(el => el.classList.toggle('is-over', over.has(el.dataset.key)));
+  const msgs = [...over].map(k => `‘${labels[k] || k}’ is te lang voor dit formaat. Kort de tekst in.`);
+  if (list.some(w => w.type === 'lowres')) msgs.push('Deze foto heeft te weinig pixels voor dit formaat en kan wazig worden. Zoom minder in of kies een grotere foto.');
+  if (list.some(w => w.type === 'nophoto')) msgs.push('Kies een foto voor dit template.');
+  warnBox.replaceChildren(...msgs.map(m => Object.assign(document.createElement('p'), { className: 'notice', textContent: m })));
+}
+
+/* ---------- Bediening ---------- */
+
+function radio(container, items, current, onPick) {
+  container.replaceChildren(...items.map(([value, html, extra]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role', 'radio');
+    b.setAttribute('aria-checked', String(value === current));
+    b.tabIndex = value === current ? 0 : -1;
+    b.innerHTML = html;
+    if (extra) extra(b);
+    b.addEventListener('click', () => onPick(value));
+    return b;
+  }));
+  // Pijltjestoetsen binnen een groep
+  container.onkeydown = e => {
+    const btns = [...container.children], i = btns.indexOf(document.activeElement);
+    if (i < 0 || !['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(e.key)) return;
+    e.preventDefault();
+    const n = btns[(i + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : btns.length - 1)) % btns.length];
+    n.click(); container.children[btns.indexOf(n)]?.focus();
+  };
+}
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function buildTemplates() {
+  radio($('templates'), Object.entries(TEMPLATES).map(([k, t]) => {
+    const p = PALETTES[t.palettes[0]];
+    return [k, `<i style="background:${p.bg}"></i><span><strong>${esc(t.name)}</strong><small>${esc(t.hint)}</small></span>`,
+            b => b.classList.add('tpl')];
+  }), state.template, k => { state.template = k; changed(true); });
+}
+
+function buildFormats() {
+  radio($('formats'), Object.entries(FORMATS).map(([k, f]) => [k, `${esc(f.label)}<small>${esc(f.sub)}</small>`]),
+        state.format, k => { state.format = k; changed(); });
+}
+
+function buildPalettes() {
+  radio($('palettes'), tpl().palettes.map(k => {
+    const p = PALETTES[k];
+    return [k, `<i style="background:${p.bg};color:${p.fg}">Aa</i>${esc(p.name)}`, b => b.classList.add('pal')];
+  }), state.palette[state.template], k => { state.palette[state.template] = k; changed(); });
+}
+
+function buildSuns() {
+  radio($('suns'), Object.entries(SUN_STYLES).map(([k, l]) => [k, esc(l)]), state.sun, k => { state.sun = k; changed(); });
+}
+
+function buildFields() {
+  const t = tpl(), values = state.text[state.template];
+  $('fields').replaceChildren(...t.fields.map(f => {
+    const id = `f-${state.template}-${f.key}`;
+    const wrap = document.createElement('div');
+    wrap.className = 'ed-field'; wrap.dataset.key = f.key;
+    wrap.innerHTML = `<label for="${id}">${esc(f.label)}${f.optional ? ' <em>(optioneel)</em>' : ''}</label>`;
+    const input = document.createElement(f.multiline ? 'textarea' : 'input');
+    input.className = 'field'; input.id = id; input.maxLength = f.max; input.value = values[f.key] ?? '';
+    if (f.multiline) input.rows = 2; else input.type = 'text';
+    if (f.def) input.placeholder = f.def.replace(/\*/g, '');
+    input.setAttribute('aria-describedby', id + '-help');
+    const meta = document.createElement('div');
+    meta.className = 'ed-meta';
+    meta.innerHTML = `<span class="ed-hint" id="${id}-help">${esc(f.help || '')}${f.optional ? ' Laat leeg om weg te laten.' : ''}</span><span class="count"></span>`;
+    const over = Object.assign(document.createElement('p'), { className: 'over-msg', textContent: 'Te lang voor dit formaat: de tekst past niet meer. Kort in.' });
+    const count = meta.querySelector('.count');
+    const upd = () => { count.textContent = `${input.value.length} / ${f.max}`; count.classList.toggle('near', input.value.length >= f.max * .9); };
+    input.addEventListener('input', () => { values[f.key] = input.value; upd(); changed(); });
+    upd();
+    wrap.append(input, meta, over);
+    return wrap;
+  }));
+}
+
+function buildLibrary() {
+  $('library').replaceChildren(...LIBRARY.map(src => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.src = src;
+    b.setAttribute('aria-label', 'Foto ' + src.split('/').pop().replace('.jpg', '').replace(/-/g, ' '));
+    b.innerHTML = `<img src="${BASE + src}" alt="" loading="lazy">`;
+    b.addEventListener('click', () => setPhoto(src));
+    return b;
+  }));
+}
+function markLibrary() {
+  document.querySelectorAll('#library button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.src === state.photo.src)));
+}
+
+function setPhoto(src) {
+  state.photo = { src, x: .5, y: .5, zoom: 1 };
+  changed();
+}
+
+function syncPhotoControls() {
+  $('photo-block').hidden = !tpl().photo;
+  $('zoom').value = Math.round(state.photo.zoom * 100);
+  $('zoom-out').textContent = $('zoom').value + '%';
+  markLibrary();
+}
+
+function fileName(ext) {
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  const date = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  return ext === 'png' ? `alba_${tpl().slug}_${state.format}_${date}.png` : `alba_ontwerp_${tpl().slug}_${date}.json`;
+}
+
+function changed(rebuild = false) {
+  if (rebuild) { buildFields(); buildPalettes(); }
+  buildTemplates(); buildFormats(); buildSuns();
+  if (!rebuild) buildPalettes();
+  syncPhotoControls();
+  $('stage-label').textContent = `${tpl().name} · ${fmt().label} · ${fmt().w} × ${fmt().h} px`;
+  $('filename').textContent = 'Bestandsnaam: ' + fileName('png');
+  save(); schedule();
+}
+
+// Opnieuw opbouwen zonder de focus te verliezen in tekstvelden: radio-groepen bouwen we opnieuw,
+// tekstvelden alleen bij een ander template.
+
+/* ---------- Foto: uitsnede ---------- */
+
+$('zoom').addEventListener('input', e => { state.photo.zoom = e.target.value / 100; $('zoom-out').textContent = e.target.value + '%'; save(); schedule(); });
+$('reset-crop').addEventListener('click', () => { Object.assign(state.photo, { x: .5, y: .5, zoom: 1 }); changed(); });
+
+function nudge(dxCanvas, dyCanvas) {
+  const p = lastInfo.photo; if (!p) return;
+  if (p.dw > p.area.w) state.photo.x = clamp(state.photo.x - dxCanvas / (p.dw - p.area.w), 0, 1);
+  if (p.dh > p.area.h) state.photo.y = clamp(state.photo.y - dyCanvas / (p.dh - p.area.h), 0, 1);
+  save(); schedule();
+}
+
+let drag = null;
+canvas.addEventListener('pointerdown', e => {
+  const p = lastInfo.photo; if (!p) return;
+  const r = canvas.getBoundingClientRect(), k = canvas.width / r.width;
+  const y = (e.clientY - r.top) * k;
+  if (y > p.area.h) return;
+  drag = { x: e.clientX, y: e.clientY, k };
+  canvas.setPointerCapture(e.pointerId); canvas.classList.add('dragging');
+});
+canvas.addEventListener('pointermove', e => {
+  if (!drag) return;
+  nudge((e.clientX - drag.x) * drag.k, (e.clientY - drag.y) * drag.k);
+  drag.x = e.clientX; drag.y = e.clientY;
+});
+const endDrag = () => { drag = null; canvas.classList.remove('dragging'); };
+canvas.addEventListener('pointerup', endDrag);
+canvas.addEventListener('pointercancel', endDrag);
+canvas.addEventListener('keydown', e => {
+  const step = e.shiftKey ? 60 : 15;
+  const d = { ArrowLeft: [step, 0], ArrowRight: [-step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] }[e.key];
+  if (d && lastInfo.photo) { e.preventDefault(); nudge(...d); }
+});
+
+// Eigen foto: verkleinen tot max. 2400 px zodat hij in de browser bewaard kan worden.
+$('upload').addEventListener('change', async e => {
+  const file = e.target.files[0]; e.target.value = '';
+  if (!file) return;
+  try {
+    const bmp = await createImageBitmap(file);
+    const s = Math.min(1, 2400 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    setPhoto(c.toDataURL('image/jpeg', .9));
+  } catch (err) {
+    notice('Dit bestand kan niet als foto geopend worden. Gebruik een JPG of PNG.', 'error', 6000);
+  }
+});
+
+/* ---------- Download, caption, bewaren ---------- */
+
+function download(blob, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+$('download').addEventListener('click', () => {
+  const f = fmt(), c = document.createElement('canvas');
+  c.width = f.w; c.height = f.h;
+  render(c.getContext('2d'), designState(), designAssets(), { guides: false });
+  c.toBlob(b => download(b, fileName('png')), 'image/png');
+});
+
+const cap = $('caption');
+cap.value = state.caption;
+const capCount = () => { $('caption-count').textContent = `${cap.value.length} / 2200`; };
+cap.addEventListener('input', () => { state.caption = cap.value; capCount(); save(); });
+capCount();
+$('copy-caption').addEventListener('click', async e => {
+  try { await navigator.clipboard.writeText(cap.value); e.target.textContent = 'Gekopieerd ✓'; }
+  catch (err) { cap.select(); e.target.textContent = 'Selecteer en kopieer'; }
+  setTimeout(() => { e.target.textContent = 'Caption kopiëren'; }, 1600);
+});
+
+$('save').addEventListener('click', () => download(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }), fileName('json')));
+$('open').addEventListener('change', async e => {
+  const file = e.target.files[0]; e.target.value = '';
+  if (!file) return;
+  try {
+    const raw = JSON.parse(await file.text());
+    if (raw?.v !== 1) throw new Error('versie');
+    state = normalise(raw); cap.value = state.caption; capCount();
+    changed(true); notice('Ontwerp geopend.', 'info', 3000);
+  } catch (err) {
+    notice('Dit bestand is geen Alba+ ontwerp.', 'error', 6000);
+  }
+});
+$('new').addEventListener('click', () => {
+  if (!confirm('Opnieuw beginnen? Je huidige ontwerp en caption worden gewist.')) return;
+  state = freshState(); cap.value = ''; capCount(); changed(true);
+});
+
+$('guides').addEventListener('change', schedule);
+
+/* ---------- Start ---------- */
+
+buildLibrary();
+changed(true);
+loadFonts().then(f => {
+  if (!f.larken || !f.degular) {
+    fontNotice.el = notice('Larken of Degular kon niet geladen worden, dus het voorbeeld gebruikt een vervangletter. Download nog niet en open de editor via de online gids.');
+  }
+  schedule();
+});

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alba+ Social media editor</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml">
+<!-- Adobe Fonts-webproject "Alba+ brandguide" (stanseel) -->
+<link rel="stylesheet" href="https://use.typekit.net/pxh1lom.css">
+<link rel="stylesheet" href="../assets/css/guide.css?v=2.1a">
+<link rel="stylesheet" href="editor.css?v=0.1">
+</head>
+<body class="ed-body">
+
+<header class="ed-header">
+  <a href="../index.html#social" class="ed-brand" aria-label="Terug naar de huisstijlgids">
+    <img src="../assets/logo/alba-logo-nightwatch.svg" alt="alba+" width="88" height="33">
+    <span class="eyebrow">Social media editor</span>
+  </a>
+  <span class="wip">Prototype</span>
+  <a class="link-arrow" href="../index.html#social">Naar de huisstijlgids</a>
+</header>
+
+<main class="ed">
+  <aside class="ed-panel" aria-label="Instellingen">
+    <details class="ed-help">
+      <summary>Zo werkt het</summary>
+      <ol>
+        <li>Kies een template en een formaat.</li>
+        <li>Vul de tekst in, in de taal die je wilt. Zet woorden tussen <code>*sterretjes*</code> om ze cursief te maken.</li>
+        <li>Kies een kleur. Bij <em>Beeld + titel</em> kies je ook een foto; sleep in het voorbeeld om de uitsnede te bepalen.</li>
+        <li>Download de PNG en kopieer je caption.</li>
+      </ol>
+      <p>Je werk wordt automatisch bewaard in deze browser. Kleuren, letters en plaatsing liggen vast, zodat elke post in de huisstijl blijft.</p>
+    </details>
+
+    <section class="ed-step">
+      <h2><span>1</span>Kies een template</h2>
+      <div class="tpl-list" id="templates" role="radiogroup" aria-label="Template"></div>
+      <h3 class="ed-sub">Formaat</h3>
+      <div class="seg" id="formats" role="radiogroup" aria-label="Formaat"></div>
+    </section>
+
+    <section class="ed-step">
+      <h2><span>2</span>Vul in</h2>
+      <div id="fields"></div>
+
+      <div id="photo-block" hidden>
+        <h3 class="ed-sub">Foto</h3>
+        <div class="lib" id="library" aria-label="Beeldbank"></div>
+        <div class="photo-tools">
+          <label class="btn btn-secondary btn-sm" for="upload">Eigen foto opladen</label>
+          <input type="file" id="upload" accept="image/*" class="sr-only">
+          <button type="button" class="btn btn-text btn-sm" id="reset-crop">Uitsnede herstellen</button>
+        </div>
+        <label class="ed-range" for="zoom">Inzoomen <output id="zoom-out">100%</output></label>
+        <input type="range" id="zoom" min="100" max="300" step="1" value="100">
+        <p class="ed-hint">Sleep in het voorbeeld om de foto te verschuiven, of gebruik de pijltjestoetsen.</p>
+      </div>
+
+      <h3 class="ed-sub">Kleur</h3>
+      <div class="pal-list" id="palettes" role="radiogroup" aria-label="Kleur"></div>
+
+      <h3 class="ed-sub">Dageraad symbool</h3>
+      <div class="seg" id="suns" role="radiogroup" aria-label="Dageraad symbool"></div>
+    </section>
+
+    <section class="ed-step">
+      <h2><span>3</span>Download</h2>
+      <button type="button" class="btn btn-primary ed-download" id="download">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></g></svg>
+        Download PNG
+      </button>
+      <p class="ed-hint" id="filename"></p>
+
+      <h3 class="ed-sub"><label for="caption">Caption</label></h3>
+      <textarea class="field ed-textarea" id="caption" rows="5" maxlength="2200" placeholder="Schrijf hier je caption en hashtags."></textarea>
+      <div class="ed-meta"><span class="ed-hint">Instagram toont de eerste ±125 tekens zonder ‘meer’.</span><span class="count" id="caption-count">0 / 2200</span></div>
+      <button type="button" class="btn btn-secondary btn-sm" id="copy-caption">Caption kopiëren</button>
+
+      <h3 class="ed-sub">Ontwerp</h3>
+      <div class="photo-tools">
+        <button type="button" class="btn btn-secondary btn-sm" id="save">Bewaren als bestand</button>
+        <label class="btn btn-secondary btn-sm" for="open">Bestand openen</label>
+        <input type="file" id="open" accept=".json,application/json" class="sr-only">
+        <button type="button" class="btn btn-text btn-sm" id="new">Opnieuw beginnen</button>
+      </div>
+      <p class="ed-hint">Een bewaard bestand kun je doorsturen ter goedkeuring of later verder bewerken.</p>
+    </section>
+  </aside>
+
+  <section class="ed-stage" aria-label="Voorbeeld">
+    <div class="ed-toolbar">
+      <span id="stage-label" class="eyebrow"></span>
+      <label class="check"><input type="checkbox" id="guides"> Toon marges en veilige zones</label>
+    </div>
+    <div class="ed-notices" id="notices" aria-live="polite"></div>
+    <div class="ed-canvas-wrap" id="wrap">
+      <canvas id="preview" width="1080" height="1350" tabindex="0" aria-label="Voorbeeld van de post"></canvas>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="editor.js?v=0.6"></script>
+</body>
+</html>
