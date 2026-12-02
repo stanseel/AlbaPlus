@@ -100,7 +100,7 @@ export const TEMPLATES = {
     name: 'Ingrediënt', slug: 'ingredient', group: 'Losse post',
     hint: 'Eén ingrediënt met dosis en toegelaten claims.',
     palettes: ['water', 'powder', 'dawn', 'night'],
-    photo: true, defaultPhoto: 'assets/img/dageraad-ingredienten.jpg', crop: { x: .5, y: 0 },
+    photo: true, defaultPhoto: 'assets/img/social-ingredienten.jpg', crop: { x: .5, y: .15 },
     fields: [
       { key: 'label', label: 'Bovenschrift', max: 24, optional: true, def: 'Key ingredient', help: 'Boven de naam.' },
       { key: 'name', label: 'Ingrediënt', max: 22, def: 'Vitamin B6', help: 'Naam van het ingrediënt.' },

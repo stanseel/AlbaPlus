@@ -4,7 +4,7 @@ import { TEMPLATES, FORMATS, PALETTES, SUN_STYLES, defaultText, render, loadFont
 const BASE = '../';
 const STORE = 'alba-social-v2';
 const LIBRARY = [
-  'social-lach-handen.jpg', 'social-slaap-pouch.jpg', 'social-focus-hand.jpg',
+  'social-lach-handen.jpg', 'social-ingredienten.jpg', 'social-slaap-pouch.jpg', 'social-focus-hand.jpg',
   'beeldtaal-lach-liggend.jpg', 'hero-ogen-hr.jpg', 'beeldtaal-lach.jpg', 'beeldtaal-koelkast.jpg',
   'beeldtaal-dekbed.jpg', 'identiteit-wandelaar.jpg', 'dageraad-ingredienten.jpg', 'dageraad-inkt.jpg',
   'evidence-pipet.jpg', 'sfeer-etalage.jpg', 'sfeer-collage.jpg', 'textuur-water.jpg', 'textuur-steen.jpg',
