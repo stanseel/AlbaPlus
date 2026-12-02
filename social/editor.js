@@ -1,5 +1,5 @@
 // Alba+ Social media editor (prototype). Geen backend: alles draait in de browser.
-import { TEMPLATES, FORMATS, PALETTES, SUN_STYLES, defaultText, render, loadFonts } from './templates.js?v=0.9';
+import { TEMPLATES, FORMATS, PALETTES, SUN_STYLES, defaultText, render, loadFonts } from './templates.js?v=1.0';
 
 const BASE = '../';
 const STORE = 'alba-social-v2';
@@ -26,10 +26,10 @@ function freshState() {
     if (TEMPLATES[k].photo) photos[k] = freshPhoto(k, TEMPLATES[k].defaultPhoto);
   }
   const titles = Object.fromEntries(Object.keys(TEMPLATES).filter(k => TEMPLATES[k].movableTitle).map(k => [k, freshTitle()]));
-  return { v: 2, template: 'cover', format: 'feed', sun: 'line', palette, text, photos, titles, caption: '' };
+  return { v: 2, template: 'cover', format: 'feed', sun: 'line', palette, text, photos, titles };
 }
 function freshTitle() {
-  return { x: 0, y: 0, scale: 1 };
+  return { x: 0, y: 0, scale: 1, lx: null, ly: null };
 }
 function freshPhoto(k, src) {
   const c = TEMPLATES[k].crop || {};
@@ -53,14 +53,14 @@ function normalise(raw) {
     const p = raw.photos?.[k] || {}, d = s.photos[k];
     if (typeof p.src === 'string' && (p.src.startsWith('data:image/') || LIBRARY.includes(p.src))) d.src = p.src;
     for (const c of ['x', 'y']) if (Number.isFinite(p[c])) d[c] = clamp(p[c], 0, 1);
-    if (Number.isFinite(p.zoom)) d.zoom = clamp(p.zoom, 1, 3);
+    if (Number.isFinite(p.zoom)) d.zoom = clamp(p.zoom, minZoom(k), 3);
   }
   for (const k of Object.keys(s.titles)) {
     const p = raw.titles?.[k] || {}, d = s.titles[k];
     for (const c of ['x', 'y']) if (Number.isFinite(p[c])) d[c] = clamp(p[c], 0, 1);
     if (Number.isFinite(p.scale)) d.scale = clamp(p.scale, .5, 1.8);
+    for (const c of ['lx', 'ly']) if (Number.isFinite(p[c])) d[c] = clamp(p[c], 0, 1);
   }
-  if (typeof raw.caption === 'string') s.caption = raw.caption.slice(0, 2200);
   return s;
 }
 
@@ -82,6 +82,7 @@ function save() {
 const tpl = () => TEMPLATES[state.template];
 const fmt = () => FORMATS[state.format];
 const photo = () => state.photos[state.template];
+function minZoom(k) { return TEMPLATES[k].photoShrink ? .5 : 1; }
 
 /* ---------- Beelden ---------- */
 
@@ -252,8 +253,10 @@ function syncPhotoControls() {
   $('title-block').hidden = !tpl().movableTitle;
   if (tpl().movableTitle) { const v = Math.round(state.titles[state.template].scale * 100); $('tscale').value = v; $('tscale-out').textContent = v + '%'; }
   if (!tpl().photo) return;
+  $('zoom').min = Math.round(minZoom(state.template) * 100);
   $('zoom').value = Math.round(photo().zoom * 100);
   $('zoom-out').textContent = $('zoom').value + '%';
+  syncPos();
   markLibrary();
 }
 
@@ -279,6 +282,10 @@ function changed(rebuild = false) {
 /* ---------- Foto: uitsnede ---------- */
 
 $('zoom').addEventListener('input', e => { photo().zoom = e.target.value / 100; $('zoom-out').textContent = e.target.value + '%'; save(); schedule(); });
+function syncPos() {
+  for (const c of ['x', 'y']) { const v = Math.round(photo()[c] * 100); $('p' + c).value = v; $('p' + c + '-out').textContent = v + '%'; }
+}
+for (const c of ['x', 'y']) $('p' + c).addEventListener('input', e => { photo()[c] = e.target.value / 100; $('p' + c + '-out').textContent = e.target.value + '%'; save(); schedule(); });
 $('reset-crop').addEventListener('click', () => { const c = tpl().crop || {}; Object.assign(photo(), { x: c.x ?? .5, y: c.y ?? .5, zoom: 1 }); changed(); });
 
 function nudge(dxCanvas, dyCanvas) {
@@ -286,38 +293,56 @@ function nudge(dxCanvas, dyCanvas) {
   const ph = photo();
   if (p.dw > p.area.w) ph.x = clamp(ph.x - dxCanvas / (p.dw - p.area.w), 0, 1);
   if (p.dh > p.area.h) ph.y = clamp(ph.y - dyCanvas / (p.dh - p.area.h), 0, 1);
+  // Kleiner dan het vlak (alleen bij Beeld + titel): de foto beweegt mee met de muis
+  if (p.dw < p.area.w) ph.x = clamp(ph.x + dxCanvas / (p.area.w - p.dw), 0, 1);
+  if (p.dh < p.area.h) ph.y = clamp(ph.y + dyCanvas / (p.area.h - p.dh), 0, 1);
+  syncPos();
   save(); schedule();
 }
 
-function moveTitle(dx, dy) {
+function moveTitle(dx, dy, part) {
   const t = lastInfo.title, d = state.titles[state.template]; if (!t || !d) return;
-  if (t.freeX > 0) d.x = clamp(d.x + dx / t.freeX, 0, 1);
-  if (t.freeY > 0) d.y = clamp(d.y + dy / t.freeY, 0, 1);
+  if (part === 'label') {
+    const l = t.label; if (!l) return;
+    // Losmaken: start vanaf de huidige plek
+    if (d.lx === null || d.ly === null) {
+      d.lx = l.freeX ? (l.x - l.minX) / l.freeX : 0; d.ly = l.freeY ? (l.y - l.minY) / l.freeY : 0;
+      // De titel blijft staan waar hij stond
+      const fx = t.spanW - t.w, fy = t.spanH - t.h;
+      d.x = fx > 0 ? clamp((t.x - t.minX) / fx, 0, 1) : 0; d.y = fy > 0 ? clamp((t.y - t.minY) / fy, 0, 1) : 0;
+    }
+    if (l.freeX > 0) d.lx = clamp(d.lx + dx / l.freeX, 0, 1);
+    if (l.freeY > 0) d.ly = clamp(d.ly + dy / l.freeY, 0, 1);
+  } else {
+    if (t.freeX > 0) d.x = clamp(d.x + dx / t.freeX, 0, 1);
+    if (t.freeY > 0) d.y = clamp(d.y + dy / t.freeY, 0, 1);
+  }
   save(); schedule();
 }
 $('tscale').addEventListener('input', e => { state.titles[state.template].scale = e.target.value / 100; $('tscale-out').textContent = e.target.value + '%'; save(); schedule(); });
 $('reset-title').addEventListener('click', () => { state.titles[state.template] = freshTitle(); changed(); });
 const SNAP = { tl: [0, 0], tr: [1, 0], bl: [0, 1], br: [1, 1], c: [.5, .5] };
 document.querySelectorAll('[data-snap]').forEach(btn => btn.addEventListener('click', () => {
-  const [x, y] = SNAP[btn.dataset.snap]; Object.assign(state.titles[state.template], { x, y }); changed();
+  const [x, y] = SNAP[btn.dataset.snap]; Object.assign(state.titles[state.template], { x, y, lx: null, ly: null }); changed();
 }));
 
 let drag = null;
 canvas.addEventListener('pointerdown', e => {
   const r = canvas.getBoundingClientRect(), k = canvas.width / r.width;
   const x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k;
-  const t = lastInfo.title, pad = 30;
-  // Op de titel geklikt: titel verplaatsen. Elders: de foto verschuiven.
-  const onTitle = t && x > t.x - pad && x < t.x + t.w + pad && y > t.y - pad && y < t.y + t.h + pad;
+  const t = lastInfo.title;
+  const hit = (r, pad) => r && x > r.x - pad && x < r.x + r.w + pad && y > r.y - pad && y < r.y + r.h + pad;
+  // Op het bovenschrift of de titel geklikt: die verplaatsen. Elders: de foto verschuiven.
+  const part = hit(t?.label, 18) ? 'label' : hit(t, 24) ? 'title' : null;
   const p = lastInfo.photo;
-  if (!onTitle && (!p || y > p.area.h)) return;
-  drag = { x: e.clientX, y: e.clientY, k, title: onTitle };
+  if (!part && (!p || y > p.area.h)) return;
+  drag = { x: e.clientX, y: e.clientY, k, part };
   canvas.setPointerCapture(e.pointerId); canvas.classList.add('dragging');
 });
 canvas.addEventListener('pointermove', e => {
   if (!drag) return;
   const dx = (e.clientX - drag.x) * drag.k, dy = (e.clientY - drag.y) * drag.k;
-  if (drag.title) moveTitle(dx, dy); else nudge(dx, dy);
+  if (drag.part) moveTitle(dx, dy, drag.part); else nudge(dx, dy);
   drag.x = e.clientX; drag.y = e.clientY;
 });
 const endDrag = () => { drag = null; canvas.classList.remove('dragging'); };
@@ -345,7 +370,7 @@ $('upload').addEventListener('change', async e => {
   }
 });
 
-/* ---------- Download, caption, bewaren ---------- */
+/* ---------- Download en bewaren ---------- */
 
 function download(blob, name) {
   const a = document.createElement('a');
@@ -361,17 +386,6 @@ $('download').addEventListener('click', () => {
   c.toBlob(b => download(b, fileName('png')), 'image/png');
 });
 
-const cap = $('caption');
-cap.value = state.caption;
-const capCount = () => { $('caption-count').textContent = `${cap.value.length} / 2200`; };
-cap.addEventListener('input', () => { state.caption = cap.value; capCount(); save(); });
-capCount();
-$('copy-caption').addEventListener('click', async e => {
-  try { await navigator.clipboard.writeText(cap.value); e.target.textContent = 'Gekopieerd ✓'; }
-  catch (err) { cap.select(); e.target.textContent = 'Selecteer en kopieer'; }
-  setTimeout(() => { e.target.textContent = 'Caption kopiëren'; }, 1600);
-});
-
 $('save').addEventListener('click', () => download(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }), fileName('json')));
 $('open').addEventListener('change', async e => {
   const file = e.target.files[0]; e.target.value = '';
@@ -379,15 +393,15 @@ $('open').addEventListener('change', async e => {
   try {
     const raw = JSON.parse(await file.text());
     if (raw?.v !== 2) throw new Error('versie');
-    state = normalise(raw); cap.value = state.caption; capCount();
+    state = normalise(raw);
     changed(true); notice('Ontwerp geopend.', 'info', 3000);
   } catch (err) {
     notice('Dit bestand is geen Alba+ ontwerp.', 'error', 6000);
   }
 });
 $('new').addEventListener('click', () => {
-  if (!confirm('Opnieuw beginnen? Je huidige ontwerp en caption worden gewist.')) return;
-  state = freshState(); cap.value = ''; capCount(); changed(true);
+  if (!confirm('Opnieuw beginnen? Je huidige ontwerp wordt gewist.')) return;
+  state = freshState(); changed(true);
 });
 
 $('guides').addEventListener('change', schedule);

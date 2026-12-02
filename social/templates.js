@@ -128,7 +128,7 @@ export const TEMPLATES = {
     ],
   },
   hero: {
-    movableTitle: true,
+    movableTitle: true, photoShrink: true,
     name: 'Beeld + titel', slug: 'beeld-titel', group: 'Losse post',
     hint: 'Een sterke foto met een titel, zonder kleurvlak.',
     palettes: ['dawn'],
@@ -287,14 +287,16 @@ function header(ctx, b, t, color, warn, y = b.top) {
   if (has(t.count)) { const f = eyebrow(ctx, t.count, cw); draw(ctx, f, b.r, y, 'right', color); if (f.overflow) warn('count'); }
 }
 
-// Foto die een vlak vult (cover-uitsnede), met verschuiven en inzoomen
-function drawPhoto(ctx, img, p, area, warn) {
+// Foto die een vlak vult (cover-uitsnede), met verschuiven en schalen.
+// shrink: de foto mag kleiner dan het vlak; de rest krijgt de kleur van de fotorand.
+function drawPhoto(ctx, img, p, area, warn, shrink = false) {
   if (img && img.complete && img.naturalWidth) {
-    const zoom = Math.max(1, p.zoom || 1);
+    const zoom = Math.max(shrink ? .5 : 1, p.zoom || 1);
     const sc = Math.max(area.w / img.naturalWidth, area.h / img.naturalHeight) * zoom;
     const dw = img.naturalWidth * sc, dh = img.naturalHeight * sc;
     const dx = area.x + (area.w - dw) * (p.x ?? .5), dy = area.y + (area.h - dh) * (p.y ?? .5);
     ctx.save(); ctx.beginPath(); ctx.rect(area.x, area.y, area.w, area.h); ctx.clip();
+    if (dw < area.w || dh < area.h) { ctx.fillStyle = edgeColor(img); ctx.fillRect(area.x, area.y, area.w, area.h); }
     ctx.drawImage(img, dx, dy, dw, dh); ctx.restore();
     if (sc > 1.4) warn('lowres');
     return { area, dw, dh };
@@ -302,6 +304,25 @@ function drawPhoto(ctx, img, p, area, warn) {
   ctx.fillStyle = COLORS.dawn; ctx.fillRect(area.x, area.y, area.w, area.h);
   warn('nophoto');
   return { area };
+}
+
+// Gemiddelde kleur van de rand van een foto (bv. de muur achter een packshot)
+const edgeCache = new WeakMap();
+function edgeColor(img) {
+  if (edgeCache.has(img)) return edgeCache.get(img);
+  let col = COLORS.dawn;
+  try {
+    const n = 24, c = document.createElement('canvas'); c.width = c.height = n;
+    const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, n, n);
+    const d = x.getImageData(0, 0, n, n).data; let r = 0, g = 0, b = 0, k = 0;
+    // Bovenrand en bovenste helft van de zijkanten: meestal de muur of achtergrond
+    for (let i = 0; i < n; i++) for (const [px, py] of [[i, 0], [i, 1], ...(i < n / 2 ? [[0, i], [n - 1, i]] : [])]) {
+      const o = (py * n + px) * 4; r += d[o]; g += d[o + 1]; b += d[o + 2]; k++;
+    }
+    col = `rgb(${r / k | 0},${g / k | 0},${b / k | 0})`;
+  } catch (e) { /* bv. foto van een ander domein */ }
+  edgeCache.set(img, col);
+  return col;
 }
 
 // Tekst op een foto: Night Watch op lichte foto's, wit op donkere. Meet de helderheid onder de tekst.
@@ -556,27 +577,44 @@ function product(ctx, s, a, fmt, pal, warn) {
   return info;
 }
 
-/* 8 · Beeld + titel: foto over de hele post, titel vrij te plaatsen en te schalen
-   s.title = { x, y, scale }: x en y van 0 (links/boven) tot 1 (rechts/onder) binnen de marges. */
+/* 8 · Beeld + titel: foto over de hele post, titel en bovenschrift vrij te plaatsen
+   s.title = { x, y, scale, lx, ly }: posities van 0 (links/boven) tot 1 (rechts/onder) binnen de marges.
+   lx/ly = null: het bovenschrift staat vast boven de titel. */
 function hero(ctx, s, a, fmt, pal, warn) {
   const { w: W, h: H } = fmt, b = frame(fmt), t = s.text;
-  const info = drawPhoto(ctx, a.photo, s.photo, { x: 0, y: 0, w: W, h: H }, warn);
-  const pos = { x: 0, y: 0, scale: 1, ...(s.title || {}) };
+  const info = drawPhoto(ctx, a.photo, s.photo, { x: 0, y: 0, w: W, h: H }, warn, true);
+  const pos = { x: 0, y: 0, scale: 1, lx: null, ly: null, ...(s.title || {}) };
   const sc = Math.min(1.8, Math.max(.5, pos.scale));
+  const c01 = v => Math.min(1, Math.max(0, v));
   const base = fmt.story ? 116 : 104;
   const ti = fit(ctx, t.title, { font: LARKEN, max: Math.round(base * sc), min: Math.round(40 * Math.min(1, sc)), lh: 1, maxW: b.w * Math.min(1, .72 * Math.max(1, sc)), maxH: (b.bottom - b.top) * .8, upper: true });
   if (ti.overflow) warn('title');
   const lb = has(t.label) ? eyebrow(ctx, t.label, b.w) : null;
   if (lb?.overflow) warn('label');
-  const gap = lb ? Math.round(56 * Math.max(.7, sc)) : 0;
-  const bw = Math.max(ti.lines.length ? Math.max(...ti.lines.map(l => l.w)) : 0, lb ? lb.lines[0].w : 0);
-  const bh = (lb ? lb.h + gap : 0) + ti.h;
+  const lw = lb ? lb.lines[0].w : 0, lh = lb ? lb.h : 0;
+  const tw = ti.lines.length ? Math.max(...ti.lines.map(l => l.w)) : 0;
+  const attached = !lb || pos.lx === null || pos.ly === null;
+  const gap = Math.round(56 * Math.max(.7, sc));
+
+  // Titel (met bovenschrift als het eraan vast zit)
+  const bw = attached ? Math.max(tw, lw) : tw;
+  const bh = attached && lb ? lh + gap + ti.h : ti.h;
   const freeX = Math.max(0, b.w - bw), freeY = Math.max(0, b.bottom - b.top - bh);
-  const x = b.x + freeX * Math.min(1, Math.max(0, pos.x)), y = b.top + freeY * Math.min(1, Math.max(0, pos.y));
-  const ink = inkOn(ctx, x, y, Math.max(40, bw), Math.max(40, bh));
-  if (lb) draw(ctx, lb, x, y, 'left', ink);
-  draw(ctx, ti, x, y + (lb ? lb.h + gap : 0), 'left', ink);
-  return { ...info, title: { x, y, w: bw, h: bh, freeX, freeY } };
+  const x = b.x + freeX * c01(pos.x), y = b.top + freeY * c01(pos.y);
+  const ty = attached && lb ? y + lh + gap : y;
+
+  // Bovenschrift
+  let label = null;
+  if (lb) {
+    const lfX = Math.max(0, b.w - lw), lfY = Math.max(0, b.bottom - b.top - lh);
+    const lx = attached ? x : b.x + lfX * c01(pos.lx), ly = attached ? y : b.top + lfY * c01(pos.ly);
+    label = { x: lx, y: ly, w: lw, h: lh, freeX: lfX, freeY: lfY, minX: b.x, minY: b.top };
+    const lInk = inkOn(ctx, lx, ly, Math.max(40, lw), Math.max(20, lh));
+    draw(ctx, lb, lx, ly, 'left', lInk);
+  }
+  const ink = inkOn(ctx, x, ty, Math.max(40, tw), Math.max(40, ti.h));
+  draw(ctx, ti, x, ty, 'left', ink);
+  return { ...info, title: { x, y: ty, w: tw, h: ti.h, freeX, freeY, minX: b.x, minY: b.top, spanW: b.w, spanH: b.bottom - b.top, label } };
 }
 
 const RENDERERS = { cover, explain, list, myth, closer, ingredient, product, hero };

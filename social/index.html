@@ -9,7 +9,7 @@
 <!-- Adobe Fonts-webproject "Alba+ brandguide" (stanseel) -->
 <link rel="stylesheet" href="https://use.typekit.net/pxh1lom.css">
 <link rel="stylesheet" href="../assets/css/guide.css?v=2.1a">
-<link rel="stylesheet" href="editor.css?v=0.3">
+<link rel="stylesheet" href="editor.css?v=0.4">
 </head>
 <body class="ed-body">
 
@@ -31,7 +31,7 @@
         <li>Vul de tekst in, in de taal die je wilt. Zet in elke titel het woord dat de lading draagt tussen <code>*sterretjes*</code>: dat wordt cursief. Eén accent per titel.</li>
         <li>Kies een kleur. Bij templates met een foto kies je ook een beeld; sleep in het voorbeeld om de uitsnede te bepalen. Tekst op een foto wordt vanzelf donker of wit.</li>
         <li>Een carrousel bouw je slide per slide: start met <em>Cover</em>, eindig met <em>Afsluiter</em> en houd de reeksnaam gelijk. Download na elke slide.</li>
-        <li>Download de PNG en kopieer je caption.</li>
+        <li>Download de PNG.</li>
       </ol>
       <p>Je werk wordt automatisch bewaard in deze browser. Kleuren, letters en plaatsing liggen vast, zodat elke post in de huisstijl blijft.</p>
     </details>
@@ -55,9 +55,13 @@
           <input type="file" id="upload" accept="image/*" class="sr-only">
           <button type="button" class="btn btn-text btn-sm" id="reset-crop">Uitsnede herstellen</button>
         </div>
-        <label class="ed-range" for="zoom">Inzoomen <output id="zoom-out">100%</output></label>
+        <label class="ed-range" for="zoom">Schaal <output id="zoom-out">100%</output></label>
         <input type="range" id="zoom" min="100" max="300" step="1" value="100">
-        <p class="ed-hint">Sleep in het voorbeeld om de foto te verschuiven, of gebruik de pijltjestoetsen.</p>
+        <label class="ed-range" for="px">Horizontaal <output id="px-out">50%</output></label>
+        <input type="range" id="px" min="0" max="100" step="1" value="50">
+        <label class="ed-range" for="py">Verticaal <output id="py-out">50%</output></label>
+        <input type="range" id="py" min="0" max="100" step="1" value="50">
+        <p class="ed-hint" id="photo-hint">Sleep in het voorbeeld om de foto te verschuiven, of gebruik de pijltjestoetsen.</p>
       </div>
 
       <div id="title-block" hidden>
@@ -72,7 +76,7 @@
           <button type="button" class="btn btn-secondary btn-sm" data-snap="br">Rechtsonder</button>
         </div>
         <button type="button" class="btn btn-text btn-sm" id="reset-title">Titel herstellen</button>
-        <p class="ed-hint">Sleep de titel in het voorbeeld om hem te verplaatsen. Hij blijft altijd binnen de marges. Klik naast de titel om de foto te verschuiven.</p>
+        <p class="ed-hint">Sleep de titel of het bovenschrift in het voorbeeld: ze bewegen los van elkaar en blijven binnen de marges. De knoppen hierboven zetten het bovenschrift terug boven de titel. Klik ernaast om de foto te verschuiven.</p>
       </div>
 
       <div id="palette-block">
@@ -94,10 +98,6 @@
       </button>
       <p class="ed-hint" id="filename"></p>
 
-      <h3 class="ed-sub"><label for="caption">Caption</label></h3>
-      <textarea class="field ed-textarea" id="caption" rows="5" maxlength="2200" placeholder="Schrijf hier je caption en hashtags."></textarea>
-      <div class="ed-meta"><span class="ed-hint">Instagram toont de eerste ±125 tekens zonder ‘meer’.</span><span class="count" id="caption-count">0 / 2200</span></div>
-      <button type="button" class="btn btn-secondary btn-sm" id="copy-caption">Caption kopiëren</button>
 
       <h3 class="ed-sub">Ontwerp</h3>
       <div class="photo-tools">
@@ -122,6 +122,6 @@
   </section>
 </main>
 
-<script type="module" src="editor.js?v=0.9"></script>
+<script type="module" src="editor.js?v=1.0"></script>
 </body>
 </html>
