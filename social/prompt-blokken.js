@@ -134,7 +134,7 @@ export const ZONES = {
 };
 
 // Opdracht voor ChatGPT of Claude: maakt van de beschrijving een Engelse SCENE en geeft de volledige prompt terug.
-export const META = (description, blocks) => `You write image prompts for Alba+, a supplement brand for women aged 35–60 going through (peri)menopause. Brand photography: campaign style with direct on-camera flash and hard shadows (Juergen Teller, Brianna Capozzi), real unretouched people, one clear moment caught naturally, warm humour, never clinical, never stock.
+export const META = (description, blocks) => `You write image prompts for Alba+, a supplement brand for women aged 35–60 going through (peri)menopause. Brand photography: editorial campaign style with direct on-camera flash and hard shadows, real unretouched people, one clear moment caught naturally, warm humour, never clinical, never stock.
 
 Task: turn the description below into one SCENE paragraph in English of 60 to 110 words. Describe who or what is in the frame, the one moment that is happening, where the subject sits in the frame, and how the flash shadow falls on the backdrop. Do not invent text, logos or extra products. Avoid anything that reads as medication intake, nudity, beds or bodies in close-up: image generators often refuse those.
 
@@ -150,7 +150,7 @@ export const EDIT = {
   preserve: 'Edit this photograph. Keep the woman exactly as she is: same face, facial features, skin texture, expression, hair, pose, hands, clothing and framing. Do not retouch, smooth, slim, reshape or beautify her. Only change {WHAT}.',
   close: 'No text, no logos, no added objects.',
   variants: [
-    { id: 'studio', label: 'Studio', what: 'the background and the lighting', text: 'BACKGROUND: replace the background with a seamless paper backdrop in Muted Powder #E6CDDF (or Salt Water #9FBED0), with real paper texture and tonal fall-off. LIGHT: direct on-camera flash in the spirit of Juergen Teller and Brianna Capozzi, a crisp hard-edged shadow on the backdrop offset to the upper left, slight specular highlights. Subtle film grain.' },
+    { id: 'studio', label: 'Studio', what: 'the background and the lighting', text: 'BACKGROUND: replace the background with a seamless paper backdrop in Muted Powder #E6CDDF (or Salt Water #9FBED0), with real paper texture and tonal fall-off. LIGHT: direct on-camera flash, editorial campaign style, a crisp hard-edged shadow on the backdrop offset to the upper left, slight specular highlights. Subtle film grain.' },
     { id: 'interior', label: 'Interieur', what: 'the light and colour', text: 'LIGHT: mix a direct flash as key light with the existing daylight, throwing a hard shadow on the sofa and wall behind her. COLOUR: shift the whites towards Dawn Light cream #F2DEBF in the highlights.' },
     { id: 'product', label: 'Product erin', what: 'one object', text: "OBJECT: replace the drinking glass with a small amber brown glass jar with a brushed silver screw cap and a vertical cream lowercase 'alba+' logo, as in the uploaded packshot. Exactly one jar. Subtle flash on the glass." },
     { id: 'motion', label: 'Beweging', what: 'the light and the background', text: 'LIGHT: flash-and-drag — the woman frozen sharp by the flash, the background keeping a soft motion blur from a slow shutter. Slightly warmer, Dawn Light cream #F2DEBF in the highlights.' },
