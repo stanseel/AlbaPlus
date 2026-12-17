@@ -122,8 +122,8 @@ export const CASES = [
 
 // Generator: zinnen die bij een eenvoudige beschrijving komen.
 export const PEOPLE = {
-  woman: { label: 'Vrouw rond 50', text: 'The person is a real woman around 50 (between 45 and 60), natural grey or greying hair, minimal make-up, real unretouched skin, quiet premium clothing in cream, off-white or warm sand.' },
-  hands: { label: 'Alleen handen', text: 'Only the hands and forearms of a woman around 50 are in frame: natural veins, short unpolished nails, a thin gold ring, a cream knit sleeve.' },
+  woman: { label: 'Vrouw (35–60)', text: 'The person is a real woman aged between 35 and 60, natural hair (greying is welcome), minimal make-up, real unretouched skin, quiet premium clothing in cream, off-white or warm sand.' },
+  hands: { label: 'Alleen handen', text: 'Only the hands and forearms of a woman aged between 35 and 60 are in frame: natural veins, short unpolished nails, a thin gold ring, a cream knit sleeve.' },
   none:  { label: 'Geen persoon', text: 'No people in the frame; a calm still life with natural objects.' },
 };
 export const MOMENT = 'One clear action, caught in the moment, natural and candid, never posed. The direct flash throws a crisp, hard-edged shadow onto the backdrop.';
@@ -137,7 +137,7 @@ export const ZONES = {
 };
 
 // Opdracht voor ChatGPT of Claude: maakt van de beschrijving een Engelse SCENE en geeft de volledige prompt terug.
-export const META = (description, blocks) => `You write image prompts for Alba+, a supplement brand for women aged 45–60 going through (peri)menopause. Brand photography: campaign style with direct on-camera flash and hard shadows (Juergen Teller, Brianna Capozzi), real unretouched women around 50, one clear action caught in the moment, warm humour, never clinical, never stock.
+export const META = (description, blocks) => `You write image prompts for Alba+, a supplement brand for women aged 35–60 going through (peri)menopause. Brand photography: campaign style with direct on-camera flash and hard shadows (Juergen Teller, Brianna Capozzi), real unretouched women aged 35 to 60, one clear action caught in the moment, warm humour, never clinical, never stock.
 
 Task: turn the description below into one SCENE paragraph in English of 60 to 110 words. Describe who is in the frame, the one action that is happening, where the subject sits in the frame, and how the flash shadow falls on the backdrop. Do not invent text, logos or extra products. Avoid anything that reads as medication intake, nudity, beds or bodies in close-up: image filters block those.
 

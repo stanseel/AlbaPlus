@@ -148,7 +148,7 @@
           <p>Elke case toont wat we wilden, de prompt en het resultaat, en wat we ervan leerden. Gebruik ze als voorbeeld, niet als sjabloon: de bedoeling is dat er telkens nieuwe beelden bijkomen.</p>
         </div>
 
-        <div class="callout"><strong>Een goede beschrijving</strong> heeft één persoon van rond de 50, één handeling die net gebeurt (lachen, zoeken, aanreiken), een plek in het kader (“rechts, afgesneden door de rand”) en een harde flitsschaduw op de achtergrond. Humor mag, ironie niet.</div>
+        <div class="callout"><strong>Een goede beschrijving</strong> heeft één persoon tussen 35 en 60, één handeling die net gebeurt (lachen, zoeken, aanreiken), een plek in het kader (“rechts, afgesneden door de rand”) en een harde flitsschaduw op de achtergrond. Humor mag, ironie niet.</div>
 
         <div class="case-list" id="case-list"></div>
       </section>
@@ -221,7 +221,7 @@
           <div>
             <h3>Persoon</h3>
             <ul class="guide-list">
-              <li>Ziet ze eruit als 45 tot 60? Geen twintigers.</li>
+              <li>Ziet ze eruit als 35 tot 60? Geen twintigers.</li>
               <li>Echte huid: poriën, lijntjes, geen plastic.</li>
               <li>Handen: vijf vingers, natuurlijke nagels.</li>
               <li>Bij een bewerking: is het nog echt dezelfde persoon?</li>
@@ -278,7 +278,7 @@
 </footer>
 
 <script type="module">
-  import { MODEL, STYLE, SETS, PRODUCTS, CAPSULE_COLOURS, LAYOUTS, avoidLine, CASES, PEOPLE, MOMENT, PRODUCT_IN_SCENE, ZONES, META, EDIT } from './social/prompt-blokken.js?v=2.0';
+  import { MODEL, STYLE, SETS, PRODUCTS, CAPSULE_COLOURS, LAYOUTS, avoidLine, CASES, PEOPLE, MOMENT, PRODUCT_IN_SCENE, ZONES, META, EDIT } from './social/prompt-blokken.js?v=2.1';
 
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
