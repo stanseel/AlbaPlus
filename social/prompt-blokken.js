@@ -20,6 +20,8 @@ export const SETS = {
   powder: { label: 'Muted Powder studio', swatch: '#E6CDDF', text: paper('Muted Powder, a soft dusty powder pink-lilac (#E6CDDF)') },
   water:  { label: 'Salt Water studio',   swatch: '#9FBED0', text: paper('Salt Water, a soft dusty blue (#9FBED0)') },
   dawn:   { label: 'Dawn Light studio',   swatch: '#F2DEBF', text: paper('Dawn Light, a warm sand / soft apricot (#F2DEBF)') },
+  outdoor:{ label: 'Buiten, natuurlijk',  swatch: '#B7B596', text: `SET: a carefully curated natural outdoor location — dunes, a quiet park path, a field of tall grass or a pale stone wall — in soft overcast daylight. Calm, uncluttered background in muted tones that echo the brand palette (warm sand, dusty blue, soft powder pink); nothing distracting, no other people. The direct flash still lights the subject and lifts it from the ambient light. ${WARDROBE}` },
+  home:   { label: 'Thuis, natuurlijk',   swatch: '#D9CBB5', text: `SET: a carefully curated, calm home interior: natural materials such as linen, light wood, stone and a single plant, soft daylight from a window, uncluttered, in muted tones that echo the brand palette (warm sand, dusty blue, soft powder pink). The direct flash is mixed with the daylight. ${WARDROBE}` },
   bedroom:{ label: 'Slaapkamer, wit',     swatch: '#ECEDEE', text: `SET: a minimal bedroom corner at night: plain grey-white wall, only white cotton bedding and pillows, nothing else in view. The flash makes the white fabrics glow while the room falls off into soft grey-blue darkness. ${WARDROBE}` },
   interior:{ label: 'Donker interieur',   swatch: '#2F3033', text: 'SET: a low, dark mid-century interior in the evening: warm walnut wood panelling, a velvet armchair, deep navy-anthracite shadows (close to #2F3033). The flash lights the person; the room falls off into deep shadow. Wardrobe quiet and premium: cream, ivory, warm sand, no logos.' },
 };
@@ -120,7 +122,7 @@ export const CASES = [
 ];
 
 // Generator: zinnen die bij een eenvoudige beschrijving komen.
-export const MOMENT = 'One clear moment, caught naturally, never posed. The direct flash throws a crisp, hard-edged shadow onto the backdrop.';
+export const MOMENT = 'One clear moment, caught naturally, never posed. The direct flash throws a crisp, hard-edged shadow behind the subject.';
 export const PRODUCT_IN_SCENE = { jar: 'The alba+ jar is clearly visible and part of the moment.', blister: 'The alba+ blister is clearly visible and part of the moment.' };
 export const ZONES = {
   top:    { label: 'Boven',  feed: LAYOUTS.feed.zone, story: LAYOUTS.story.zone },

@@ -70,7 +70,7 @@
           <li class="own"><span>1</span><div><h3>Scene</h3><p>Wat er gebeurt: wie, welke handeling, waar in het kader. Dit is het enige wat <strong>jij</strong> beschrijft; de generator vult de rest aan.</p></div></li>
           <li><span>2</span><div><h3>Product</h3><p>Het blok van de drager (pot of blister). Weglaten als er geen product in beeld komt.</p></div></li>
           <li><span>3</span><div><h3>Style</h3><p>Altijd Campagne: directe flits, echte huid, beweging.</p></div></li>
-          <li><span>4</span><div><h3>Set</h3><p>De achtergrond. Bij voorkeur een van de drie studiokleuren uit het palet.</p></div></li>
+          <li><span>4</span><div><h3>Set</h3><p>De achtergrond: een effen studiokleur uit het palet, of een goed gekozen natuurlijke plek.</p></div></li>
           <li><span>5</span><div><h3>Layout</h3><p>Feed of story, met de lege zone waar de titel later komt.</p></div></li>
           <li><span>6</span><div><h3>Avoid</h3><p>Wat we nooit willen zien. Altijd mee, aangevuld met het blok van het product.</p></div></li>
         </ol>
@@ -237,7 +237,7 @@
           <div>
             <h3>Beeld</h3>
             <ul class="guide-list">
-              <li>Achtergrond in het palet, geen crème of rood.</li>
+              <li>Achtergrond in het palet of een rustige natuurlijke plek, geen crème of rood.</li>
               <li>Harde flitsschaduw, geen zacht beautylicht.</li>
               <li>De tekstzone is echt leeg en rustig.</li>
               <li>Nergens tekst of watermerk.</li>
@@ -276,7 +276,7 @@
 </footer>
 
 <script type="module">
-  import { MODEL, STYLE, SETS, PRODUCTS, CAPSULE_COLOURS, LAYOUTS, avoidLine, CASES, MOMENT, PRODUCT_IN_SCENE, ZONES, META, EDIT } from './social/prompt-blokken.js?v=2.3';
+  import { MODEL, STYLE, SETS, PRODUCTS, CAPSULE_COLOURS, LAYOUTS, avoidLine, CASES, MOMENT, PRODUCT_IN_SCENE, ZONES, META, EDIT } from './social/prompt-blokken.js?v=2.4';
 
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -396,7 +396,7 @@
       block(PRODUCTS.blister.label, PRODUCTS.blister.text, 'Referentie: foto van de blister. Vervang {COLOUR}, bv. Salt Water (#9FBED0).'),
     ]),
     group('Style', '', [block(STYLE.label, STYLE.text)]),
-    group('Set', 'De drie studiokleuren zijn de standaard. Slaapkamer en interieur alleen als de scène erom vraagt.', Object.values(SETS).map(s => block(`<i class="dot" style="background:${s.swatch}"></i>${s.label}`, s.text))),
+    group('Set', 'Wissel af tussen de drie studiokleuren en een natuurlijke setting, buiten of thuis. Hou die rustig en in de tinten van het palet. Slaapkamer en donker interieur alleen als de scène erom vraagt.', Object.values(SETS).map(s => block(`<i class="dot" style="background:${s.swatch}"></i>${s.label}`, s.text))),
     group('Layout', 'De zin over de lege zone mag je aanpassen aan de scène.', Object.values(LAYOUTS).map(l => block(l.label, l.text(l.zone)))),
     group('Avoid', 'Eén regel: het algemene deel, het campagnedeel en het deel van het product.', [
       block('Zonder product', avoidLine('none')),
