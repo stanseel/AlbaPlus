@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-prompts voor social beelden — Alba+ Brand Essentials</title>
+<meta name="description" content="Hoe je met Higgsfield beelden maakt voor de socials van Alba+: merkblokken, scènes en een promptbouwer.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<!-- Adobe Fonts-webproject "Alba+ brandguide" (stanseel) -->
+<link rel="stylesheet" href="https://use.typekit.net/pxh1lom.css">
+<link rel="stylesheet" href="assets/css/guide.css?v=2.5">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></g></symbol>
+  <symbol id="arrow-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></g></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/></g></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></g></symbol>
+</svg>
+
+<header class="brand-header page-width">
+  <a href="index.html" aria-label="Terug naar Alba+ Brand Essentials"><img class="wordmark" src="assets/logo/alba-logo-nightwatch.svg" alt="alba+"></a>
+  <nav aria-label="Hoofdnavigatie">
+    <span class="eyebrow">Science that moves with you</span>
+    <a class="link-arrow" href="index.html#social"><svg><use href="#arrow-left"/></svg> Terug naar Socials</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="guide-intro page-width">
+    <div>
+      <p class="eyebrow">Alba+ / Brand Essentials / 11 Socials / AI-prompts</p>
+      <h1>Beelden met AI.<br><em class="lk">Herkenbaar Alba+.</em></h1>
+      <p>Zo maak je in Higgsfield foto’s voor onze socials die eruitzien alsof ze uit dezelfde shoot komen. Je schrijft alleen wat er gebeurt; de rest ligt vast.</p>
+    </div>
+    <div class="guide-mark" aria-hidden="true">
+      <img src="assets/logo/alba-logo-nightwatch.svg" alt="">
+    </div>
+  </section>
+
+  <div class="page-width guide-layout">
+    <aside class="guide-sidebar">
+      <p class="eyebrow">Op deze pagina</p>
+      <nav aria-label="Onderdelen">
+        <a href="#werkwijze"><span>01</span>Zo werkt het<svg><use href="#arrow"/></svg></a>
+        <a href="#bouwer"><span>02</span>Prompt bouwen<svg><use href="#arrow"/></svg></a>
+        <a href="#blokken"><span>03</span>Merkblokken<svg><use href="#arrow"/></svg></a>
+        <a href="#scenes"><span>04</span>Scènes<svg><use href="#arrow"/></svg></a>
+        <a href="#bewerken"><span>05</span>Foto’s bewerken<svg><use href="#arrow"/></svg></a>
+        <a href="#controle"><span>06</span>Controle &amp; valkuilen<svg><use href="#arrow"/></svg></a>
+      </nav>
+      <p class="claim">Eén shoot. Altijd.</p>
+    </aside>
+
+    <div class="guide-content">
+
+      <!-- ============ 01 WERKWIJZE ============ -->
+      <section class="guide-section" id="werkwijze">
+        <div class="guide-section-heading">
+          <p class="eyebrow">01 / Basis</p>
+          <div class="heading-row"><h2>Zo werkt het.</h2><span class="wip">Prototype</span></div>
+          <p>Elke prompt bestaat uit zes blokken, altijd in dezelfde volgorde. Alleen de scène schrijf je zelf. De andere vijf neem je letterlijk over: zij zorgen dat licht, kleur, product en kadrering kloppen.</p>
+        </div>
+
+        <ol class="prompt-anatomy">
+          <li class="own"><span>1</span><div><h3>Scene</h3><p>Wat er gebeurt: wie, welke handeling, waar in het kader. <strong>Zelf schrijven</strong> of een scène uit de bibliotheek nemen.</p></div></li>
+          <li><span>2</span><div><h3>Product</h3><p>Het blok van de drager (pot of blister). Weglaten als er geen product in beeld komt.</p></div></li>
+          <li><span>3</span><div><h3>Style</h3><p>Altijd Campagne: directe flits, echte huid, beweging.</p></div></li>
+          <li><span>4</span><div><h3>Set</h3><p>De achtergrond. Bij voorkeur een van de drie studiokleuren uit het palet.</p></div></li>
+          <li><span>5</span><div><h3>Layout</h3><p>Feed of story, met de lege zone waar de titel later komt.</p></div></li>
+          <li><span>6</span><div><h3>Avoid</h3><p>Wat we nooit willen zien. Altijd mee, aangevuld met het blok van het product.</p></div></li>
+        </ol>
+
+        <div class="rule-grid three">
+          <div>
+            <h3>Instellingen</h3>
+            <ul class="guide-list">
+              <li>Model: <strong>GPT Image 2.6</strong></li>
+              <li>Kwaliteit <em>high</em>, resolutie 2k</li>
+              <li>Formaat 4:5 (feed) of 9:16 (story)</li>
+              <li>±2 credits per beeld. Maak er twee per prompt.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Altijd een referentie</h3>
+            <ul class="guide-list">
+              <li>Komt er een product in beeld, upload dan de packshot als <em>image reference</em>.</li>
+              <li>Zonder referentie verzint het model zelf een label en een logo.</li>
+              <li>Exact één product per beeld.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Nooit tekst in het beeld</h3>
+            <ul class="guide-list">
+              <li>Genereer de foto zonder tekst.</li>
+              <li>Titel en uitleg zet je achteraf met de <a href="social/">editor</a>, in Larken en Degular.</li>
+              <li>Daarom laat elke prompt een rustige zone vrij.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 02 BOUWER ============ -->
+      <section class="guide-section" id="bouwer">
+        <div class="guide-section-heading">
+          <p class="eyebrow">02 / Aan de slag</p>
+          <h2>Prompt bouwen.</h2>
+          <p>Kies een scène of schrijf je eigen scène, zet formaat, achtergrond en product, en kopieer de volledige prompt naar Higgsfield. De prompt is in het Engels: daar werken de modellen het best mee.</p>
+        </div>
+
+        <form class="builder" id="builder" onsubmit="return false">
+          <div class="builder-fields">
+            <label>Scène
+              <select class="field" name="scene" id="f-scene"></select>
+            </label>
+            <label class="wide">Scene-tekst <span class="hint">Pas gerust aan. Beschrijf een vrouw van 45 tot 60, één handeling, en waar ze in het kader staat.</span>
+              <textarea class="field" name="text" id="f-text" rows="6" spellcheck="false"></textarea>
+            </label>
+            <fieldset>
+              <legend>Formaat</legend>
+              <div class="seg" id="f-layout"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Achtergrond</legend>
+              <div class="seg swatch-seg" id="f-set"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Product in beeld</legend>
+              <div class="seg" id="f-product"></div>
+            </fieldset>
+            <label id="f-colour-wrap" hidden>Kleur van de capsule
+              <select class="field" name="colour" id="f-colour"></select>
+            </label>
+          </div>
+
+          <div class="builder-out">
+            <div class="builder-meta" id="b-meta"></div>
+            <pre class="prompt-block" id="b-out" aria-live="polite"></pre>
+            <div class="button-row">
+              <button class="btn btn-primary" type="button" id="b-copy">Kopieer prompt <svg><use href="#copy"/></svg></button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- ============ 03 MERKBLOKKEN ============ -->
+      <section class="guide-section" id="blokken">
+        <div class="guide-section-heading">
+          <p class="eyebrow">03 / Vaste tekst</p>
+          <h2>Merkblokken.</h2>
+          <p>Dit zijn de blokken die de bouwer gebruikt, los om te kopiëren. Neem ze letterlijk over. Werkt een blok niet goed, laat het Stijn weten: blokken worden alleen hier aangepast, nooit in één losse prompt.</p>
+        </div>
+        <div id="blocks"><noscript><p class="guide-note">Zet JavaScript aan om de blokken te zien.</p></noscript></div>
+      </section>
+
+      <!-- ============ 04 SCÈNES ============ -->
+      <section class="guide-section" id="scenes">
+        <div class="guide-section-heading">
+          <p class="eyebrow">04 / Bibliotheek</p>
+          <h2>Scènes.</h2>
+          <p>Scènes die al getest zijn, met de achtergrond en het product die erbij horen. Gebruik ze zoals ze zijn of als voorbeeld voor een eigen scène.</p>
+        </div>
+
+        <div class="callout"><strong>Een goede scène</strong> heeft één persoon van rond de 50, één handeling die net gebeurt (lachen, zoeken, aanreiken), een plek in het kader (“rechts, afgesneden door de rand”) en een harde flitsschaduw op de achtergrond. Humor mag, ironie niet.</div>
+
+        <div class="scene-list" id="scene-list"></div>
+      </section>
+
+      <!-- ============ 05 BEWERKEN ============ -->
+      <section class="guide-section" id="bewerken">
+        <div class="guide-section-heading">
+          <p class="eyebrow">05 / Bestaande foto’s</p>
+          <div class="heading-row"><h2>Foto’s bewerken.</h2><span class="wip">Test</span></div>
+          <p>Een echte foto, zoals uit de shoot van Heikki, kan een Alba+-laagje krijgen: een andere achtergrond, flitslicht of de pot in de hand. De persoon blijft exact wie ze is.</p>
+        </div>
+
+        <div class="rule-grid">
+          <div>
+            <h3>Instellingen</h3>
+            <ul class="guide-list">
+              <li>Model: <strong>Seedream 5.5</strong>, 2k, aspect <em>auto</em></li>
+              <li>De foto gaat mee als <em>image reference</em></li>
+              <li>Bij “Product erin”: ook de packshot van de pot uploaden</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Opbouw</h3>
+            <ul class="guide-list">
+              <li>1. Het vaste openingsblok: de persoon blijft onaangeroerd.</li>
+              <li>2. Eén variant: wat er verandert.</li>
+              <li>3. De vaste afsluiter.</li>
+              <li>Verander telkens één ding, niet alles tegelijk.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="builder builder-edit" id="edit-builder">
+          <div class="builder-fields">
+            <fieldset>
+              <legend>Wat verandert er?</legend>
+              <div class="seg" id="e-variant"></div>
+            </fieldset>
+          </div>
+          <div class="builder-out">
+            <pre class="prompt-block" id="e-out" aria-live="polite"></pre>
+            <div class="button-row">
+              <button class="btn btn-primary" type="button" id="e-copy">Kopieer prompt <svg><use href="#copy"/></svg></button>
+            </div>
+          </div>
+        </div>
+
+        <p class="guide-note">Let op: bewerk alleen foto’s waarvan de licentie van de fotograaf en de toestemming van het model AI-bewerking toelaten. Twijfel je, vraag het eerst na.</p>
+      </section>
+
+      <!-- ============ 06 CONTROLE ============ -->
+      <section class="guide-section" id="controle">
+        <div class="guide-section-heading">
+          <p class="eyebrow">06 / Voor je post</p>
+          <h2>Controle &amp; valkuilen.</h2>
+          <p>Een AI-beeld is pas klaar als het deze controle doorstaat. Twijfel je over één punt, genereer opnieuw.</p>
+        </div>
+
+        <div class="rule-grid three">
+          <div>
+            <h3>Persoon</h3>
+            <ul class="guide-list">
+              <li>Ziet ze eruit als 45 tot 60? Geen twintigers.</li>
+              <li>Echte huid: poriën, lijntjes, geen plastic.</li>
+              <li>Handen: vijf vingers, natuurlijke nagels.</li>
+              <li>Bij een bewerking: is het nog echt dezelfde persoon?</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Product</h3>
+            <ul class="guide-list">
+              <li>Exact één pot of blister.</li>
+              <li>Logo “alba+” correct gespeld en verticaal.</li>
+              <li>Amber glas, zilveren dop. Geen goud of zwart.</li>
+              <li>Geen verzonnen tekst op het label.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Beeld</h3>
+            <ul class="guide-list">
+              <li>Achtergrond in het palet, geen crème of rood.</li>
+              <li>Harde flitsschaduw, geen zacht beautylicht.</li>
+              <li>De tekstzone is echt leeg en rustig.</li>
+              <li>Nergens tekst of watermerk.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rule-grid">
+          <div>
+            <h3>Geweigerd door Higgsfield?</h3>
+            <p>Het inhoudsfilter blokkeert soms een scène, vooral met bed, huid of veel lichaam in beeld. Herschrijf dan de scène: minder lichaam, meer handeling of voorwerp. De vaste blokken laat je staan.</p>
+          </div>
+          <div>
+            <h3>Iets dat goed werkt?</h3>
+            <p>Bezorg de prompt en het beste resultaat aan Stijn. Wat goedgekeurd is, komt in de bibliotheek en wordt de standaard voor iedereen.</p>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <a class="btn btn-secondary" href="index.html#social"><svg><use href="#arrow-left"/></svg> Terug naar Socials</a>
+          <a class="btn btn-text" href="social/">Open de editor <svg><use href="#arrow"/></svg></a>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="brand-footer page-width">
+  <img class="wordmark" src="assets/logo/alba-logo-nightwatch.svg" alt="alba+">
+  <span>Science that moves with you.</span>
+  <a class="link-arrow" href="mailto:stijn@stans.be">stijn@stans.be <svg><use href="#arrow"/></svg></a>
+  <div class="footer-bottom">
+    <span>© 2026 Alba+ · Brand Essentials 2.0</span>
+    <span>Opgemaakt door Stijn Anseel</span>
+  </div>
+</footer>
+
+<script type="module">
+  import { MODEL, STYLE, SETS, PRODUCTS, CAPSULE_COLOURS, LAYOUTS, AVOID, avoidLine, SCENES, EDIT } from './social/prompt-blokken.js?v=1.0';
+
+  const $ = s => document.querySelector(s);
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const STATUS = { test: 'Getest', blocked: 'Geblokkeerd' };
+
+  async function copy(text, btn) {
+    try { await navigator.clipboard.writeText(text); } catch (e) {}
+    const label = btn.firstChild.textContent;
+    btn.firstChild.textContent = 'Gekopieerd ';
+    btn.classList.add('done');
+    setTimeout(() => { btn.firstChild.textContent = label; btn.classList.remove('done'); }, 1400);
+  }
+
+  // ---------- 02 Bouwer ----------
+  const state = { scene: SCENES[0].id, layout: 'feed', set: SCENES[0].set, product: SCENES[0].product, colour: 'powder', text: SCENES[0].text };
+
+  $('#f-scene').innerHTML = SCENES.map(s => `<option value="${s.id}">${s.id} — ${esc(s.title)}${s.status === 'blocked' ? ' (geblokkeerd)' : ''}</option>`).join('') + '<option value="own">Eigen scène</option>';
+  $('#f-colour').innerHTML = Object.entries(CAPSULE_COLOURS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+
+  const seg = (el, name, items, swatches = false) => {
+    el.innerHTML = Object.entries(items).map(([k, v]) =>
+      `<label><input type="radio" name="${name}" value="${k}">${swatches ? `<i style="background:${v.swatch}"></i>` : ''}<span>${esc(v.label)}</span></label>`).join('');
+    el.addEventListener('change', e => { state[name] = e.target.value; update(); });
+  };
+  seg($('#f-layout'), 'layout', LAYOUTS);
+  seg($('#f-set'), 'set', SETS, true);
+  seg($('#f-product'), 'product', PRODUCTS);
+
+  $('#f-scene').addEventListener('change', e => {
+    state.scene = e.target.value;
+    const s = SCENES.find(x => x.id === state.scene);
+    if (s) Object.assign(state, { set: s.set, product: s.product, text: s.text });
+    else state.text = 'SCENE: ';
+    update(true);
+    if (!s) $('#f-text').focus();
+  });
+  $('#f-text').addEventListener('input', e => { state.text = e.target.value; update(); });
+  $('#f-colour').addEventListener('change', e => { state.colour = e.target.value; update(); });
+
+  function buildPrompt() {
+    const s = SCENES.find(x => x.id === state.scene);
+    const layout = LAYOUTS[state.layout];
+    const zone = state.layout === 'feed' && s?.zone ? s.zone : layout.zone;
+    let scene = state.text.trim();
+    if (scene && !/^SCENE:/i.test(scene)) scene = 'SCENE: ' + scene;
+    const product = PRODUCTS[state.product].text.replace('{COLOUR}', CAPSULE_COLOURS[state.colour]);
+    return [scene, product, STYLE.text, SETS[state.set].text, layout.text(zone), avoidLine(state.product)].filter(Boolean).join('\n\n');
+  }
+
+  function update(syncFields = false) {
+    if (syncFields) $('#f-text').value = state.text;
+    for (const n of ['layout', 'set', 'product']) document.querySelectorAll(`input[name=${n}]`).forEach(i => i.checked = i.value === state[n]);
+    $('#f-colour-wrap').hidden = state.product !== 'blister';
+    const s = SCENES.find(x => x.id === state.scene);
+    const ref = PRODUCTS[state.product].reference;
+    $('#b-meta').innerHTML = [
+      `<span>${MODEL.name} · ${MODEL.quality} · ${MODEL.resolution} · ${LAYOUTS[state.layout].ratio}</span>`,
+      ref ? `<span class="need">Upload als referentie: ${ref}</span>` : '<span>Geen referentiebeeld nodig</span>',
+      s?.status === 'blocked' ? '<span class="warn">Deze scène werd geweigerd door Higgsfield. Herschrijf ze eerst (zie 06).</span>' : '',
+    ].join('');
+    $('#b-out').textContent = buildPrompt();
+  }
+  $('#b-copy').addEventListener('click', e => copy(buildPrompt(), e.currentTarget));
+  update(true);
+
+  // ---------- 03 Merkblokken ----------
+  const block = (title, text, note = '') => `
+    <div class="block-item">
+      <div class="block-head"><h3>${title}</h3><button class="copy-btn" type="button" data-text="${esc(text)}" aria-label="Kopieer ${esc(title.replace(/<[^>]+>/g, ''))}">Kopieer <svg><use href="#copy"/></svg></button></div>
+      ${note ? `<p class="block-note">${note}</p>` : ''}
+      <pre class="prompt-block small">${esc(text)}</pre>
+    </div>`;
+  const group = (label, intro, items) => `<div class="block-group"><h3 class="social-sub">${label}</h3>${intro ? `<p class="social-note">${intro}</p>` : ''}${items.join('')}</div>`;
+
+  $('#blocks').innerHTML = [
+    group('Product', 'Altijd met het juiste referentiebeeld. Bij de blister vul je de kleur van de capsule in.', [
+      block(PRODUCTS.jar.label, PRODUCTS.jar.text, 'Referentie: packshot van de pot.'),
+      block(PRODUCTS.blister.label, PRODUCTS.blister.text, 'Referentie: foto van de blister. Vervang {COLOUR}, bv. Salt Water (#9FBED0).'),
+    ]),
+    group('Style', '', [block(STYLE.label, STYLE.text)]),
+    group('Set', 'De drie studiokleuren zijn de standaard. Slaapkamer en interieur alleen als de scène erom vraagt.', Object.values(SETS).map(s => block(`<i class="dot" style="background:${s.swatch}"></i>${s.label}`, s.text))),
+    group('Layout', 'De zin over de lege zone mag je aanpassen aan de scène: “Keep the left ~50% …”.', Object.values(LAYOUTS).map(l => block(l.label, l.text(l.zone)))),
+    group('Avoid', 'Eén regel: het algemene deel, het campagnedeel en het deel van het product.', [
+      block('Zonder product', avoidLine('none')),
+      block('Met de pot', avoidLine('jar')),
+      block('Met de blister', avoidLine('blister')),
+    ]),
+  ].join('');
+
+  // ---------- 04 Scènes ----------
+  $('#scene-list').innerHTML = SCENES.map(s => `
+    <article class="scene-card ${s.status}">
+      <div class="scene-meta">
+        <span class="scene-id">${s.id}</span>
+        <span>${esc(s.kind)}</span>
+        <span class="status">${STATUS[s.status]}</span>
+      </div>
+      <h3>${esc(s.title)}</h3>
+      <p class="scene-combo"><i class="dot" style="background:${SETS[s.set].swatch}"></i>${esc(SETS[s.set].label)} · ${esc(PRODUCTS[s.product].label)}${s.zone ? ' · eigen tekstzone' : ''}</p>
+      <pre class="prompt-block small">${esc(s.text)}</pre>
+      <div class="button-row">
+        <button class="btn btn-secondary use-scene" type="button" data-id="${s.id}">Gebruik in de bouwer <svg><use href="#arrow"/></svg></button>
+      </div>
+    </article>`).join('');
+
+  document.querySelectorAll('.use-scene').forEach(b => b.addEventListener('click', () => {
+    $('#f-scene').value = b.dataset.id;
+    $('#f-scene').dispatchEvent(new Event('change'));
+    $('#bouwer').scrollIntoView();
+  }));
+
+  // ---------- 05 Bewerken ----------
+  let variant = EDIT.variants[0].id;
+  const editPrompt = () => {
+    const v = EDIT.variants.find(x => x.id === variant);
+    return [EDIT.preserve.replace('{WHAT}', v.what), v.text, EDIT.close].join('\n\n');
+  };
+  $('#e-variant').innerHTML = EDIT.variants.map(v => `<label><input type="radio" name="variant" value="${v.id}" ${v.id === variant ? 'checked' : ''}><span>${v.label}</span></label>`).join('');
+  $('#e-variant').addEventListener('change', e => { variant = e.target.value; $('#e-out').textContent = editPrompt(); });
+  $('#e-out').textContent = editPrompt();
+  $('#e-copy').addEventListener('click', e => copy(editPrompt(), e.currentTarget));
+
+  // ---------- Kopieerknoppen bij de blokken ----------
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.copy-btn');
+    if (b) copy(b.dataset.text, b);
+  });
+
+  // ---------- Actief onderdeel in de zijbalk ----------
+  const links = [...document.querySelectorAll('.guide-sidebar nav a')];
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  links.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s); });
+</script>
+</body>
+</html>
