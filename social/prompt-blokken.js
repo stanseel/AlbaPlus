@@ -24,6 +24,7 @@ export const SETS = {
   home:   { label: 'Interieur, licht',    swatch: '#E9E1D3', text: `SET: a carefully curated, light and airy home interior: pale walls, natural materials such as linen, light wood, stone and a single plant, generous soft daylight from a large window, uncluttered, in muted tones that echo the brand palette (warm sand, dusty blue, soft powder pink). The direct flash is mixed with the daylight. ${WARDROBE}` },
   bedroom:{ label: 'Slaapkamer, wit',     swatch: '#ECEDEE', text: `SET: a minimal bedroom corner at night: plain grey-white wall, only white cotton bedding and pillows, nothing else in view. The flash makes the white fabrics glow while the room falls off into soft grey-blue darkness. ${WARDROBE}` },
   interior:{ label: 'Interieur, donker',   swatch: '#2F3033', text: 'SET: a low, dark mid-century interior in the evening: warm walnut wood panelling, a velvet armchair, deep navy-anthracite shadows (close to #2F3033). The flash lights the person; the room falls off into deep shadow. Wardrobe quiet and premium: cream, ivory, warm sand, no logos.' },
+  other:  { label: 'Andere',              swatch: 'conic-gradient(#E6CDDF 0 25%, #9FBED0 0 50%, #F2DEBF 0 75%, #B7B596 0)', text: `SET: the setting described in the scene, carefully curated: calm and uncluttered, in muted tones that echo the brand palette (warm sand, dusty blue, soft powder pink); nothing distracting. ${WARDROBE}` },
 };
 
 export const PRODUCTS = {
