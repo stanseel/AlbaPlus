@@ -385,8 +385,6 @@ em.lk { font-style: italic; }
 .btn.done { background: var(--water); color: var(--night); }
 .builder-edit { margin-top: 32px; }
 
-.block-group { margin-top: 8px; }
-.block-group + .block-group { margin-top: 36px; }
 .block-group > .social-note { margin-bottom: 14px; }
 .block-item + .block-item { margin-top: 16px; }
 .block-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
@@ -397,17 +395,37 @@ em.lk { font-style: italic; }
 .copy-btn:hover { background: var(--water-25); }
 .copy-btn.done { background: var(--water); }
 
-.scene-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
-.scene-card { display: flex; flex-direction: column; padding: 22px; background: var(--paper); border: 1px solid var(--border); }
-.scene-card h3 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: 20px; line-height: 1.15; margin-block: 12px 8px; }
-.scene-card .prompt-block { flex: 1; background: var(--dawn-10); }
-.scene-card .button-row { margin-top: 14px; }
 .scene-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 12px; color: var(--muted); }
 .scene-id { font-weight: 600; color: var(--night); }
 .scene-meta .status { margin-left: auto; padding: 3px 10px; border: 1px solid var(--night); border-radius: 999px; color: var(--night); font-weight: 600; text-transform: uppercase; font-size: 11px; }
-.scene-card.blocked .status { border-color: var(--destructive); color: var(--destructive); }
-.scene-card.blocked { background: var(--powder-10); }
-.scene-combo { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.scene-combo { font-size: 13px; color: var(--muted); margin-top: 10px; }
+.builder-meta .info { flex-basis: 100%; color: var(--night); }
+
+.case-list { display: grid; gap: 24px; margin-top: 28px; }
+.case { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; padding: 24px; background: var(--paper); border: 1px solid var(--border); }
+.case-media { display: grid; gap: 8px; align-content: start; }
+.case-media.two { grid-template-columns: 1fr 1fr; }
+.case-media:not(.two) a { max-width: 75%; }
+.case-media img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: var(--powder-25); }
+.case-empty { display: grid; place-content: center; text-align: center; gap: 6px; aspect-ratio: 4 / 5; max-width: 60%; background: var(--powder-25); border: 1px dashed color-mix(in srgb, var(--destructive) 50%, transparent); padding: 20px; }
+.case-empty span { font-family: var(--font-display); text-transform: uppercase; font-size: 20px; }
+.case-empty p { font-size: 13px; color: var(--muted); }
+.case h3 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: 24px; line-height: 1.12; margin-block: 12px 16px; }
+.case-label { font-size: 12px; font-weight: 600; text-transform: uppercase; margin-top: 18px; }
+.case-brief { font-size: 16px; line-height: 1.5; margin-top: 6px; }
+.case .guide-list { margin-top: 4px; }
+.case.blocked .status { border-color: var(--destructive); color: var(--destructive); }
+.case.blocked { background: var(--powder-10); }
+.case-prompt { margin-top: 18px; }
+.case-prompt summary, .block-group summary { cursor: pointer; font-size: 14px; font-weight: 600; }
+.case-prompt pre { margin-top: 10px; }
+.case-add { margin-top: 32px; }
+
+.block-group { border-top: 1px solid var(--border); padding-block: 16px; }
+.block-group:last-child { border-bottom: 1px solid var(--border); }
+.block-group summary { font-size: 13px; text-transform: uppercase; }
+.block-group[open] > .social-note { margin-block: 10px 14px; }
+.block-group .block-item:first-of-type { margin-top: 12px; }
 
 @media (max-width: 1100px) {
   .builder { grid-template-columns: 1fr; }
@@ -415,6 +433,6 @@ em.lk { font-style: italic; }
   .prompt-anatomy { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 767px) {
-  .prompt-anatomy, .scene-list { grid-template-columns: 1fr; }
+  .prompt-anatomy, .case { grid-template-columns: 1fr; }
   .builder { padding: 20px 16px; }
 }

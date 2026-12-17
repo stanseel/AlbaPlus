@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <!-- Adobe Fonts-webproject "Alba+ brandguide" (stanseel) -->
 <link rel="stylesheet" href="https://use.typekit.net/pxh1lom.css">
-<link rel="stylesheet" href="assets/css/guide.css?v=2.5">
+<link rel="stylesheet" href="assets/css/guide.css?v=2.6">
 </head>
 <body>
 
@@ -47,10 +47,10 @@
       <p class="eyebrow">Op deze pagina</p>
       <nav aria-label="Onderdelen">
         <a href="#werkwijze"><span>01</span>Zo werkt het<svg><use href="#arrow"/></svg></a>
-        <a href="#bouwer"><span>02</span>Prompt bouwen<svg><use href="#arrow"/></svg></a>
-        <a href="#blokken"><span>03</span>Merkblokken<svg><use href="#arrow"/></svg></a>
-        <a href="#scenes"><span>04</span>Scènes<svg><use href="#arrow"/></svg></a>
-        <a href="#bewerken"><span>05</span>Foto’s bewerken<svg><use href="#arrow"/></svg></a>
+        <a href="#generator"><span>02</span>Prompt maken<svg><use href="#arrow"/></svg></a>
+        <a href="#cases"><span>03</span>Cases<svg><use href="#arrow"/></svg></a>
+        <a href="#bewerken"><span>04</span>Foto’s bewerken<svg><use href="#arrow"/></svg></a>
+        <a href="#blokken"><span>05</span>Merkblokken<svg><use href="#arrow"/></svg></a>
         <a href="#controle"><span>06</span>Controle &amp; valkuilen<svg><use href="#arrow"/></svg></a>
       </nav>
       <p class="claim">Eén shoot. Altijd.</p>
@@ -67,7 +67,7 @@
         </div>
 
         <ol class="prompt-anatomy">
-          <li class="own"><span>1</span><div><h3>Scene</h3><p>Wat er gebeurt: wie, welke handeling, waar in het kader. <strong>Zelf schrijven</strong> of een scène uit de bibliotheek nemen.</p></div></li>
+          <li class="own"><span>1</span><div><h3>Scene</h3><p>Wat er gebeurt: wie, welke handeling, waar in het kader. Dit is het enige wat <strong>jij</strong> beschrijft; de generator vult de rest aan.</p></div></li>
           <li><span>2</span><div><h3>Product</h3><p>Het blok van de drager (pot of blister). Weglaten als er geen product in beeld komt.</p></div></li>
           <li><span>3</span><div><h3>Style</h3><p>Altijd Campagne: directe flits, echte huid, beweging.</p></div></li>
           <li><span>4</span><div><h3>Set</h3><p>De achtergrond. Bij voorkeur een van de drie studiokleuren uit het palet.</p></div></li>
@@ -104,76 +104,64 @@
         </div>
       </section>
 
-      <!-- ============ 02 BOUWER ============ -->
-      <section class="guide-section" id="bouwer">
+      <!-- ============ 02 GENERATOR ============ -->
+      <section class="guide-section" id="generator">
         <div class="guide-section-heading">
           <p class="eyebrow">02 / Aan de slag</p>
-          <h2>Prompt bouwen.</h2>
-          <p>Kies een scène of schrijf je eigen scène, zet formaat, achtergrond en product, en kopieer de volledige prompt naar Higgsfield. De prompt is in het Engels: daar werken de modellen het best mee.</p>
+          <h2>Prompt maken.</h2>
+          <p>Beschrijf in een paar zinnen wat je wilt zien, in het Nederlands of het Engels. Kies wie er in beeld komt, de achtergrond en waar je tekst komt. De generator voegt de vaste Alba+-blokken toe en geeft een prompt die meteen klaar is voor Higgsfield.</p>
         </div>
 
-        <form class="builder" id="builder" onsubmit="return false">
+        <form class="builder" id="gen" onsubmit="return false">
           <div class="builder-fields">
-            <label>Scène
-              <select class="field" name="scene" id="f-scene"></select>
+            <label class="wide">Wat wil je zien?
+              <span class="hint">Eén moment, één handeling. Bijvoorbeeld: “Een vrouw lacht terwijl ze haar jas aantrekt in de wind, de pot steekt uit haar jaszak.”</span>
+              <textarea class="field" id="g-desc" rows="4" spellcheck="true" placeholder="Beschrijf het beeld…"></textarea>
             </label>
-            <label class="wide">Scene-tekst <span class="hint">Pas gerust aan. Beschrijf een vrouw van 45 tot 60, één handeling, en waar ze in het kader staat.</span>
-              <textarea class="field" name="text" id="f-text" rows="6" spellcheck="false"></textarea>
+            <fieldset><legend>Wie is er in beeld?</legend><div class="seg" id="g-person"></div></fieldset>
+            <fieldset><legend>Product in beeld</legend><div class="seg" id="g-product"></div></fieldset>
+            <label id="g-colour-wrap" hidden>Kleur van de capsule
+              <select class="field" id="g-colour"></select>
             </label>
-            <fieldset>
-              <legend>Formaat</legend>
-              <div class="seg" id="f-layout"></div>
-            </fieldset>
-            <fieldset>
-              <legend>Achtergrond</legend>
-              <div class="seg swatch-seg" id="f-set"></div>
-            </fieldset>
-            <fieldset>
-              <legend>Product in beeld</legend>
-              <div class="seg" id="f-product"></div>
-            </fieldset>
-            <label id="f-colour-wrap" hidden>Kleur van de capsule
-              <select class="field" name="colour" id="f-colour"></select>
-            </label>
+            <fieldset><legend>Achtergrond</legend><div class="seg swatch-seg" id="g-set"></div></fieldset>
+            <fieldset><legend>Formaat</legend><div class="seg" id="g-layout"></div></fieldset>
+            <fieldset><legend>Waar komt de tekst?</legend><div class="seg" id="g-zone"></div></fieldset>
           </div>
 
           <div class="builder-out">
-            <div class="builder-meta" id="b-meta"></div>
-            <pre class="prompt-block" id="b-out" aria-live="polite"></pre>
+            <div class="builder-meta" id="g-meta"></div>
+            <pre class="prompt-block" id="g-out" aria-live="polite"></pre>
             <div class="button-row">
-              <button class="btn btn-primary" type="button" id="b-copy">Kopieer prompt <svg><use href="#copy"/></svg></button>
+              <button class="btn btn-primary" type="button" id="g-copy">Kopieer prompt <svg><use href="#copy"/></svg></button>
+              <button class="btn btn-secondary" type="button" id="g-meta-copy">Kopieer voor ChatGPT of Claude <svg><use href="#copy"/></svg></button>
             </div>
+            <p class="guide-note">Werkt het beeld niet zoals je wilt? Kopieer de opdracht voor ChatGPT of Claude: die schrijft je beschrijving uit tot een volledige Engelse scène en geeft de hele prompt terug, met de vaste blokken erbij.</p>
           </div>
         </form>
       </section>
 
-      <!-- ============ 03 MERKBLOKKEN ============ -->
-      <section class="guide-section" id="blokken">
+      <!-- ============ 03 CASES ============ -->
+      <section class="guide-section" id="cases">
         <div class="guide-section-heading">
-          <p class="eyebrow">03 / Vaste tekst</p>
-          <h2>Merkblokken.</h2>
-          <p>Dit zijn de blokken die de bouwer gebruikt, los om te kopiëren. Neem ze letterlijk over. Werkt een blok niet goed, laat het Stijn weten: blokken worden alleen hier aangepast, nooit in één losse prompt.</p>
-        </div>
-        <div id="blocks"><noscript><p class="guide-note">Zet JavaScript aan om de blokken te zien.</p></noscript></div>
-      </section>
-
-      <!-- ============ 04 SCÈNES ============ -->
-      <section class="guide-section" id="scenes">
-        <div class="guide-section-heading">
-          <p class="eyebrow">04 / Bibliotheek</p>
-          <h2>Scènes.</h2>
-          <p>Scènes die al getest zijn, met de achtergrond en het product die erbij horen. Gebruik ze zoals ze zijn of als voorbeeld voor een eigen scène.</p>
+          <p class="eyebrow">03 / Wat we al probeerden</p>
+          <h2>Cases.</h2>
+          <p>Elke case toont wat we wilden, de prompt en het resultaat, en wat we ervan leerden. Gebruik ze als voorbeeld, niet als sjabloon: de bedoeling is dat er telkens nieuwe beelden bijkomen.</p>
         </div>
 
-        <div class="callout"><strong>Een goede scène</strong> heeft één persoon van rond de 50, één handeling die net gebeurt (lachen, zoeken, aanreiken), een plek in het kader (“rechts, afgesneden door de rand”) en een harde flitsschaduw op de achtergrond. Humor mag, ironie niet.</div>
+        <div class="callout"><strong>Een goede beschrijving</strong> heeft één persoon van rond de 50, één handeling die net gebeurt (lachen, zoeken, aanreiken), een plek in het kader (“rechts, afgesneden door de rand”) en een harde flitsschaduw op de achtergrond. Humor mag, ironie niet.</div>
 
-        <div class="scene-list" id="scene-list"></div>
+        <div class="case-list" id="case-list"></div>
+
+        <div class="social-accent case-add">
+          <p class="eyebrow">Een nieuwe case</p>
+          <p>Iets geprobeerd dat werkt, of juist niet? Bezorg Stijn je beschrijving, de prompt, het beste resultaat en wat je ervan leerde. Ook mislukte pogingen zijn een case: zo hoeft niemand dezelfde fout twee keer te maken.</p>
+        </div>
       </section>
 
-      <!-- ============ 05 BEWERKEN ============ -->
+      <!-- ============ 04 BEWERKEN ============ -->
       <section class="guide-section" id="bewerken">
         <div class="guide-section-heading">
-          <p class="eyebrow">05 / Bestaande foto’s</p>
+          <p class="eyebrow">04 / Bestaande foto’s</p>
           <div class="heading-row"><h2>Foto’s bewerken.</h2><span class="wip">Test</span></div>
           <p>Een echte foto, zoals uit de shoot van Heikki, kan een Alba+-laagje krijgen: een andere achtergrond, flitslicht of de pot in de hand. De persoon blijft exact wie ze is.</p>
         </div>
@@ -214,6 +202,16 @@
         </div>
 
         <p class="guide-note">Let op: bewerk alleen foto’s waarvan de licentie van de fotograaf en de toestemming van het model AI-bewerking toelaten. Twijfel je, vraag het eerst na.</p>
+      </section>
+
+      <!-- ============ 05 MERKBLOKKEN ============ -->
+      <section class="guide-section" id="blokken">
+        <div class="guide-section-heading">
+          <p class="eyebrow">05 / Naslag</p>
+          <h2>Merkblokken.</h2>
+          <p>De vaste blokken die de generator gebruikt, los om te kopiëren. Je hebt ze normaal niet nodig. Werkt een blok niet goed, laat het Stijn weten: blokken worden alleen hier aangepast, nooit in één losse prompt.</p>
+        </div>
+        <div id="blocks"><noscript><p class="guide-note">Zet JavaScript aan om de blokken te zien.</p></noscript></div>
       </section>
 
       <!-- ============ 06 CONTROLE ============ -->
@@ -285,119 +283,104 @@
 </footer>
 
 <script type="module">
-  import { MODEL, STYLE, SETS, PRODUCTS, CAPSULE_COLOURS, LAYOUTS, AVOID, avoidLine, SCENES, EDIT } from './social/prompt-blokken.js?v=1.0';
+  import { MODEL, STYLE, SETS, PRODUCTS, CAPSULE_COLOURS, LAYOUTS, avoidLine, CASES, PEOPLE, MOMENT, PRODUCT_IN_SCENE, ZONES, META, EDIT } from './social/prompt-blokken.js?v=2.0';
 
   const $ = s => document.querySelector(s);
-  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const STATUS = { test: 'Getest', blocked: 'Geblokkeerd' };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   async function copy(text, btn) {
     try { await navigator.clipboard.writeText(text); } catch (e) {}
-    const label = btn.firstChild.textContent;
-    btn.firstChild.textContent = 'Gekopieerd ';
+    const t = btn.firstChild, label = t.textContent;
+    t.textContent = 'Gekopieerd ';
     btn.classList.add('done');
-    setTimeout(() => { btn.firstChild.textContent = label; btn.classList.remove('done'); }, 1400);
+    setTimeout(() => { t.textContent = label; btn.classList.remove('done'); }, 1400);
   }
 
-  // ---------- 02 Bouwer ----------
-  const state = { scene: SCENES[0].id, layout: 'feed', set: SCENES[0].set, product: SCENES[0].product, colour: 'powder', text: SCENES[0].text };
-
-  $('#f-scene').innerHTML = SCENES.map(s => `<option value="${s.id}">${s.id} — ${esc(s.title)}${s.status === 'blocked' ? ' (geblokkeerd)' : ''}</option>`).join('') + '<option value="own">Eigen scène</option>';
-  $('#f-colour').innerHTML = Object.entries(CAPSULE_COLOURS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
-
-  const seg = (el, name, items, swatches = false) => {
+  const seg = (el, name, items, state, onChange, swatches = false) => {
     el.innerHTML = Object.entries(items).map(([k, v]) =>
       `<label><input type="radio" name="${name}" value="${k}">${swatches ? `<i style="background:${v.swatch}"></i>` : ''}<span>${esc(v.label)}</span></label>`).join('');
-    el.addEventListener('change', e => { state[name] = e.target.value; update(); });
+    el.addEventListener('change', e => { state[name] = e.target.value; onChange(); });
   };
-  seg($('#f-layout'), 'layout', LAYOUTS);
-  seg($('#f-set'), 'set', SETS, true);
-  seg($('#f-product'), 'product', PRODUCTS);
+  const sync = (state, names) => names.forEach(n => document.querySelectorAll(`input[name=${n}]`).forEach(i => i.checked = i.value === state[n]));
 
-  $('#f-scene').addEventListener('change', e => {
-    state.scene = e.target.value;
-    const s = SCENES.find(x => x.id === state.scene);
-    if (s) Object.assign(state, { set: s.set, product: s.product, text: s.text });
-    else state.text = 'SCENE: ';
-    update(true);
-    if (!s) $('#f-text').focus();
-  });
-  $('#f-text').addEventListener('input', e => { state.text = e.target.value; update(); });
-  $('#f-colour').addEventListener('change', e => { state.colour = e.target.value; update(); });
+  // ---------- 02 Generator ----------
+  const g = { desc: '', person: 'woman', product: 'none', colour: 'powder', set: 'powder', layout: 'feed', zone: 'top', sceneText: null, zoneText: null };
 
-  function buildPrompt() {
-    const s = SCENES.find(x => x.id === state.scene);
-    const layout = LAYOUTS[state.layout];
-    const zone = state.layout === 'feed' && s?.zone ? s.zone : layout.zone;
-    let scene = state.text.trim();
-    if (scene && !/^SCENE:/i.test(scene)) scene = 'SCENE: ' + scene;
-    const product = PRODUCTS[state.product].text.replace('{COLOUR}', CAPSULE_COLOURS[state.colour]);
-    return [scene, product, STYLE.text, SETS[state.set].text, layout.text(zone), avoidLine(state.product)].filter(Boolean).join('\n\n');
+  seg($('#g-person'), 'person', PEOPLE, g, genUpdate);
+  seg($('#g-product'), 'product', PRODUCTS, g, genUpdate);
+  seg($('#g-set'), 'set', SETS, g, genUpdate, true);
+  seg($('#g-layout'), 'layout', LAYOUTS, g, genUpdate);
+  seg($('#g-zone'), 'zone', ZONES, g, () => { g.zoneText = null; genUpdate(); });
+  $('#g-colour').innerHTML = Object.entries(CAPSULE_COLOURS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+  $('#g-colour').addEventListener('change', e => { g.colour = e.target.value; genUpdate(); });
+  $('#g-desc').addEventListener('input', e => { g.desc = e.target.value; g.sceneText = null; genUpdate(); });
+
+  function scene() {
+    if (g.sceneText) return g.sceneText;           // een case als vertrekpunt: scène zoals ze is
+    let d = g.desc.trim().replace(/\s+/g, ' ');
+    if (!d) d = '[Beschrijf hier wat je wilt zien.]';
+    if (!/[.!?]$/.test(d)) d += '.';
+    const extra = [PEOPLE[g.person].text, g.person === 'none' ? '' : MOMENT, PRODUCT_IN_SCENE[g.product] || ''];
+    if (g.person === 'none') extra.push('The direct flash throws a crisp, hard-edged shadow onto the backdrop.');
+    return 'SCENE: ' + d + ' ' + extra.filter(Boolean).join(' ');
   }
+  const blocks = () => {
+    const zone = g.zoneText || ZONES[g.zone][g.layout];
+    const product = PRODUCTS[g.product].text.replace('{COLOUR}', CAPSULE_COLOURS[g.colour]);
+    return [product, STYLE.text, SETS[g.set].text, LAYOUTS[g.layout].text(zone), avoidLine(g.product)].filter(Boolean).join('\n\n');
+  };
+  const prompt = () => scene() + '\n\n' + blocks();
 
-  function update(syncFields = false) {
-    if (syncFields) $('#f-text').value = state.text;
-    for (const n of ['layout', 'set', 'product']) document.querySelectorAll(`input[name=${n}]`).forEach(i => i.checked = i.value === state[n]);
-    $('#f-colour-wrap').hidden = state.product !== 'blister';
-    const s = SCENES.find(x => x.id === state.scene);
-    const ref = PRODUCTS[state.product].reference;
-    $('#b-meta').innerHTML = [
-      `<span>${MODEL.name} · ${MODEL.quality} · ${MODEL.resolution} · ${LAYOUTS[state.layout].ratio}</span>`,
+  function genUpdate() {
+    sync(g, ['person', 'product', 'set', 'layout', 'zone']);
+    $('#g-colour-wrap').hidden = g.product !== 'blister';
+    const ref = PRODUCTS[g.product].reference;
+    $('#g-meta').innerHTML = [
+      `<span>${MODEL.name} · ${MODEL.quality} · ${MODEL.resolution} · ${LAYOUTS[g.layout].ratio}</span>`,
       ref ? `<span class="need">Upload als referentie: ${ref}</span>` : '<span>Geen referentiebeeld nodig</span>',
-      s?.status === 'blocked' ? '<span class="warn">Deze scène werd geweigerd door Higgsfield. Herschrijf ze eerst (zie 06).</span>' : '',
+      g.sceneText ? '<span class="info">Vertrekpunt: een case. Pas de beschrijving aan om er iets nieuws van te maken.</span>' : '',
     ].join('');
-    $('#b-out').textContent = buildPrompt();
+    $('#g-out').textContent = prompt();
   }
-  $('#b-copy').addEventListener('click', e => copy(buildPrompt(), e.currentTarget));
-  update(true);
+  $('#g-copy').addEventListener('click', e => copy(prompt(), e.currentTarget));
+  $('#g-meta-copy').addEventListener('click', e => copy(META(g.desc.trim() || '[beschrijving]', blocks()), e.currentTarget));
+  genUpdate();
 
-  // ---------- 03 Merkblokken ----------
-  const block = (title, text, note = '') => `
-    <div class="block-item">
-      <div class="block-head"><h3>${title}</h3><button class="copy-btn" type="button" data-text="${esc(text)}" aria-label="Kopieer ${esc(title.replace(/<[^>]+>/g, ''))}">Kopieer <svg><use href="#copy"/></svg></button></div>
-      ${note ? `<p class="block-note">${note}</p>` : ''}
-      <pre class="prompt-block small">${esc(text)}</pre>
-    </div>`;
-  const group = (label, intro, items) => `<div class="block-group"><h3 class="social-sub">${label}</h3>${intro ? `<p class="social-note">${intro}</p>` : ''}${items.join('')}</div>`;
-
-  $('#blocks').innerHTML = [
-    group('Product', 'Altijd met het juiste referentiebeeld. Bij de blister vul je de kleur van de capsule in.', [
-      block(PRODUCTS.jar.label, PRODUCTS.jar.text, 'Referentie: packshot van de pot.'),
-      block(PRODUCTS.blister.label, PRODUCTS.blister.text, 'Referentie: foto van de blister. Vervang {COLOUR}, bv. Salt Water (#9FBED0).'),
-    ]),
-    group('Style', '', [block(STYLE.label, STYLE.text)]),
-    group('Set', 'De drie studiokleuren zijn de standaard. Slaapkamer en interieur alleen als de scène erom vraagt.', Object.values(SETS).map(s => block(`<i class="dot" style="background:${s.swatch}"></i>${s.label}`, s.text))),
-    group('Layout', 'De zin over de lege zone mag je aanpassen aan de scène: “Keep the left ~50% …”.', Object.values(LAYOUTS).map(l => block(l.label, l.text(l.zone)))),
-    group('Avoid', 'Eén regel: het algemene deel, het campagnedeel en het deel van het product.', [
-      block('Zonder product', avoidLine('none')),
-      block('Met de pot', avoidLine('jar')),
-      block('Met de blister', avoidLine('blister')),
-    ]),
-  ].join('');
-
-  // ---------- 04 Scènes ----------
-  $('#scene-list').innerHTML = SCENES.map(s => `
-    <article class="scene-card ${s.status}">
-      <div class="scene-meta">
-        <span class="scene-id">${s.id}</span>
-        <span>${esc(s.kind)}</span>
-        <span class="status">${STATUS[s.status]}</span>
+  // ---------- 03 Cases ----------
+  $('#case-list').innerHTML = CASES.map(c => `
+    <article class="case ${c.status}" id="case-${c.id}">
+      <div class="case-media ${c.images.length > 1 ? 'two' : ''}">
+        ${c.images.length
+          ? c.images.map((src, i) => `<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="Resultaat ${i + 1} van case ${c.id}: ${esc(c.title)}" loading="lazy" width="1792" height="2240"></a>`).join('')
+          : `<div class="case-empty"><span>Geen beeld</span><p>Geweigerd door het inhoudsfilter van Higgsfield.</p></div>`}
       </div>
-      <h3>${esc(s.title)}</h3>
-      <p class="scene-combo"><i class="dot" style="background:${SETS[s.set].swatch}"></i>${esc(SETS[s.set].label)} · ${esc(PRODUCTS[s.product].label)}${s.zone ? ' · eigen tekstzone' : ''}</p>
-      <pre class="prompt-block small">${esc(s.text)}</pre>
-      <div class="button-row">
-        <button class="btn btn-secondary use-scene" type="button" data-id="${s.id}">Gebruik in de bouwer <svg><use href="#arrow"/></svg></button>
+      <div class="case-body">
+        <div class="scene-meta">
+          <span class="scene-id">${c.id}</span><span>${esc(c.kind)}</span>
+          <span class="status">${c.status === 'ok' ? 'Werkt' : 'Geweigerd'}</span>
+        </div>
+        <h3>${esc(c.title)}</h3>
+        <p class="case-label">Wat we wilden</p>
+        <p class="case-brief">${esc(c.brief)}</p>
+        <p class="scene-combo"><i class="dot" style="background:${SETS[c.set].swatch}"></i>${esc(SETS[c.set].label)} · ${esc(PRODUCTS[c.product].label)}</p>
+        <p class="case-label">Wat we leerden</p>
+        <ul class="guide-list">${c.learned.map(l => `<li>${esc(l)}</li>`).join('')}</ul>
+        <details class="case-prompt"><summary>Bekijk de scène</summary><pre class="prompt-block small">${esc(c.text)}</pre></details>
+        <div class="button-row">
+          <button class="btn btn-secondary use-case" type="button" data-id="${c.id}">Vertrek van deze case <svg><use href="#arrow"/></svg></button>
+        </div>
       </div>
     </article>`).join('');
 
-  document.querySelectorAll('.use-scene').forEach(b => b.addEventListener('click', () => {
-    $('#f-scene').value = b.dataset.id;
-    $('#f-scene').dispatchEvent(new Event('change'));
-    $('#bouwer').scrollIntoView();
+  document.querySelectorAll('.use-case').forEach(b => b.addEventListener('click', () => {
+    const c = CASES.find(x => x.id === b.dataset.id);
+    Object.assign(g, { desc: c.brief, product: c.product, set: c.set, layout: 'feed', sceneText: c.text, zoneText: c.zone || null, zone: c.zone ? g.zone : 'top' });
+    $('#g-desc').value = c.brief;
+    genUpdate();
+    $('#generator').scrollIntoView();
   }));
 
-  // ---------- 05 Bewerken ----------
+  // ---------- 04 Bewerken ----------
   let variant = EDIT.variants[0].id;
   const editPrompt = () => {
     const v = EDIT.variants.find(x => x.id === variant);
@@ -408,7 +391,30 @@
   $('#e-out').textContent = editPrompt();
   $('#e-copy').addEventListener('click', e => copy(editPrompt(), e.currentTarget));
 
-  // ---------- Kopieerknoppen bij de blokken ----------
+  // ---------- 05 Merkblokken ----------
+  const block = (title, text, note = '') => `
+    <div class="block-item">
+      <div class="block-head"><h3>${title}</h3><button class="copy-btn" type="button" data-text="${esc(text)}" aria-label="Kopieer ${esc(title.replace(/<[^>]+>/g, ''))}">Kopieer <svg><use href="#copy"/></svg></button></div>
+      ${note ? `<p class="block-note">${note}</p>` : ''}
+      <pre class="prompt-block small">${esc(text)}</pre>
+    </div>`;
+  const group = (label, intro, items) => `<details class="block-group"><summary>${label}</summary>${intro ? `<p class="social-note">${intro}</p>` : ''}${items.join('')}</details>`;
+
+  $('#blocks').innerHTML = [
+    group('Product', 'Altijd met het juiste referentiebeeld. Bij de blister vul je de kleur van de capsule in.', [
+      block(PRODUCTS.jar.label, PRODUCTS.jar.text, 'Referentie: packshot van de pot.'),
+      block(PRODUCTS.blister.label, PRODUCTS.blister.text, 'Referentie: foto van de blister. Vervang {COLOUR}, bv. Salt Water (#9FBED0).'),
+    ]),
+    group('Style', '', [block(STYLE.label, STYLE.text)]),
+    group('Set', 'De drie studiokleuren zijn de standaard. Slaapkamer en interieur alleen als de scène erom vraagt.', Object.values(SETS).map(s => block(`<i class="dot" style="background:${s.swatch}"></i>${s.label}`, s.text))),
+    group('Layout', 'De zin over de lege zone mag je aanpassen aan de scène.', Object.values(LAYOUTS).map(l => block(l.label, l.text(l.zone)))),
+    group('Avoid', 'Eén regel: het algemene deel, het campagnedeel en het deel van het product.', [
+      block('Zonder product', avoidLine('none')),
+      block('Met de pot', avoidLine('jar')),
+      block('Met de blister', avoidLine('blister')),
+    ]),
+  ].join('');
+
   document.addEventListener('click', e => {
     const b = e.target.closest('.copy-btn');
     if (b) copy(b.dataset.text, b);
