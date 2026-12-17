@@ -436,3 +436,4 @@ em.lk { font-style: italic; }
   .prompt-anatomy, .case { grid-template-columns: 1fr; }
   .builder { padding: 20px 16px; }
 }
+.builder [hidden] { display: none; }
