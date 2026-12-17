@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI-prompts voor social beelden — Alba+ Brand Essentials</title>
-<meta name="description" content="Hoe je met Higgsfield beelden maakt voor de socials van Alba+: merkblokken, scènes en een promptbouwer.">
+<meta name="description" content="Hoe je met een AI-beeldgenerator beelden maakt voor de socials van Alba+: een promptgenerator, cases en merkblokken.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
@@ -35,7 +35,7 @@
     <div>
       <p class="eyebrow">Alba+ / Brand Essentials / 11 Socials / AI-prompts</p>
       <h1>Beelden met AI.<br><em class="lk">Herkenbaar Alba+.</em></h1>
-      <p>Zo maak je in Higgsfield foto’s voor onze socials die eruitzien alsof ze uit dezelfde shoot komen. Je schrijft alleen wat er gebeurt; de rest ligt vast.</p>
+      <p>Zo maak je met een AI-beeldgenerator foto’s voor onze socials die eruitzien alsof ze uit dezelfde shoot komen. Je schrijft alleen wat er gebeurt; de rest ligt vast.</p>
     </div>
     <div class="guide-mark" aria-hidden="true">
       <img src="assets/logo/alba-logo-nightwatch.svg" alt="">
@@ -77,18 +77,18 @@
 
         <div class="rule-grid three">
           <div>
-            <h3>Instellingen</h3>
+            <h3>Welke tool?</h3>
             <ul class="guide-list">
-              <li>Model: <strong>GPT Image 2.6</strong></li>
-              <li>Kwaliteit <em>high</em>, resolutie 2k</li>
-              <li>Formaat 4:5 (feed) of 9:16 (story)</li>
-              <li>±2 credits per beeld. Maak er twee per prompt.</li>
+              <li>Elke beeldgenerator die een referentiebeeld aanvaardt. De cases zijn gemaakt met GPT Image 2.6.</li>
+              <li>Kies de hoogste kwaliteit en resolutie.</li>
+              <li>Formaat 4:5 (feed) of 9:16 (story).</li>
+              <li>Maak er telkens een paar en kies het beste.</li>
             </ul>
           </div>
           <div>
             <h3>Altijd een referentie</h3>
             <ul class="guide-list">
-              <li>Komt er een product in beeld, upload dan de packshot als <em>image reference</em>.</li>
+              <li>Komt er een product in beeld, voeg dan de packshot toe als referentiebeeld.</li>
               <li>Zonder referentie verzint het model zelf een label en een logo.</li>
               <li>Exact één product per beeld.</li>
             </ul>
@@ -109,16 +109,15 @@
         <div class="guide-section-heading">
           <p class="eyebrow">02 / Aan de slag</p>
           <h2>Prompt maken.</h2>
-          <p>Beschrijf in een paar zinnen wat je wilt zien, in het Nederlands of het Engels. Kies wie er in beeld komt, de achtergrond en waar je tekst komt. De generator voegt de vaste Alba+-blokken toe en geeft een prompt die meteen klaar is voor Higgsfield.</p>
+          <p>Beschrijf in een paar zinnen wat je wilt zien, in het Nederlands of het Engels. Kies het product, de achtergrond en waar je tekst komt. De generator voegt de vaste Alba+-blokken toe en geeft een prompt die je meteen in je beeldgenerator plakt.</p>
         </div>
 
         <form class="builder" id="gen" onsubmit="return false">
           <div class="builder-fields">
             <label class="wide">Wat wil je zien?
-              <span class="hint">Eén moment, één handeling. Bijvoorbeeld: “Een vrouw lacht terwijl ze haar jas aantrekt in de wind, de pot steekt uit haar jaszak.”</span>
+              <span class="hint">Eén moment, één handeling. Zeg wie je ziet, en de leeftijd als die ertoe doet. Bijvoorbeeld: “Een vrouw van rond de 50 lacht terwijl ze haar jas aantrekt in de wind, de pot steekt uit haar jaszak.”</span>
               <textarea class="field" id="g-desc" rows="4" spellcheck="true" placeholder="Beschrijf het beeld…"></textarea>
             </label>
-            <fieldset><legend>Wie is er in beeld?</legend><div class="seg" id="g-person"></div></fieldset>
             <fieldset><legend>Product in beeld</legend><div class="seg" id="g-product"></div></fieldset>
             <label id="g-colour-wrap" hidden>Kleur van de capsule
               <select class="field" id="g-colour"></select>
@@ -145,10 +144,10 @@
         <div class="guide-section-heading">
           <p class="eyebrow">03 / Wat we al probeerden</p>
           <h2>Cases.</h2>
-          <p>Elke case toont wat we wilden, de prompt en het resultaat, en wat we ervan leerden. Gebruik ze als voorbeeld, niet als sjabloon: de bedoeling is dat er telkens nieuwe beelden bijkomen.</p>
+          <p>Elke case toont wat we wilden, de prompt en het resultaat, en wat we ervan leerden. Gebruik ze als voorbeeld, niet als sjabloon: de bedoeling is dat er telkens nieuwe beelden bijkomen. De eerste vijf zijn gemaakt met een vroegere versie van de vaste blokken.</p>
         </div>
 
-        <div class="callout"><strong>Een goede beschrijving</strong> heeft één persoon tussen 35 en 60, één handeling die net gebeurt (lachen, zoeken, aanreiken), een plek in het kader (“rechts, afgesneden door de rand”) en een harde flitsschaduw op de achtergrond. Humor mag, ironie niet.</div>
+        <div class="callout"><strong>Een goede beschrijving</strong> heeft één moment dat net gebeurt (lachen, zoeken, aanreiken, een hond die trekt), een plek in het kader (“rechts, afgesneden door de rand”) en een harde flitsschaduw op de achtergrond. Humor mag, ironie niet.</div>
 
         <div class="case-list" id="case-list"></div>
       </section>
@@ -165,8 +164,8 @@
           <div>
             <h3>Instellingen</h3>
             <ul class="guide-list">
-              <li>Model: <strong>Seedream 5.5</strong>, 2k, aspect <em>auto</em></li>
-              <li>De foto gaat mee als <em>image reference</em></li>
+              <li>Een model dat foto’s bewerkt en de rest ongemoeid laat (getest met Seedream 5.5).</li>
+              <li>De foto gaat mee als referentiebeeld.</li>
               <li>Bij “Product erin”: ook de packshot van de pot uploaden</li>
             </ul>
           </div>
@@ -248,8 +247,8 @@
 
         <div class="rule-grid">
           <div>
-            <h3>Geweigerd door Higgsfield?</h3>
-            <p>Het inhoudsfilter blokkeert soms een scène, vooral met bed, huid of veel lichaam in beeld. Herschrijf dan de scène: minder lichaam, meer handeling of voorwerp. De vaste blokken laat je staan.</p>
+            <h3>Geweigerd door de tool?</h3>
+            <p>Beeldgenerators weigeren soms een scène, ook een onschuldige. Probeer eerst gewoon opnieuw. Gebeurt het telkens, dan zit het meestal in bed, huid of veel lichaam in beeld. Herschrijf dan de scène: minder lichaam, meer handeling of voorwerp. De vaste blokken laat je staan.</p>
           </div>
           <div>
             <h3>Iets dat goed werkt?</h3>
@@ -277,7 +276,7 @@
 </footer>
 
 <script type="module">
-  import { MODEL, STYLE, SETS, PRODUCTS, CAPSULE_COLOURS, LAYOUTS, avoidLine, CASES, PEOPLE, MOMENT, PRODUCT_IN_SCENE, ZONES, META, EDIT } from './social/prompt-blokken.js?v=2.1';
+  import { MODEL, STYLE, SETS, PRODUCTS, CAPSULE_COLOURS, LAYOUTS, avoidLine, CASES, MOMENT, PRODUCT_IN_SCENE, ZONES, META, EDIT } from './social/prompt-blokken.js?v=2.3';
 
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -298,9 +297,8 @@
   const sync = (state, names) => names.forEach(n => document.querySelectorAll(`input[name=${n}]`).forEach(i => i.checked = i.value === state[n]));
 
   // ---------- 02 Generator ----------
-  const g = { desc: '', person: 'woman', product: 'none', colour: 'powder', set: 'powder', layout: 'feed', zone: 'top', sceneText: null, zoneText: null };
+  const g = { desc: '', product: 'none', colour: 'powder', set: 'powder', layout: 'feed', zone: 'top', sceneText: null, zoneText: null };
 
-  seg($('#g-person'), 'person', PEOPLE, g, genUpdate);
   seg($('#g-product'), 'product', PRODUCTS, g, genUpdate);
   seg($('#g-set'), 'set', SETS, g, genUpdate, true);
   seg($('#g-layout'), 'layout', LAYOUTS, g, genUpdate);
@@ -314,8 +312,7 @@
     let d = g.desc.trim().replace(/\s+/g, ' ');
     if (!d) d = '[Beschrijf hier wat je wilt zien.]';
     if (!/[.!?]$/.test(d)) d += '.';
-    const extra = [PEOPLE[g.person].text, g.person === 'none' ? '' : MOMENT, PRODUCT_IN_SCENE[g.product] || ''];
-    if (g.person === 'none') extra.push('The direct flash throws a crisp, hard-edged shadow onto the backdrop.');
+    const extra = [MOMENT, PRODUCT_IN_SCENE[g.product] || ''];
     return 'SCENE: ' + d + ' ' + extra.filter(Boolean).join(' ');
   }
   const blocks = () => {
@@ -326,11 +323,11 @@
   const prompt = () => scene() + '\n\n' + blocks();
 
   function genUpdate() {
-    sync(g, ['person', 'product', 'set', 'layout', 'zone']);
+    sync(g, ['product', 'set', 'layout', 'zone']);
     $('#g-colour-wrap').hidden = g.product !== 'blister';
     const ref = PRODUCTS[g.product].reference;
     $('#g-meta').innerHTML = [
-      `<span>${MODEL.name} · ${MODEL.quality} · ${MODEL.resolution} · ${LAYOUTS[g.layout].ratio}</span>`,
+      `<span>Formaat ${LAYOUTS[g.layout].ratio} · hoogste kwaliteit</span>`,
       ref ? `<span class="need">Upload als referentie: ${ref}</span>` : '<span>Geen referentiebeeld nodig</span>',
       g.sceneText ? '<span class="info">Vertrekpunt: een case. Pas de beschrijving aan om er iets nieuws van te maken.</span>' : '',
     ].join('');
@@ -346,13 +343,12 @@
       <div class="case-media ${c.images.length > 1 ? 'two' : ''}">
         ${c.images.length
           ? c.images.map((src, i) => `<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="Resultaat ${i + 1} van case ${c.id}: ${esc(c.title)}" loading="lazy" width="1792" height="2240"></a>`).join('')
-          : `<div class="case-empty"><span>Geen beeld</span><p>Geweigerd door het inhoudsfilter van Higgsfield.</p></div>`}
+          : `<div class="case-empty"><span>Nog geen beeld</span></div>`}
       </div>
       <div class="case-body">
         <div class="scene-meta">
           <span class="scene-id">${c.id}</span><span>${esc(c.kind)}</span>
-          <span class="status">${c.status === 'ok' ? 'Werkt' : 'Geweigerd'}</span>
-        </div>
+                  </div>
         <h3>${esc(c.title)}</h3>
         <p class="case-label">Wat we wilden</p>
         <p class="case-brief">${esc(c.brief)}</p>

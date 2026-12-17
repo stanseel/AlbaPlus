@@ -1,4 +1,4 @@
-// Alba+ — AI-prompts voor social beelden (Higgsfield).
+// Alba+ — AI-prompts voor social beelden (voor elke beeldgenerator; getest met GPT Image 2.6).
 // Eén bron voor de pagina social-prompts.html: de merkblokken, de scènes en de bouwer lezen allemaal hieruit.
 // Pas je een blok aan, doe het hier. Bron: "ALBA+ Prompt-bibliotheek — merkblokken" (Stijn, nov 2026).
 
@@ -6,12 +6,11 @@ export const MODEL = {
   name: 'GPT Image 2.6',
   quality: 'high',
   resolution: '2k',
-  cost: '±2 credits per beeld',
 };
 
 export const STYLE = {
   label: 'Campagne (flash)',
-  text: 'STYLE: Realistic textures and rendering. Styled and photographed in the spirit of Brianna Capozzi and Juergen Teller. Dynamic campaign aesthetic. Flash is intentional, illuminating the model perfectly and creating ambience: direct on-camera flash, crisp hard-edged shadow cast onto the backdrop, slight specular highlights on skin and glass, gently falling-off edges. Poses are dynamic and caught in the moment. 50mm L lens; Canon R6 Mark II. Real unretouched skin with pores, fine lines, natural texture; no plastic smoothing. Subtle film-like grain.',
+  text: 'STYLE: Realistic textures and rendering. Editorial fashion-campaign photography. Dynamic campaign aesthetic. Flash is intentional, lighting the subject and creating ambience: direct on-camera flash, crisp hard-edged shadow cast onto the backdrop, slight specular highlights, gently falling-off edges. Poses are dynamic and caught in the moment. 50mm lens. Real, natural faces with fine lines and natural texture; no plastic smoothing. Subtle film-like grain.',
 };
 
 const WARDROBE = 'Wardrobe and accessories quiet and premium: cream, off-white, warm sand, no logos.';
@@ -55,15 +54,14 @@ export const LAYOUTS = {
 };
 
 export const AVOID = {
-  general: 'stock-photo look, cut-out or pasted-in feeling, glossy CGI, distorted, extra or invented text, garbled letters, altered or misspelled logo, any added text or watermark',
-  campaign: 'soft beauty lighting, plastic retouched skin, young models in their twenties, distorted hands or extra fingers, extra products floating in the frame',
+  general: 'stock-photo look, cut-out or pasted-in feeling, glossy CGI, invented text, garbled letters, altered or misspelled logo, any added text or watermark',
+  campaign: 'soft beauty lighting, plastic retouched look, distorted hands, extra products floating in the frame',
 };
 export const avoidLine = (product) => 'AVOID: ' + [AVOID.general, AVOID.campaign, PRODUCTS[product]?.avoid].filter(Boolean).join(', ') + '.';
 
 // Cases: prompts die al getest zijn, met het resultaat en wat we ervan leerden.
-// status: 'ok' = bruikbaar · 'blocked' = Higgsfield weigert, herschrijven.
 // zone: eigen tekstzone die de standaardzin van de LAYOUT vervangt (feed).
-// images: resultaten uit Higgsfield (26 nov 2026).
+// images: resultaten (GPT Image 2.6, nov–dec 2026).
 const HF = 'https://d8j0ntlcm91z4.cloudfront.net/user_3Avw2g8OKuNNpRX0wG8WNi4nsRX/';
 export const CASES = [
   {
@@ -105,29 +103,25 @@ export const CASES = [
     text: 'SCENE: a woman around 50 at home in the evening, sitting on the edge of a low velvet armchair, an oversized cream faux-fur coat slipping off one shoulder over a simple ivory silk slip dress, fanning her face with a folded paper fan, eyes closed, a small wry smile — a hot flash moment, elegant and humorous. Direct flash lights her. She sits in the right third of the frame.',
   },
   {
-    id: 'C03', title: 'Klaarwakker in het dekbed', kind: 'Carrousel · uitleg', status: 'blocked', set: 'bedroom', product: 'none',
-    brief: 'Een vrouw van rond de 50 zit ’s nachts rechtop in bed, helemaal ingepakt in een wit dekbed, klaarwakker.',
-    learned: ['Twee keer geweigerd door het inhoudsfilter: bed en nacht samen liggen gevoelig.', 'Probeer het moment zonder bed: aan de keukentafel om drie uur ’s nachts, of met een kop thee bij het raam.'],
-    images: [],
-    text: 'SCENE: a woman around 50 sitting upright in bed at night, completely wrapped in a thick white down duvet like a cocoon, only her face visible from the eyebrows to the chin, eyes wide open and slightly amused, wide awake. Crumpled white cotton pillows around her. Direct flash in a dark bedroom: the white duvet glows. Humorous, tender, relatable. Her face sits in the lower half of the frame.',
+    id: 'N01', title: 'Lachen in de wind', kind: 'Merkbeeld', status: 'ok', set: 'dawn', product: 'none',
+    brief: 'Een vrouw lacht terwijl ze haar jas aantrekt in de wind, haar haar waait voor haar gezicht.',
+    learned: ['Gemaakt met de generator, vanuit een beschrijving in het Nederlands: dat werkt.', 'Wind en flits samen geven beweging zonder dat het geposeerd oogt.', 'Dawn Light kleurt in de flits warmer dan op scherm: kies Muted Powder als je het zachter wilt.'],
+    images: [HF + 'hf_20261217_172406_8a7da22f-44d6-4e7a-8301-bef631ae584f.png'],
+    text: 'SCENE: Een vrouw lacht terwijl ze haar jas aantrekt in de wind, haar haar waait voor haar gezicht. One clear moment, caught naturally, never posed. The direct flash throws a crisp, hard-edged shadow onto the backdrop.',
   },
   {
-    id: 'C06', title: 'Glas water en capsule', kind: 'Carrousel · afsluiter', status: 'blocked', set: 'dawn', product: 'none',
-    brief: 'Close-up van twee handen: de ene houdt een kristallen glas water, de andere een capsule, alsof ze die zo gaat innemen.',
-    learned: ['Twee keer geweigerd: “capsule innemen” lijkt het filter op medicatie te doen denken.', 'Toon liever de pot of de blister op tafel naast het glas, zonder het innemen zelf.'],
-    images: [],
-    text: 'SCENE: close-up of two hands of a woman around 50 entering the frame from the bottom: one hand holds a heavy cut-crystal tumbler of still water, the other hand holds a single smooth off-white plant-based capsule between thumb and index finger, raised slightly, as if about to take it. Natural hands with short unpolished nails and a thin gold ring. Direct flash: sparkling highlights and caustics in the crystal glass, a crisp shadow of hands and glass on the backdrop. The hands and glass sit in the lower half of the frame.',
+    id: 'N02', title: 'Wandelen met de hond', kind: 'Merkbeeld', status: 'ok', set: 'water', product: 'none',
+    zone: 'Keep the left ~50% of the frame as calm, empty backdrop for a headline and text that will be added later in design software; the subject sits on the right.',
+    brief: 'Een vrouw wandelt met haar kleine hondje dat plots aan de leiband trekt; ze lacht en zet een grote stap mee.',
+    learned: ['Een dier brengt meteen beweging en humor in het beeld.', 'De gevraagde ruimte links voor tekst is netjes vrijgebleven.', 'Zonder leeftijd in de beschrijving kiest het model iemand jonger. Hoort de doelgroep in beeld, schrijf dan “een vrouw van rond de 50”.'],
+    images: [HF + 'hf_20261217_172550_4ead3061-5cbd-4add-bfda-929b88f09d42.png', HF + 'hf_20261217_172550_459ea61e-c02e-49e5-a485-a91d1826526d.png'],
+    text: 'SCENE: Een vrouw wandelt met haar kleine hondje dat plots aan de leiband trekt; ze lacht en zet een grote stap mee. One clear moment, caught naturally, never posed. The direct flash throws a crisp, hard-edged shadow onto the backdrop.',
   },
 ];
 
 // Generator: zinnen die bij een eenvoudige beschrijving komen.
-export const PEOPLE = {
-  woman: { label: 'Vrouw (35–60)', text: 'The person is a real woman aged between 35 and 60, natural hair (greying is welcome), minimal make-up, real unretouched skin, quiet premium clothing in cream, off-white or warm sand.' },
-  hands: { label: 'Alleen handen', text: 'Only the hands and forearms of a woman aged between 35 and 60 are in frame: natural veins, short unpolished nails, a thin gold ring, a cream knit sleeve.' },
-  none:  { label: 'Geen persoon', text: 'No people in the frame; a calm still life with natural objects.' },
-};
-export const MOMENT = 'One clear action, caught in the moment, natural and candid, never posed. The direct flash throws a crisp, hard-edged shadow onto the backdrop.';
-export const PRODUCT_IN_SCENE = { jar: 'The alba+ jar is clearly visible and part of the action.', blister: 'The alba+ blister is clearly visible and part of the action.' };
+export const MOMENT = 'One clear moment, caught naturally, never posed. The direct flash throws a crisp, hard-edged shadow onto the backdrop.';
+export const PRODUCT_IN_SCENE = { jar: 'The alba+ jar is clearly visible and part of the moment.', blister: 'The alba+ blister is clearly visible and part of the moment.' };
 export const ZONES = {
   top:    { label: 'Boven',  feed: LAYOUTS.feed.zone, story: LAYOUTS.story.zone },
   bottom: { label: 'Onder',  feed: 'Keep the lower ~30% of the frame as calm, empty backdrop for a headline that will be added later in design software; the subject sits in the upper part.', story: 'Keep the lower ~35% of the frame as calm, empty backdrop for text added later, and the upper ~15% free of important details; the subject sits in the upper middle.' },
@@ -137,9 +131,9 @@ export const ZONES = {
 };
 
 // Opdracht voor ChatGPT of Claude: maakt van de beschrijving een Engelse SCENE en geeft de volledige prompt terug.
-export const META = (description, blocks) => `You write image prompts for Alba+, a supplement brand for women aged 35–60 going through (peri)menopause. Brand photography: campaign style with direct on-camera flash and hard shadows (Juergen Teller, Brianna Capozzi), real unretouched women aged 35 to 60, one clear action caught in the moment, warm humour, never clinical, never stock.
+export const META = (description, blocks) => `You write image prompts for Alba+, a supplement brand for women aged 35–60 going through (peri)menopause. Brand photography: campaign style with direct on-camera flash and hard shadows (Juergen Teller, Brianna Capozzi), real unretouched people, one clear moment caught naturally, warm humour, never clinical, never stock.
 
-Task: turn the description below into one SCENE paragraph in English of 60 to 110 words. Describe who is in the frame, the one action that is happening, where the subject sits in the frame, and how the flash shadow falls on the backdrop. Do not invent text, logos or extra products. Avoid anything that reads as medication intake, nudity, beds or bodies in close-up: image filters block those.
+Task: turn the description below into one SCENE paragraph in English of 60 to 110 words. Describe who or what is in the frame, the one moment that is happening, where the subject sits in the frame, and how the flash shadow falls on the backdrop. Do not invent text, logos or extra products. Avoid anything that reads as medication intake, nudity, beds or bodies in close-up: image generators often refuse those.
 
 Then return the complete prompt, ready to paste: your SCENE paragraph followed by these blocks, unchanged and in this order. Return only the prompt.
 
@@ -147,7 +141,7 @@ ${blocks}
 
 Description: ${description}`;
 
-// Bestaande foto's bewerken (shoot Heikki). Model Seedream 5.5, 2k, aspect auto, foto als referentie.
+// Bestaande foto's bewerken. Getest met Seedream 5.5, foto als referentie.
 export const EDIT = {
   model: 'Seedream 5.5 · 2k · aspect auto',
   preserve: 'Edit this photograph. Keep the woman exactly as she is: same face, facial features, skin texture, expression, hair, pose, hands, clothing and framing. Do not retouch, smooth, slim, reshape or beautify her. Only change {WHAT}.',
