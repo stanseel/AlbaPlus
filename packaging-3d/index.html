@@ -36,7 +36,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
 <label for="kaart"><input id="kaart" type="checkbox"> Bankkaart ernaast</label>
 </footer>
 <script src="three.min.js"></script>
-<script src="balance.js"></script><script src="metabolism.js"></script><script src="resilience.js"></script><script src="hair.js"></script><script src="wrap.js"></script><script src="sticker.js"></script>
+<script src="balance.js?v=2.6"></script><script src="metabolism.js?v=2.6"></script><script src="resilience.js?v=2.6"></script><script src="hair.js?v=2.6"></script><script src="wrap.js?v=2.6"></script><script src="sticker.js?v=2.6"></script>
 <script>
 {
 const $=i=>document.getElementById(i),T=window.THREE,B=window.OPMAAK,meld=$('melding');
@@ -114,7 +114,7 @@ function maakPotje(){
 }
 const P={
  balance:{n:'Balance',k:'#FDDDCF',m:'80 × 85 × 125 mm, voorlopige kapvorm',o:maakDoos(blister(85),B.balance)},
- metabolism:{n:'Metabolism',k:'#DBEAB8',m:'80 × 65 × 125 mm, voorlopige kapvorm',o:maakDoos(blister(65),B.metabolism)},
+ metabolism:{n:'Metabolism',k:'#CDDBBC',m:'80 × 65 × 125 mm, voorlopige kapvorm',o:maakDoos(blister(65),B.metabolism)},
  resilience:{n:'Resilience',k:'#BBDAE8',m:'80 × 65 × 125 mm, voorlopige kapvorm',o:maakDoos(blister(65),B.resilience)},
  hair:{n:'Hair doos',k:'#E0CBD9',m:'62 × 62 × 122 mm, voorlopige kapvorm',o:maakDoos(potjesdoos(),B.hair)},
  potje:{n:'Hair potje',k:'#6d3214',m:'Potje Ø 58,5 mm, etiket 190 × 70 mm op transparante folie. Datum en lot op een bodemsticker van 35 mm. Vorm en dop zijn een benadering.',o:maakPotje()}};
@@ -157,7 +157,7 @@ function lus(){
 function start(){if(!bezig)bezig=requestAnimationFrame(lus)}
 const stil=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function druknop(n){document.querySelectorAll('#vlakken button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===n))}
-$('producten').innerHTML='<button type="button" data-p="reeks">Alles</button>'+reeks.map(k=>`<button type="button" data-p="${k}" style="--k:${P[k].k}">${P[k].n}</button>`).join('');
+$('producten').innerHTML=reeks.map(k=>`<button type="button" data-p="${k}" style="--k:${P[k].k}">${P[k].n}</button>`).join('')+'<button type="button" data-p="reeks">Alles</button>';
 $('producten').addEventListener('click',e=>{const k=e.target.dataset.p;if(k)kies(k)});
 $('vlakken').addEventListener('click',e=>{const n=e.target.textContent,h=e.target.tagName==='BUTTON'&&HOEK(n);if(!h)return;druknop(n);
   let a=h[0];while(a-az>Math.PI)a-=2*Math.PI;while(a-az<-Math.PI)a+=2*Math.PI;
@@ -174,7 +174,7 @@ canvas.addEventListener('pointermove',e=>{const v=vingers.get(e.pointerId);if(!v
 for(const n of['pointerup','pointercancel'])canvas.addEventListener(n,e=>{vingers.delete(e.pointerId);knijp=0});
 canvas.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoom=Math.max(.6,Math.min(6,zoom*Math.exp(-e.deltaY*.0015)));start()},{passive:false});
 const maat=new ResizeObserver(()=>start());maat.observe(canvas);
-kies(P[new URLSearchParams(location.search).get('p')]?new URLSearchParams(location.search).get('p'):'reeks');
+const q0=new URLSearchParams(location.search).get('p');kies(P[q0]||q0==='reeks'?q0:'balance');
 }
 }
 </script></body></html>

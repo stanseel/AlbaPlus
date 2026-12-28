@@ -11,12 +11,14 @@
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <!-- Adobe Fonts-webproject "Alba+ brandguide" (stanseel) -->
 <link rel="stylesheet" href="https://use.typekit.net/pxh1lom.css">
-<link rel="stylesheet" href="assets/css/guide.css?v=2.8">
+<link rel="stylesheet" href="assets/css/guide.css?v=2.9">
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></g></symbol>
+  <symbol id="arrow-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g></symbol>
   <symbol id="arrow-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></g></symbol>
   <symbol id="copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/></g></symbol>
   <symbol id="check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></g></symbol>
@@ -33,7 +35,7 @@
 <main id="top">
   <section class="guide-intro page-width">
     <div>
-      <p class="eyebrow">Alba+ / Brand Essentials / 11 Socials / AI-prompts</p>
+      <nav class="crumbs" aria-label="Kruimelpad"><a href="index.html">Brand Essentials</a><span>/</span><a href="index.html#social">Socials</a><span>/</span><span aria-current="page">AI-prompts</span></nav>
       <h1>Beelden met AI.<br><em class="lk">Herkenbaar Alba+.</em></h1>
       <p>Zo maak je met een AI-beeldgenerator foto’s voor onze socials die eruitzien alsof ze uit dezelfde shoot komen. Je schrijft alleen wat er gebeurt; de rest ligt vast.</p>
     </div>
@@ -44,16 +46,31 @@
 
   <div class="page-width guide-layout">
     <aside class="guide-sidebar">
-      <p class="eyebrow">Op deze pagina</p>
-      <nav aria-label="Onderdelen">
-        <a href="#werkwijze"><span>01</span>Zo werkt het<svg><use href="#arrow"/></svg></a>
-        <a href="#generator"><span>02</span>Prompt maken<svg><use href="#arrow"/></svg></a>
-        <a href="#cases"><span>03</span>Cases<svg><use href="#arrow"/></svg></a>
-        <a href="#bewerken"><span>04</span>Foto’s bewerken<svg><use href="#arrow"/></svg></a>
-        <a href="#blokken"><span>05</span>Merkblokken<svg><use href="#arrow"/></svg></a>
-        <a href="#controle"><span>06</span>Controle &amp; valkuilen<svg><use href="#arrow"/></svg></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="gidsmenu"><span>Menu</span><svg><use href="#menu"/></svg></button>
+      <nav id="gidsmenu" aria-label="Styleguide onderdelen">
+        <a href="index.html#merk"><span>01</span>Het merk</a>
+        <a href="index.html#logo"><span>02</span>Logo</a>
+        <a href="index.html#dageraad"><span>03</span>Dageraad symbool</a>
+        <a href="index.html#kleuren"><span>04</span>Kleuren</a>
+        <a href="index.html#typografie"><span>05</span>Typografie</a>
+        <a href="index.html#beeldtaal"><span>06</span>Beeldtaal</a>
+        <a href="index.html#bouwblokken"><span>07</span>Bouwblokken</a>
+        <a href="index.html#layout"><span>08</span>Layout &amp; ruimte</a>
+        <a href="index.html#taal"><span>09</span>Taal &amp; toegankelijkheid</a>
+        <a href="index.html#packaging"><span>10</span>Packaging</a>
+        <div class="nav-sub">
+          <a href="packaging-3d.html">3D-previews</a>
+          <a href="packaging-opbouw.html">Opbouw</a>
+          <a href="packaging-tekst.html">Tekst &amp; talen</a>
+          <a href="packaging-dragers.html">Dragers &amp; druk</a>
+        </div>
+        <a href="index.html#social" class="in"><span>11</span>Socials</a>
+        <div class="nav-sub">
+          <a href="social/">Editor</a>
+          <a href="social-prompts.html" aria-current="page">AI-prompts</a>
+          <div class="nav-secs"><a href="#werkwijze">Zo werkt het</a><a href="#generator">Prompt maken</a><a href="#cases">Cases</a><a href="#bewerken">Foto’s bewerken</a><a href="#blokken">Merkblokken</a><a href="#controle">Controle &amp; valkuilen</a></div>
+        </div>
       </nav>
-      <p class="claim">Eén shoot. Altijd.</p>
     </aside>
 
     <div class="guide-content">
@@ -261,6 +278,9 @@
           <a class="btn btn-text" href="social/">Open de editor <svg><use href="#arrow"/></svg></a>
         </div>
       </section>
+      <nav class="pager" aria-label="Vorige en volgende pagina">
+        <a href="social/"><svg><use href="#arrow-left"/></svg><span><small>Vorige</small>Editor</span></a>
+      </nav>
     </div>
   </div>
 </main>
@@ -411,11 +431,21 @@
   });
 
   // ---------- Actief onderdeel in de zijbalk ----------
-  const links = [...document.querySelectorAll('.guide-sidebar nav a')];
+  const links = [...document.querySelectorAll('.guide-sidebar nav a[href^="#"]')];
   const io = new IntersectionObserver(entries => entries.forEach(en => {
     if (en.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
   }), { rootMargin: '-40% 0px -55% 0px' });
   links.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s); });
+
+  // Huidige pagina zichtbaar houden als het menu hoger is dan het scherm
+  const hier = document.querySelector('.guide-sidebar [aria-current]');
+  if (hier) { const z = hier.closest('.guide-sidebar'); if (z.scrollHeight > z.clientHeight) z.scrollTop = hier.offsetTop - z.clientHeight / 3; }
+  // Menu op kleine schermen
+  const knop = document.querySelector('.menu-toggle'), zij = document.querySelector('.guide-sidebar');
+  const menu = open => { zij.classList.toggle('open', open); knop.setAttribute('aria-expanded', open); };
+  knop.addEventListener('click', () => menu(!zij.classList.contains('open')));
+  zij.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && zij.classList.contains('open')) { menu(false); knop.focus(); } });
 </script>
 </body>
 </html>

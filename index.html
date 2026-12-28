@@ -11,12 +11,13 @@
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <!-- Adobe Fonts-webproject "Alba+ brandguide" (stanseel) -->
 <link rel="stylesheet" href="https://use.typekit.net/pxh1lom.css">
-<link rel="stylesheet" href="assets/css/guide.css?v=2.8">
+<link rel="stylesheet" href="assets/css/guide.css?v=2.9">
 </head>
 <body>
 
 <!-- Dageraad symbool (concentrische bogen), één keer gedefinieerd en hergebruikt -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="sun" viewBox="0 0 1472.49 755.5">
     <g fill="none" stroke="currentColor" stroke-width="1" opacity=".75">
       <path vector-effect="non-scaling-stroke" d="M962.26,755.5c0-60.37-23.51-117.12-66.2-159.81-42.69-42.69-99.44-66.2-159.81-66.2-60.37,0-117.12,23.51-159.81,66.2-42.69,42.69-66.2,99.44-66.2,159.81"/>
@@ -57,21 +58,30 @@
 
   <div class="page-width guide-layout">
     <aside class="guide-sidebar">
-      <p class="eyebrow">In deze styleguide</p>
-      <nav aria-label="Styleguide onderdelen">
-        <a href="#merk"><span>01</span>Het merk<svg><use href="#arrow"/></svg></a>
-        <a href="#logo"><span>02</span>Logo<svg><use href="#arrow"/></svg></a>
-        <a href="#dageraad"><span>03</span>Dageraad symbool<svg><use href="#arrow"/></svg></a>
-        <a href="#kleuren"><span>04</span>Kleuren<svg><use href="#arrow"/></svg></a>
-        <a href="#typografie"><span>05</span>Typografie<svg><use href="#arrow"/></svg></a>
-        <a href="#beeldtaal"><span>06</span>Beeldtaal<svg><use href="#arrow"/></svg></a>
-        <a href="#bouwblokken"><span>07</span>Bouwblokken<svg><use href="#arrow"/></svg></a>
-        <a href="#layout"><span>08</span>Layout &amp; ruimte<svg><use href="#arrow"/></svg></a>
-        <a href="#taal"><span>09</span>Taal &amp; toegankelijkheid<svg><use href="#arrow"/></svg></a>
-        <a href="#packaging"><span>10</span>Packaging<svg><use href="#arrow"/></svg></a>
-        <a href="#social"><span>11</span>Socials<svg><use href="#arrow"/></svg></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="gidsmenu"><span>Menu</span><svg><use href="#menu"/></svg></button>
+      <nav id="gidsmenu" aria-label="Styleguide onderdelen">
+        <a href="#merk"><span>01</span>Het merk</a>
+        <a href="#logo"><span>02</span>Logo</a>
+        <a href="#dageraad"><span>03</span>Dageraad symbool</a>
+        <a href="#kleuren"><span>04</span>Kleuren</a>
+        <a href="#typografie"><span>05</span>Typografie</a>
+        <a href="#beeldtaal"><span>06</span>Beeldtaal</a>
+        <a href="#bouwblokken"><span>07</span>Bouwblokken</a>
+        <a href="#layout"><span>08</span>Layout &amp; ruimte</a>
+        <a href="#taal"><span>09</span>Taal &amp; toegankelijkheid</a>
+        <a href="#packaging"><span>10</span>Packaging</a>
+        <div class="nav-sub">
+          <a href="packaging-3d.html">3D-previews</a>
+          <a href="packaging-opbouw.html">Opbouw</a>
+          <a href="packaging-tekst.html">Tekst &amp; talen</a>
+          <a href="packaging-dragers.html">Dragers &amp; druk</a>
+        </div>
+        <a href="#social"><span>11</span>Socials</a>
+        <div class="nav-sub">
+          <a href="social/">Editor</a>
+          <a href="social-prompts.html">AI-prompts</a>
+        </div>
       </nav>
-      <p class="claim">Science that<br>moves with you.</p>
     </aside>
 
     <div class="guide-content">
@@ -303,11 +313,11 @@
               <button class="copy" data-copy="#FDDDCF" aria-label="Kopieer #FDDDCF"><svg><use href="#copy"/></svg></button>
             </div>
           </div>
-          <div style="--swatch: #DBEAB8">
-            <div class="colour-swatch" style="background:#DBEAB8">
+          <div style="--swatch: #CDDBBC">
+            <div class="colour-swatch" style="background:#CDDBBC">
               <span>Metabolism</span>
-              <div class="codes">#DBEAB8<br>C15 M0 Y35 K0</div>
-              <button class="copy" data-copy="#DBEAB8" aria-label="Kopieer #DBEAB8"><svg><use href="#copy"/></svg></button>
+              <div class="codes">#CDDBBC<br>C20 M5 Y30 K0</div>
+              <button class="copy" data-copy="#CDDBBC" aria-label="Kopieer #CDDBBC"><svg><use href="#copy"/></svg></button>
             </div>
           </div>
           <div style="--swatch: #BBDAE8">
@@ -526,7 +536,7 @@
           <a class="btn btn-primary" href="packaging-tekst.html">Tekst &amp; talen <svg><use href="#arrow-right"/></svg></a>
           <a class="btn btn-primary" href="packaging-dragers.html">Dragers &amp; druk <svg><use href="#arrow-right"/></svg></a>
         </div>
-        <a class="pack-range" href="packaging-3d.html"><img src="assets/img/packaging-reeks-3d.jpg" width="2000" height="900" alt="De reeks Balance, Metabolism, Resilience en Hair: vier dozen in hun productkleur en het bruine potje van Hair"></a>
+        <a class="pack-range" href="packaging-3d.html"><img src="assets/img/packaging-reeks-3d.jpg?v=2.6" width="2000" height="900" alt="De reeks Balance, Metabolism, Resilience en Hair: vier dozen in hun productkleur en het bruine potje van Hair"></a>
         <figure class="pack-hero"><img src="assets/img/packaging-slaap-pouch.jpg" alt="Alba+ Herstel &amp; Slaap pouch naast kersen, kamille en theeblad op marmer"></figure>
         <div class="pack-grid">
           <img class="pack-tall" src="assets/img/packaging-omega3.jpg" alt="Alba+ Omega-3: bruine glazen pot tussen saliegroene doosjes">
@@ -649,6 +659,7 @@
       <section class="guide-section" id="versies">
         <p class="eyebrow" style="margin-bottom:14px">Versiegeschiedenis</p>
         <ul class="changelog">
+          <li><span class="v">2.6 — december 2026</span><span>Kleuren: nieuw groen voor Metabolism. Navigatie: subpagina’s in het menu, kruimelpad en vorige/volgende.</span></li>
           <li><span class="v">2.5 — december 2026</span><span>Packaging: 3D-previews van de voorlopige ontwerpen en subpagina’s Opbouw, Tekst &amp; talen en Dragers &amp; druk.</span></li>
           <li><span class="v">2.4 — december 2026</span><span>Kleuren: productkleuren voor Balance, Metabolism, Resilience, Hair en Cycle. CMYK-waarden van de merkkleuren afgerond op vijftallen; de HEX-codes blijven gelijk.</span></li>
           <li><span class="v">2.3 — december 2026</span><span>Socials: aparte pagina met AI-prompts voor beelden in Higgsfield — werkwijze, een promptgenerator vanuit een korte beschrijving, cases met resultaat, foto’s bewerken, merkblokken en een controlelijst.</span></li>
@@ -684,13 +695,23 @@
   });
 
   // Actief hoofdstuk in de zijbalk
-  const links = [...document.querySelectorAll('.guide-sidebar nav a')];
+  const links = [...document.querySelectorAll('.guide-sidebar nav a[href^="#"]')];
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
     });
   }, { rootMargin: '-40% 0px -55% 0px' });
   links.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s); });
+
+  // Huidige pagina zichtbaar houden als het menu hoger is dan het scherm
+  const hier = document.querySelector('.guide-sidebar [aria-current]');
+  if (hier) { const z = hier.closest('.guide-sidebar'); if (z.scrollHeight > z.clientHeight) z.scrollTop = hier.offsetTop - z.clientHeight / 3; }
+  // Menu op kleine schermen
+  const knop = document.querySelector('.menu-toggle'), zij = document.querySelector('.guide-sidebar');
+  const menu = open => { zij.classList.toggle('open', open); knop.setAttribute('aria-expanded', open); };
+  knop.addEventListener('click', () => menu(!zij.classList.contains('open')));
+  zij.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && zij.classList.contains('open')) { menu(false); knop.focus(); } });
 
   // Inschrijfformulier: enkel een voorbeeld, er wordt niets verstuurd
   const form = document.getElementById('signup');
