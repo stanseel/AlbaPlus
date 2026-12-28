@@ -33,7 +33,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
 <footer>
 <div class="rij" id="vlakken" role="group" aria-label="Aanzicht"></div>
 <label for="vouw" id="lvouw">Plat <input id="vouw" type="range" min="0" max="1" step="0.001" value="1" aria-label="Vouwen, van plat tot gesloten"> Gesloten</label>
-<label for="kaart"><input id="kaart" type="checkbox"> Bankkaart ernaast</label>
+<label id="lkaart" for="kaart"><input id="kaart" type="checkbox"> Bankkaart ernaast</label>
 </footer>
 <script src="three.min.js"></script>
 <script src="balance.js?v=2.6"></script><script src="metabolism.js?v=2.6"></script><script src="resilience.js?v=2.6"></script><script src="hair.js?v=2.6"></script><script src="wrap.js?v=2.6"></script><script src="sticker.js?v=2.6"></script>
@@ -130,7 +130,7 @@ function kies(k){
   nu=k;vouw=1;doelV=null;zoom=1;$('vouw').value=1;
   let x=0;const gat=36;breedte=reeks.reduce((s,q)=>s+P[q].o.W+gat,-gat);x=-breedte/2;
   for(const q of reeks){const o=P[q].o;o.g.visible=k==='reeks'||k===q;o.g.position.set(0,0,0);if(k==='reeks'){o.g.position.set(x+o.W/2,(o.H-125)/2,0);x+=o.W+gat}o.zet(1)}
-  $('lvouw').hidden=!plat();$('maat').textContent=k==='reeks'?'':P[k].m;
+  $('lvouw').hidden=!plat();$('lkaart').hidden=k!=='reeks';kaart.visible=k==='reeks'&&$('kaart').checked;$('maat').textContent=k==='reeks'?'':P[k].m;
   document.querySelectorAll('#producten button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===k));
   const z=k==='potje'?['Overzicht','Voorkant','Links','Achterkant','Rechts','Bovenaan','Bodem']:k==='reeks'?['Overzicht','Voorkant','Achterkant','Bovenaan']:['Overzicht','Voorkant','Belofte','Achterkant','Zorg','Deksel','Bodem'];
   $('vlakken').innerHTML=z.map(n=>`<button type="button">${n}</button>`).join('');druknop('Overzicht');
@@ -163,7 +163,7 @@ $('vlakken').addEventListener('click',e=>{const n=e.target.textContent,h=e.targe
   let a=h[0];while(a-az>Math.PI)a-=2*Math.PI;while(a-az<-Math.PI)a+=2*Math.PI;
   zoom=1;doelK=[a,h[1]];if(plat())doelV=1;if(stil){[az,el]=doelK;vouw=1;doelK=doelV=null;$('vouw').value=1;if(plat())P[nu].o.zet(1)}start()});
 $('vouw').addEventListener('input',e=>{vouw=+e.target.value;doelV=null;if(vouw<.5&&!doelK){doelK=[0,0];druknop('');if(stil){az=el=0;doelK=null}}P[nu].o.zet(vouw);start()});
-$('kaart').addEventListener('change',e=>{kaart.visible=e.target.checked;start()});
+$('kaart').addEventListener('change',e=>{kaart.visible=nu==='reeks'&&e.target.checked;start()});
 const vingers=new Map();let knijp=0;
 canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);vingers.set(e.pointerId,[e.clientX,e.clientY]);doelK=null;knijp=0});
 canvas.addEventListener('pointermove',e=>{const v=vingers.get(e.pointerId);if(!v)return;
