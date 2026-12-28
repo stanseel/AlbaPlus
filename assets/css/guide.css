@@ -448,3 +448,44 @@ em.lk { font-style: italic; }
 #packaging .guide-section-heading a { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 1100px) { .swatches-product { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 767px) { .swatches-product { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- 10 Packaging: subpagina's ---------- */
+.pack-3d { display: block; width: 100%; height: min(760px, 82vh); min-height: 560px; border: 1px solid var(--border); background: var(--paper); }
+.pack-3d + .guide-list { margin-top: 24px; }
+.pack-range { display: block; margin: 0 0 28px; }
+.pack-range img { width: 100%; height: auto; display: block; }
+.pack-links { margin: 0 0 28px; }
+.guide-intro.compact { display: block; padding-block: 24px 36px; }
+.guide-intro.compact h1 { margin-block: 12px 10px; }
+.guide-intro.compact ~ .guide-layout .guide-section { padding-block: 40px 44px; }
+.guide-intro.compact ~ .guide-layout .guide-section-heading { margin-bottom: 20px; }
+.guide-intro.compact ~ .guide-layout .guide-section-heading h2 { font-size: 26px; margin-block: 0; }
+.guide-table td a { text-decoration: underline; text-underline-offset: 3px; }
+.guide-section-heading + .table-wrap { margin-top: 0; }
+.lang-demo + .guide-list { margin-top: 16px; }
+.page-tabs { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 48px; }
+.page-tabs a { padding: 10px 20px; border: 1px solid color-mix(in srgb, var(--night) 30%, transparent); border-radius: 999px; font-size: 15px; font-weight: 500; }
+.page-tabs a:hover { background: var(--water-25); }
+.page-tabs a[aria-current] { background: var(--night); color: var(--paper); border-color: var(--night); }
+.table-wrap { overflow-x: auto; margin-top: 28px; }
+.guide-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; text-align: left; }
+.guide-table th, .guide-table td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+.guide-table thead th { font-size: 13px; font-weight: 600; border-bottom-color: var(--night); }
+.guide-table tbody th { font-weight: 600; white-space: nowrap; }
+.guide-table td { color: var(--muted); }
+.net-wrap { padding: 32px; background: var(--paper); border: 1px solid var(--border); }
+.net { width: 100%; height: auto; max-width: 760px; margin-inline: auto; }
+.net-kop { font-family: var(--font-display); text-transform: uppercase; font-size: 13px; fill: var(--night); }
+.net-sub { font-family: var(--font-sans); font-size: 7.5px; fill: var(--night); }
+.net-wrap figcaption { margin-top: 18px; font-size: 13px; color: var(--muted); }
+.lang-demo { padding: 36px 32px; background: #FDDDCF; color: var(--night); border-top-left-radius: 32px; }
+.lang-demo p { font-size: 20px; line-height: 1.4; max-width: 34em; }
+.lang-demo strong { font-weight: 600; }
+.lang-gap { display: flex; align-items: center; height: 44px; margin-block: 6px; border-block: 1px dashed var(--night); font-size: 13px; }
+.guide-content .rule-grid + .rule-grid { margin-top: 40px; }
+#kleuren .rule-grid p a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 767px) {
+  .page-tabs { padding-top: 28px; }
+  .net-wrap { padding: 16px 10px; }
+  .guide-table { min-width: 540px; }
+}

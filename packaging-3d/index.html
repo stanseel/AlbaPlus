@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><title>Alba+ verpakkingen in 3D</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://use.typekit.net/pxh1lom.css">
+<meta name="description" content="Draaibare 3D-mockups van de Alba+ verpakkingen: de dozen Balance, Metabolism, Resilience en Hair, en het bruine potje van Hair met transparant etiket. Je kiest een product of de hele reeks, draait het, springt naar elk vlak en vouwt de platte kapvorm met een schuif tot een doos. Zachte productkleuren op een lichte achtergrond.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;--bg:transparent;--ink:#213240}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 degular,"Work Sans",system-ui,sans-serif;height:100dvh;min-height:520px;display:flex;flex-direction:column;overflow:hidden}
+header{padding:20px 24px 0;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+h1{font-size:22px;line-height:1.1;font-weight:600;margin:0}
+.rij{display:flex;flex-wrap:wrap;gap:8px}
+#toneel{flex:1;position:relative;min-height:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+canvas:active{cursor:grabbing}
+#melding{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+#maat{position:absolute;left:24px;bottom:8px;margin:0;font-size:14px;pointer-events:none}
+footer{padding:0 24px 16px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:99px;background:none;color:inherit;cursor:pointer}
+button:hover{background:#fff}button[aria-pressed=true]{background:var(--ink);color:#fff}
+#producten button::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;background:var(--k,transparent);box-shadow:0 0 0 1px #21324033}
+#producten button[data-p=reeks]::before{display:none}
+:focus-visible{outline:3px solid #9FBED0;outline-offset:2px}
+label{display:flex;align-items:center;gap:12px;font-size:15px;min-height:44px}
+input[type=range]{width:180px;accent-color:var(--ink);height:44px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
+[hidden]{display:none!important}
+@media(max-width:600px){header,footer{padding-inline:14px}#maat{left:14px}button{padding:0 11px;font-size:14px;min-height:40px}.rij{gap:6px}footer{gap:2px 18px}}
+</style></head><body>
+<header><div class="rij" id="producten" role="group" aria-label="Product"></div></header>
+<div id="toneel"><canvas id="c" aria-label="3D-model van de verpakking"></canvas><p id="maat"></p><div id="melding">De verpakkingen worden geladen…</div></div>
+<footer>
+<div class="rij" id="vlakken" role="group" aria-label="Aanzicht"></div>
+<label for="vouw" id="lvouw">Plat <input id="vouw" type="range" min="0" max="1" step="0.001" value="1" aria-label="Vouwen, van plat tot gesloten"> Gesloten</label>
+<label for="kaart"><input id="kaart" type="checkbox"> Bankkaart ernaast</label>
+</footer>
+<script src="three.min.js"></script>
+<script src="balance.js"></script><script src="metabolism.js"></script><script src="resilience.js"></script><script src="hair.js"></script><script src="wrap.js"></script><script src="sticker.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),T=window.THREE,B=window.OPMAAK,meld=$('melding');
+if(!T||!B||!B.wrap){meld.textContent='De verpakkingen konden niet geladen worden. Vernieuw de pagina.'}
+else{
+const canvas=$('c'),r=new T.WebGLRenderer({canvas,antialias:true,alpha:true});
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(26,1,10,6000);
+scene.add(new T.HemisphereLight(0xffffff,0xf8ede4,2.75));
+const zon=new T.DirectionalLight(0xffffff,.95);scene.add(zon);
+const lader=new T.TextureLoader();let teLaden=6;
+const textuur=u=>{const t=lader.load(u,()=>{if(!--teLaden)meld.remove();start()});t.colorSpace=T.SRGBColorSpace;t.anisotropy=r.capabilities.getMaxAnisotropy();return t};
+const karton=new T.MeshStandardMaterial({color:0xfbf8f3,roughness:.95,side:T.BackSide}),rand=new T.LineBasicMaterial({color:0x4a4a55,transparent:true,opacity:.2});
+const Q=Math.PI/2,deel=(t,a,b)=>{const v=Math.min(1,Math.max(0,(t-a)/(b-a)));return v*v*(3-2*v)};
+
+// Vormen in mm op de platte kapvorm (y naar beneden)
+const veel=pts=>(s,q)=>pts.forEach((p,i)=>s[i?'lineTo':'moveTo'](...q(...p)));
+const recht=(x,y,b,h)=>veel([[x,y],[x+b,y],[x+b,y+h],[x,y+h]]);
+const klep=(x,w,y,k)=>(s,q)=>{const e=y+k*15,a=x+1.5,b=x+w-1.5,R=8;s.moveTo(...q(a,y));s.lineTo(...q(a,e-k*R));s.quadraticCurveTo(...q(a,e),...q(a+R,e));s.lineTo(...q(b-R,e));s.quadraticCurveTo(...q(b,e),...q(b,e-k*R));s.lineTo(...q(b,y))};
+const stof=(x,d,y,k)=>veel([[x+.8,y],[x+1.4,y+k*10.5],[x+d*.28,y+k*35],[x+d*.72,y+k*35],[x+d-1.4,y+k*10.5],[x+d-.8,y]]);
+
+// Elk vlak: [naam, ouder, scharnier x, y, as, richting, fase, diepte, vorm]. Fases: w wand, s stofklep, d deksel of bodem, k insteekklep
+function blister(D){const W=80,H=125,ox=18,oy=21+D,b=oy+H,x1=ox+W,x2=x1+D,x3=x2+W;return{W,D,H,voor:[x2,oy],vel:[354-2*(85-D),337-2*(85-D)],vlakken:[
+ ['voor',null,x2,oy,'y',0,'w',0,recht(x2,oy,W,H)],['zorg','voor',x3,oy,'y',1,'w',0,recht(x3,oy,D,H)],['belofte','voor',x2,oy,'y',-1,'w',0,recht(x1,oy,D,H)],['achter','belofte',x1,oy,'y',-1,'w',0,recht(ox,oy,W,H)],
+ ['lijm','achter',ox,oy,'y',-1,'w',.5,veel([[ox,oy],[ox-12,oy+5],[ox-12,b-5],[ox,b]])],
+ ['deksel','achter',ox,oy,'x',-1,'d',0,recht(ox+.3,oy-D,W-.6,D)],['dk','deksel',ox,oy-D,'x',-1,'k',.6,klep(ox,W,oy-D,-1)],
+ ['bodem','voor',x2,b,'x',1,'d',0,recht(x2+.3,b,W-.6,D)],['bk','bodem',x2,b+D,'x',1,'k',.6,klep(x2,W,b+D,1)],
+ ['s1','belofte',x2,oy,'x',-1,'s',.6,stof(x1,D,oy,-1)],['s2','zorg',x3,oy,'x',-1,'s',.6,stof(x3,D,oy,-1)],['s3','belofte',x2,b,'x',1,'s',.6,stof(x1,D,b,1)],['s4','zorg',x3,b,'x',1,'s',.6,stof(x3,D,b,1)]]}}
+// Hair: volautomatische bodem, geschaald van het voorbeeld van Arijs. De bodemkleppen vouwen hier vereenvoudigd.
+function potjesdoos(){const oy=83,b=205,X=[20,82,144,206,267.5],bodem=x=>veel([[x,b],[x+3.1,b+44.3],[x+16.8,b+44.3],[x+30,b+34.4],[x+31,b+31],[x+32.3,b+31],[x+45.6,b+44.3],[x+60.2,b+44.3],[x+60.2,b+7],[x+61.1,b]]);
+ return{W:62,D:62,H:122,voor:[20,oy],vel:[274,255.286],vlakken:[
+ ['voor',null,X[0],oy,'y',0,'w',0,recht(X[0],oy,62,122)],['zorg','voor',X[1],oy,'y',1,'w',0,recht(X[1],oy,62,122)],['achter','zorg',X[2],oy,'y',1,'w',0,recht(X[2],oy,62,122)],['belofte','achter',X[3],oy,'y',1,'w',0,recht(X[3],oy,61.5,122)],
+ ['lijm','voor',X[0],oy,'y',-1,'w',.5,veel([[20,oy],[6,86.8],[6,189.7],[20,204]])],
+ ['deksel','achter',X[2],oy,'x',-1,'d',0,recht(X[2]+.3,21.5,61.4,61.5)],['dk','deksel',X[2],21.5,'x',-1,'k',.6,(s,q)=>{s.moveTo(...q(144.6,21.5));s.bezierCurveTo(...q(144.7,14.8),...q(148,8.9),...q(153,6));s.lineTo(...q(197,6));s.bezierCurveTo(...q(202,8.9),...q(205.3,14.8),...q(205.4,21.5))}],
+ ['s1','zorg',X[1],oy,'x',-1,'s',.6,veel([[82.8,oy],[84.4,76],[92.9,40.5],[140.5,40.5],[141.8,80.5],[143.6,oy]])],['s2','belofte',X[3],oy,'x',-1,'s',.6,veel([[206.4,oy],[208.2,80.5],[209.5,40.5],[257,40.5],[265.5,76],[267.2,oy]])],
+ ['b1','voor',X[0],b,'x',1,'d',0,bodem(20)],['b2','achter',X[2],b,'x',1,'d',.35,bodem(144)],
+ ['b3','zorg',X[1],b,'x',1,'s',.8,veel([[83.3,b],[88.2,b+31],[113,b+31],[143.6,b]])],['b4','belofte',X[3],b,'x',1,'s',.8,veel([[207.3,b],[212.2,b+31],[236.5,b+31],[267.4,b]])]]}}
+function maakDoos(def,beeld){
+  const druk=new T.MeshStandardMaterial({map:textuur(beeld),roughness:.85}),buiten=new T.Group(),doos=new T.Group(),V={};buiten.add(doos);
+  for(const[n,ouder,sx,sy,as,ri,fase,diep,vorm]of def.vlakken){
+    const g=new T.Group(),o=ouder?V[ouder]:{g:doos,sx,sy};g.position.set(sx-o.sx,o.sy-sy,0);o.g.add(g);
+    const s=new T.Shape();vorm(s,(x,y)=>[x-sx,sy-y]);const geo=new T.ShapeGeometry(s,16),p=geo.attributes.position,uv=geo.attributes.uv;
+    for(let i=0;i<p.count;i++)uv.setXY(i,(p.getX(i)+sx)/def.vel[0],1-(sy-p.getY(i))/def.vel[1]);
+    for(const m of[druk,karton]){const k=new T.Mesh(geo,m);k.position.z=-diep;g.add(k)}
+    const l=new T.LineLoop(new T.BufferGeometry().setFromPoints(s.getPoints(16)),rand);l.position.z=-diep+.05;g.add(l);
+    V[n]={g,sx,sy,as,ri,fase};
+  }
+  const sch=schaduw(def.W,def.D);sch.position.y=-def.H/2-.4;buiten.add(sch);
+  return{g:buiten,def,W:def.W,H:def.H,D:def.D,zet(t){
+    const h={w:deel(t,0,.5)*Q,s:deel(t,.42,.66)*Q,d:deel(t,.62,1)*Q,k:deel(t,.55,.9)*Q},f=deel(t,0,.6);
+    for(const n in V){const v=V[n];v.g.rotation[v.as]=v.ri*h[v.fase]}
+    doos.position.set(-(def.W/2)*f+(1-f)*(def.voor[0]-def.vel[0]/2),def.H/2,def.D/2*f);sch.material.opacity=.55*deel(t,.9,1)}};
+}
+function schaduw(w,d,rond){
+  const k=document.createElement('canvas');k.width=k.height=512;const c=k.getContext('2d'),e=2;c.shadowColor='#5b3b2c';c.shadowOffsetX=1000;
+  for(const[bl,a]of[[70,.5],[26,.45],[8,.5]]){c.shadowBlur=bl;c.globalAlpha=a;c.beginPath();if(rond)c.arc(-744,256,w*e*.46,0,7);else c.rect(-744-w*e*.46,256-d*e*.46,w*e*.92,d*e*.92);c.fill()}
+  const m=new T.Mesh(new T.PlaneGeometry(256,256),new T.MeshBasicMaterial({map:new T.CanvasTexture(k),transparent:true,depthWrite:false,opacity:.55}));m.rotation.x=-Q;return m;
+}
+// Potje: PET amber, Ø 58,5 x 108,5 mm, metalen dop. Vorm van schouder en dop is een benadering.
+function maakPotje(){
+  const g=new T.Group(),R=29.25,H=118,y0=-H/2;
+  const studio=new T.Scene();studio.background=new T.Color(0x8d8378);for(const[x,y,z,b,h,i]of[[-300,160,200,170,420,7],[320,120,120,110,420,5],[0,420,0,420,420,4]]){const m=new T.Mesh(new T.PlaneGeometry(b,h),new T.MeshBasicMaterial({color:new T.Color(i,i,i),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);studio.add(m)}
+  const env=new T.PMREMGenerator(r).fromScene(studio,.03).texture;
+  const p=[[0,0],[24,0],[27.5,1],[29,3.2],[R,6],[R,82],[28.6,87],[26,91.5],[22,94.6],[19,96.5],[19,104]].map(([x,y])=>new T.Vector2(x,y+y0));
+  const glas=new T.Mesh(new T.LatheGeometry(p,96),new T.MeshPhysicalMaterial({color:0x5a2609,roughness:.16,clearcoat:1,clearcoatRoughness:.06,envMap:env,envMapIntensity:.55}));g.add(glas);
+  const m=new T.MeshStandardMaterial({color:0xd9d6d1,metalness:1,roughness:.32,envMap:env,envMapIntensity:2});
+  const dop=new T.Mesh(new T.LatheGeometry([[0,118],[19.4,118],[20.6,117.2],[21,116],[21,99.5],[20.4,99]].map(([x,y])=>new T.Vector2(x,y+y0)).reverse(),96),m);g.add(dop);
+  // Etiket 190 x 70 mm op de rechte wand; het logo staat vooraan
+  const omtrek=2*Math.PI*(R+.12),hoek=2*Math.PI*190/omtrek,mid=(112-6)/190*hoek,et=new T.CylinderGeometry(R+.12,R+.12,70,160,1,true,-mid,hoek),pos=et.attributes.position;
+  for(let i=0;i<pos.count;i++){const a=et.attributes.uv.getX(i),k=1+.004*Math.max(0,a-.95)*20;pos.setX(i,pos.getX(i)*k);pos.setZ(i,pos.getZ(i)*k)}
+  const label=new T.Mesh(et,new T.MeshStandardMaterial({map:textuur(B.wrap),transparent:true,roughness:.5,depthWrite:false}));label.position.y=y0+9+35;label.renderOrder=2;g.add(label);
+  const film=new T.Mesh(et,new T.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.035,roughness:.25,envMap:env,envMapIntensity:.8,depthWrite:false}));film.position.y=label.position.y;film.scale.set(1.0008,1,1.0008);film.renderOrder=3;g.add(film);
+  const st=new T.Mesh(new T.CircleGeometry(17.5,72),new T.MeshStandardMaterial({map:textuur(B.sticker),roughness:.8}));st.rotation.x=Q;st.position.y=y0-.12;g.add(st);
+  const sch=schaduw(58.5,58.5,true);sch.position.y=y0-.4;g.add(sch);
+  return{g,W:58.5,H,D:58.5,zet(){}};
+}
+const P={
+ balance:{n:'Balance',k:'#FDDDCF',m:'80 × 85 × 125 mm, voorlopige kapvorm',o:maakDoos(blister(85),B.balance)},
+ metabolism:{n:'Metabolism',k:'#DBEAB8',m:'80 × 65 × 125 mm, voorlopige kapvorm',o:maakDoos(blister(65),B.metabolism)},
+ resilience:{n:'Resilience',k:'#BBDAE8',m:'80 × 65 × 125 mm, voorlopige kapvorm',o:maakDoos(blister(65),B.resilience)},
+ hair:{n:'Hair doos',k:'#E0CBD9',m:'62 × 62 × 122 mm, voorlopige kapvorm',o:maakDoos(potjesdoos(),B.hair)},
+ potje:{n:'Hair potje',k:'#6d3214',m:'Potje Ø 58,5 mm, etiket 190 × 70 mm op transparante folie. Datum en lot op een bodemsticker van 35 mm. Vorm en dop zijn een benadering.',o:maakPotje()}};
+const reeks=Object.keys(P);for(const k of reeks)scene.add(P[k].o.g);
+// Bankkaart, 85,6 x 54 mm
+const ks=new T.Shape(),kb=42.8,kh=27,kr=3.2;ks.moveTo(-kb+kr,-kh);ks.lineTo(kb-kr,-kh);ks.quadraticCurveTo(kb,-kh,kb,-kh+kr);ks.lineTo(kb,kh-kr);ks.quadraticCurveTo(kb,kh,kb-kr,kh);ks.lineTo(-kb+kr,kh);ks.quadraticCurveTo(-kb,kh,-kb,kh-kr);ks.lineTo(-kb,-kh+kr);ks.quadraticCurveTo(-kb,-kh,-kb+kr,-kh);
+const kaart=new T.Mesh(new T.ExtrudeGeometry(ks,{depth:.8,bevelEnabled:false}),new T.MeshStandardMaterial({color:0x9FBED0,roughness:.6}));
+const chip=new T.Mesh(new T.PlaneGeometry(12,9),new T.MeshStandardMaterial({color:0xF2DEBF,roughness:.4}));chip.position.set(-26,5,.9);kaart.add(chip);kaart.rotation.set(-Q,0,.35);kaart.visible=false;scene.add(kaart);
+
+let nu='reeks',vouw=1,az=-.35,el=.16,zoom=1,doelV=null,doelK=null,bezig=0,breedte=1;
+const plat=()=>nu!=='reeks'&&nu!=='potje';
+function kies(k){
+  nu=k;vouw=1;doelV=null;zoom=1;$('vouw').value=1;
+  let x=0;const gat=36;breedte=reeks.reduce((s,q)=>s+P[q].o.W+gat,-gat);x=-breedte/2;
+  for(const q of reeks){const o=P[q].o;o.g.visible=k==='reeks'||k===q;o.g.position.set(0,0,0);if(k==='reeks'){o.g.position.set(x+o.W/2,(o.H-125)/2,0);x+=o.W+gat}o.zet(1)}
+  $('lvouw').hidden=!plat();$('maat').textContent=k==='reeks'?'':P[k].m;
+  document.querySelectorAll('#producten button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===k));
+  const z=k==='potje'?['Overzicht','Voorkant','Links','Achterkant','Rechts','Bovenaan','Bodem']:k==='reeks'?['Overzicht','Voorkant','Achterkant','Bovenaan']:['Overzicht','Voorkant','Belofte','Achterkant','Zorg','Deksel','Bodem'];
+  $('vlakken').innerHTML=z.map(n=>`<button type="button">${n}</button>`).join('');druknop('Overzicht');
+  const h=HOEK('Overzicht');az=h[0];el=h[1];doelK=null;start();
+}
+const HOEK=n=>({Overzicht:nu==='reeks'?[-.35,.16]:nu==='potje'?[-.12,.14]:[-.55,.28],Voorkant:[0,0],Belofte:[-Q,0],Links:[-Q,0],Achterkant:[Math.PI,0],Zorg:[Q,0],Rechts:[Q,0],Deksel:[0,1.5],Bovenaan:[0,nu==='reeks'?.9:1.5],Bodem:[0,-1.5]})[n];
+function teken(){
+  const b=canvas.clientWidth,h=canvas.clientHeight;if(!b||!h)return;
+  r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.setSize(b,h,false);cam.aspect=b/h;
+  const t=Math.tan(cam.fov*Math.PI/360),K=kaart.visible;let hoog,breed,diep=42,kx=0;
+  if(nu==='reeks'){const c=Math.abs(Math.cos(az));hoog=175;breed=breedte*c+130*(1-c)+(K?110:18)+90*Math.abs(Math.sin(el));diep=45+breedte/2*Math.abs(Math.sin(az));kx=K?45:0;kaart.position.set(breedte/2+62,-62.5,30)}
+  else{const o=P[nu].o,f=plat()?deel(vouw,.62,1):1,vel=o.def?o.def.vel:[0,0];hoog=(1-f)*vel[1]*1.09+f*(o.H*1.33)*(K?1.25:1);breed=(1-f)*vel[0]*1.06+f*150*(K?1.75:1);diep=f*o.D/2;kx=K?26*f:0;kaart.position.set(o.W/2+60,-o.H/2,46)}
+  const a=Math.max(hoog,breed/cam.aspect)/(2*t)/zoom+diep;
+  cam.position.set(Math.sin(az)*Math.cos(el)*a+kx,Math.sin(el)*a,Math.cos(az)*Math.cos(el)*a);
+  const la=az-.25;zon.position.set(Math.sin(la)*300,el<-.3?-200:300,Math.cos(la)*330);
+  cam.lookAt(kx,0,0);cam.updateProjectionMatrix();r.render(scene,cam);
+}
+function lus(){
+  let door=false;
+  if(doelV!==null){const v=doelV-vouw;if(Math.abs(v)<.002){vouw=doelV;doelV=null}else{vouw+=Math.sign(v)*Math.min(Math.abs(v),.011);door=true}$('vouw').value=vouw;P[nu].o.zet(vouw)}
+  if(doelK){const a=doelK[0]-az,e=doelK[1]-el;if(Math.abs(a)+Math.abs(e)<.002){[az,el]=doelK;doelK=null}else{az+=a*.13;el+=e*.13;door=true}}
+  teken();bezig=door?requestAnimationFrame(lus):0;
+}
+function start(){if(!bezig)bezig=requestAnimationFrame(lus)}
+const stil=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function druknop(n){document.querySelectorAll('#vlakken button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===n))}
+$('producten').innerHTML='<button type="button" data-p="reeks">Alles</button>'+reeks.map(k=>`<button type="button" data-p="${k}" style="--k:${P[k].k}">${P[k].n}</button>`).join('');
+$('producten').addEventListener('click',e=>{const k=e.target.dataset.p;if(k)kies(k)});
+$('vlakken').addEventListener('click',e=>{const n=e.target.textContent,h=e.target.tagName==='BUTTON'&&HOEK(n);if(!h)return;druknop(n);
+  let a=h[0];while(a-az>Math.PI)a-=2*Math.PI;while(a-az<-Math.PI)a+=2*Math.PI;
+  zoom=1;doelK=[a,h[1]];if(plat())doelV=1;if(stil){[az,el]=doelK;vouw=1;doelK=doelV=null;$('vouw').value=1;if(plat())P[nu].o.zet(1)}start()});
+$('vouw').addEventListener('input',e=>{vouw=+e.target.value;doelV=null;if(vouw<.5&&!doelK){doelK=[0,0];druknop('');if(stil){az=el=0;doelK=null}}P[nu].o.zet(vouw);start()});
+$('kaart').addEventListener('change',e=>{kaart.visible=e.target.checked;start()});
+const vingers=new Map();let knijp=0;
+canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);vingers.set(e.pointerId,[e.clientX,e.clientY]);doelK=null;knijp=0});
+canvas.addEventListener('pointermove',e=>{const v=vingers.get(e.pointerId);if(!v)return;
+  if(vingers.size===1){az-=(e.clientX-v[0])*.008;el=Math.max(-1.5,Math.min(1.5,el+(e.clientY-v[1])*.008));druknop('')}
+  vingers.set(e.pointerId,[e.clientX,e.clientY]);
+  if(vingers.size===2){const[a,b]=[...vingers.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(knijp)zoom=Math.max(.6,Math.min(6,zoom*d/knijp));knijp=d}
+  start()});
+for(const n of['pointerup','pointercancel'])canvas.addEventListener(n,e=>{vingers.delete(e.pointerId);knijp=0});
+canvas.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoom=Math.max(.6,Math.min(6,zoom*Math.exp(-e.deltaY*.0015)));start()},{passive:false});
+const maat=new ResizeObserver(()=>start());maat.observe(canvas);
+kies(P[new URLSearchParams(location.search).get('p')]?new URLSearchParams(location.search).get('p'):'reeks');
+}
+}
+</script></body></html>
