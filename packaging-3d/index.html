@@ -37,7 +37,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
 <label id="lkaart" for="kaart"><input id="kaart" type="checkbox"> Bankkaart ernaast</label>
 </footer>
 <script src="three.min.js"></script>
-<script src="balance.js?v=2.11"></script><script src="metabolism.js?v=2.11"></script><script src="resilience.js?v=2.11"></script><script src="hair.js?v=2.11"></script><script src="wrap.js?v=2.11"></script><script src="sticker.js?v=2.11"></script><script src="sleep.js?v=2.11"></script><script src="sachetv.js?v=2.11"></script><script src="sacheta.js?v=2.11"></script><script src="cycle.js?v=2.11"></script><script src="luikv.js?v=2.11"></script><script src="luika.js?v=2.11"></script><script src="sluit.js?v=2.11"></script>
+<script src="balance.js?v=2.12"></script><script src="metabolism.js?v=2.12"></script><script src="resilience.js?v=2.12"></script><script src="hair.js?v=2.12"></script><script src="wrap.js?v=2.12"></script><script src="sticker.js?v=2.12"></script><script src="sleep.js?v=2.12"></script><script src="sachetv.js?v=2.12"></script><script src="sacheta.js?v=2.12"></script><script src="cycle.js?v=2.12"></script><script src="luikv.js?v=2.12"></script><script src="luika.js?v=2.12"></script><script src="sluit.js?v=2.12"></script>
 <script>
 {
 const $=i=>document.getElementById(i),T=window.THREE,B=window.OPMAAK,meld=$('melding');
@@ -149,13 +149,14 @@ function maakCycle(){
   const doos=new T.Mesh(new T.BoxGeometry(W-1,H-.4,D-3),new T.MeshStandardMaterial({color:0xc6b8da,roughness:.8}));doos.position.z=-D/2+.6;net.add(doos);
   const sch=schaduw(W,D);sch.position.y=-H/2-.4;buiten.add(sch);
   const zelf={g:buiten,W,H,D,def:{vel:[290,150]},open:0,zet(t){
-    // t: 0 plat met de accordeon al op de achterwand, dan sluit de wikkel, dan gaat de lip in de gleuf en komt de sticker erop
-    const w=deel(t,0,.72)*Q,f=deel(t,0,.72),l=zelf.open?0:Math.PI,k=zelf.open?0:deel(t,.74,.92),z=zelf.open?0:deel(t,.92,1);
+    // t: 1 dicht. Terug naar 0 in een beweging: sticker los, lip uit de gleuf, wikkel open en de accordeon waaiert mee uit tot een strook
+    const f=deel(t,.22,.84),w=f*Q,u=zelf.open?0:1-deel(t,.02,.62),k=zelf.open?0:deel(t,.8,.93),z=zelf.open?0:deel(t,.93,1);
+    const l=zelf.open?0:Math.PI*Math.min(1,2-2*u),p0=zelf.open===2?-Math.PI:-Math.PI*u;
     bel.rotation.y=ach.rotation.y=-w;zorg.rotation.y=flap.rotation.y=w;flap.position.x=D-f;
     acc.position.set(-W,0,.5);
-    L.forEach((g,i)=>{g.rotation.y=i?(i%2?-1:1)*l:(zelf.open===2?-Math.PI:0);g.position.z=i?(i%2?1:-1)*.4*(l/Math.PI):0});
+    L.forEach((g,i)=>{g.rotation.y=i?(i%2?-1:1)*l:p0;g.position.z=i?(i%2?1:-1)*.4*(l/Math.PI):0});
     lip.rotation.y=zelf.open?0:w-.75*f*(1-k);punt.visible=k<.98;zegel.visible=z>.01;zegel.material.opacity=z;zegel.scale.setScalar(1+.5*(1-z));
-    net.position.set((1-f)*32.5,0,D/2*f);sch.material.opacity=.55*deel(t,.6,.9)}};
+    const r=1-(1-u)*(1-u);zelf.def.vel[0]=290+420*r;net.position.set((1-f)*32.5+209*r,0,D/2*f);sch.material.opacity=.55*deel(t,.7,.95)}};
   return zelf;
 }
 const P={
