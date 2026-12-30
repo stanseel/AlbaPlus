@@ -2,7 +2,7 @@
 <html lang="nl"><head><meta charset="utf-8"><title>Alba+ verpakkingen in 3D</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://use.typekit.net/pxh1lom.css">
-<meta name="description" content="Draaibare 3D-mockups van de Alba+ verpakkingen: de dozen Balance, Metabolism, Resilience, Hair en Sleep, het bruine potje van Hair, het sachet van Sleep en Cycle met uitklapluiken. Je kiest een product of de hele reeks, draait het, springt naar elk vlak en vouwt de platte kapvorm met een schuif tot een doos. Zachte productkleuren op een lichte achtergrond.">
+<meta name="description" content="Draaibare 3D-mockups van de Alba+ verpakkingen: de dozen Balance, Metabolism, Resilience, Hair en Sleep, het bruine potje van Hair, het sachet van Sleep en Cycle met een accordeon op de wikkel. Je kiest een product of de hele reeks, draait het, springt naar elk vlak en vouwt de platte kapvorm met een schuif tot een doos. Zachte productkleuren op een lichte achtergrond.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light;--bg:transparent;--ink:#213240}
@@ -36,7 +36,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
 <label id="lkaart" for="kaart"><input id="kaart" type="checkbox"> Bankkaart ernaast</label>
 </footer>
 <script src="three.min.js"></script>
-<script src="balance.js?v=2.7"></script><script src="metabolism.js?v=2.7"></script><script src="resilience.js?v=2.7"></script><script src="hair.js?v=2.7"></script><script src="wrap.js?v=2.7"></script><script src="sticker.js?v=2.7"></script><script src="sleep.js?v=2.7"></script><script src="sachetv.js?v=2.7"></script><script src="sacheta.js?v=2.7"></script><script src="cycle.js?v=2.7"></script><script src="luikv.js?v=2.7"></script><script src="luika.js?v=2.7"></script>
+<script src="balance.js?v=2.8"></script><script src="metabolism.js?v=2.8"></script><script src="resilience.js?v=2.8"></script><script src="hair.js?v=2.8"></script><script src="wrap.js?v=2.8"></script><script src="sticker.js?v=2.8"></script><script src="sleep.js?v=2.8"></script><script src="sachetv.js?v=2.8"></script><script src="sacheta.js?v=2.8"></script><script src="cycle.js?v=2.8"></script><script src="luikv.js?v=2.8"></script><script src="luika.js?v=2.8"></script>
 <script>
 {
 const $=i=>document.getElementById(i),T=window.THREE,B=window.OPMAAK,meld=$('melding');
@@ -122,7 +122,7 @@ function maakSachet(){
   const sch=schaduw(70,6);sch.position.y=-H/2-.4;g.add(sch);
   return{g,W,H,D:6,zet(){}};
 }
-// Cycle: banderol rond een harde doos, met vier luiken die onder de achterkant uitklappen
+// Cycle: gesloten wikkel rond een harde doos, met een accordeon op de achterwand
 function maakCycle(){
   const W=80,D=48,H=125,buiten=new T.Group(),net=new T.Group();buiten.add(net);
   const mw=new T.MeshStandardMaterial({map:textuur(B.cycle),roughness:.85}),mv=new T.MeshStandardMaterial({map:textuur(B.luikv),roughness:.85}),ma=new T.MeshStandardMaterial({map:textuur(B.luika),roughness:.85});
@@ -135,14 +135,17 @@ function maakCycle(){
     g.add(new T.Mesh(om,achter!==undefined?ma:new T.MeshStandardMaterial({color:0xfbf8f3,roughness:.95})));
     const l=new T.LineLoop(new T.BufferGeometry().setFromPoints([[0,-H/2],[kant*b,-H/2],[kant*b,H/2],[0,H/2]].map(p=>new T.Vector3(p[0],p[1],.05))),rand);g.add(l);return g};
   const voor=vlak(net,-W/2,1,W,mw,128,271),bel=vlak(net,-W/2,-1,D,mw,80,271),ach=vlak(bel,-D,-1,W,mw,0,271),zorg=vlak(net,W/2,1,D,mw,208,271),flap=vlak(zorg,D,1,15,mw,256,271);
-  const L=[];let o=ach;for(let i=0;i<4;i++){o=vlak(o,-W,-1,W,mv,(3-i)*W,320,i*W);L.push(o)}
-  const doos=new T.Mesh(new T.BoxGeometry(W-1,H-.4,D-4),new T.MeshStandardMaterial({color:0xc6b8da,roughness:.8}));doos.position.z=-D/2+.6;net.add(doos);
+  // Accordeon: vijf vlakken, met een lijmstrook vast op de linkerrand van de achterwand
+  const acc=new T.Group();ach.add(acc);const L=[];let o=acc;for(let i=0;i<5;i++){o=vlak(o,i?W:0,1,W,mv,i*W,400,(4-i)*W);L.push(o)}
+  const doos=new T.Mesh(new T.BoxGeometry(W-1,H-.4,D-3),new T.MeshStandardMaterial({color:0xc6b8da,roughness:.8}));doos.position.z=-D/2+.6;net.add(doos);
   const sch=schaduw(W,D);sch.position.y=-H/2-.4;buiten.add(sch);
-  const zelf={g:buiten,W,H,D,def:{vel:[591,150]},open:0,zet(t){
-    const w=deel(t,.35,1)*Q,l=zelf.open?0:Math.PI*deel(t,0,.42);
-    bel.rotation.y=ach.rotation.y=-w;zorg.rotation.y=flap.rotation.y=w;flap.position.x=D-1.9*deel(t,.35,1);
-    L.forEach((g,i)=>{g.rotation.y=(i%2?1:-1)*l;g.position.z=(i%2?1:-1)*.35*(l/Math.PI)});
-    const f=deel(t,.35,1);net.position.set((1-f)*192.5,0,D/2*f);sch.material.opacity=.55*deel(t,.9,1)}};
+  const zelf={g:buiten,W,H,D,def:{vel:[425,290]},open:0,zet(t){
+    // t: 0 plat, eerst vouwt de accordeon, dan schuift hij op de achterwand, dan sluit de wikkel
+    const w=deel(t,.45,1)*Q,l=zelf.open?0:Math.PI*deel(t,0,.27),s=deel(t,.25,.47);
+    bel.rotation.y=ach.rotation.y=-w;zorg.rotation.y=flap.rotation.y=w;flap.position.x=D-1*deel(t,.45,1);
+    acc.position.set(-W-64.5*(1-s),145*(1-s),.5);
+    L.forEach((g,i)=>{g.rotation.y=i?(i%2?-1:1)*l:(zelf.open===2?-Math.PI:0);g.position.z=i?(i%2?1:-1)*.4*(l/Math.PI):0});
+    const f=deel(t,.45,1);net.position.set((1-f)*32.5,-72.5*(1-s),D/2*f);sch.material.opacity=.55*deel(t,.9,1)}};
   return zelf;
 }
 const P={
@@ -153,7 +156,7 @@ const P={
  potje:{n:'Hair potje',k:'#6d3214',m:'Potje Ø 58,5 mm, etiket 190 × 70 mm op transparante folie. Datum en lot op een bodemsticker van 35 mm. Vorm en dop zijn een benadering.',o:maakPotje()},
  sleep:{n:'Sleep doos',k:'#F1DFB8',m:'80 × 100 × 125 mm, eigen inschatting voor 30 sachets',o:maakDoos(blister(100),B.sleep)},
  sachet:{n:'Sleep sachet',k:'#F1DFB8',m:'70 × 115 mm, eigen inschatting. Sjabloon volgt.',o:maakSachet()},
- cycle:{n:'Cycle',k:'#D3C8E3',m:'Banderol rond een harde doos van 80 × 48 × 125 mm, met vier uitklapluiken. Voorlopige visual, geen productievoorstel.',o:maakCycle()}};
+ cycle:{n:'Cycle',k:'#D3C8E3',m:'Gesloten wikkel rond een harde doos van 80 × 48 × 125 mm, met een accordeon op de achterkant. Voorlopige visual.',o:maakCycle()}};
 const reeks=Object.keys(P);for(const k of reeks)scene.add(P[k].o.g);
 // Bankkaart, 85,6 x 54 mm
 const ks=new T.Shape(),kb=42.8,kh=27,kr=3.2;ks.moveTo(-kb+kr,-kh);ks.lineTo(kb-kr,-kh);ks.quadraticCurveTo(kb,-kh,kb,-kh+kr);ks.lineTo(kb,kh-kr);ks.quadraticCurveTo(kb,kh,kb-kr,kh);ks.lineTo(-kb+kr,kh);ks.quadraticCurveTo(-kb,kh,-kb,kh-kr);ks.lineTo(-kb,-kh+kr);ks.quadraticCurveTo(-kb,-kh,-kb+kr,-kh);
@@ -168,17 +171,17 @@ function kies(k){
   for(const q of reeks){const o=P[q].o;o.g.visible=k==='reeks'||k===q;o.g.position.set(0,0,0);if(k==='reeks'){o.g.position.set(x+o.W/2,(o.H-125)/2,42-o.D/2);x+=o.W+gat}o.zet(1)}
   $('lvouw').hidden=!plat();$('lkaart').hidden=k!=='reeks';kaart.visible=k==='reeks'&&$('kaart').checked;$('maat').textContent=k==='reeks'?'':P[k].m;
   document.querySelectorAll('#producten button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===k));
-  const z=k==='potje'?['Overzicht','Voorkant','Links','Achterkant','Rechts','Bovenaan','Bodem']:k==='reeks'?['Overzicht','Voorkant','Achterkant','Bovenaan']:k==='sachet'?['Overzicht','Voorkant','Achterkant']:k==='cycle'?['Overzicht','Voorkant','Belofte','Achterkant','Zorg','Luiken','Ingrediënten']:['Overzicht','Voorkant','Belofte','Achterkant','Zorg','Deksel','Bodem'];
+  const z=k==='potje'?['Overzicht','Voorkant','Links','Achterkant','Rechts','Bovenaan','Bodem']:k==='reeks'?['Overzicht','Voorkant','Achterkant','Bovenaan']:k==='sachet'?['Overzicht','Voorkant','Achterkant']:k==='cycle'?['Overzicht','Voorkant','Belofte','Achterkant','Zorg','Accordeon','Ingrediënten']:['Overzicht','Voorkant','Belofte','Achterkant','Zorg','Deksel','Bodem'];
   $('vlakken').innerHTML=z.map(n=>`<button type="button">${n}</button>`).join('');druknop('Overzicht');
   const h=HOEK('Overzicht');az=h[0];el=h[1];doelK=null;start();
 }
-const HOEK=n=>({Overzicht:nu==='reeks'?[-.35,.16]:nu==='potje'?[-.12,.14]:[-.55,.28],Voorkant:[0,0],Belofte:[-Q,0],Links:[-Q,0],Achterkant:[Math.PI,0],Zorg:[Q,0],Rechts:[Q,0],Deksel:[0,1.5],Bovenaan:[0,nu==='reeks'?.9:1.5],Bodem:[0,-1.5],Luiken:[Math.PI,.06],'Ingrediënten':[0,.06]})[n];
+const HOEK=n=>({Overzicht:nu==='reeks'?[-.35,.16]:nu==='potje'?[-.12,.14]:[-.55,.28],Voorkant:[0,0],Belofte:[-Q,0],Links:[-Q,0],Achterkant:[Math.PI,0],Zorg:[Q,0],Rechts:[Q,0],Deksel:[0,1.5],Bovenaan:[0,nu==='reeks'?.9:1.5],Bodem:[0,-1.5],Accordeon:[Math.PI,.06],'Ingrediënten':[Math.PI,.06]})[n];
 function teken(){
   const b=canvas.clientWidth,h=canvas.clientHeight;if(!b||!h)return;
   r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.setSize(b,h,false);cam.aspect=b/h;
   const t=Math.tan(cam.fov*Math.PI/360),K=kaart.visible;let hoog,breed,diep=42,kx=0;
   if(nu==='reeks'){const c=Math.abs(Math.cos(az));hoog=175;breed=breedte*c+130*(1-c)+(K?110:18)+90*Math.abs(Math.sin(el));diep=45+breedte/2*Math.abs(Math.sin(az));kx=K?45:0;kaart.position.set(breedte/2+62,-62.5,30)}
-  else{const o=P[nu].o,f=plat()?deel(vouw,.62,1):1,vel=o.def?o.def.vel:[0,0];hoog=(1-f)*vel[1]*1.09+f*(o.H*1.33)*(K?1.25:1);breed=(1-f)*vel[0]*1.06+f*150*(K?1.75:1);diep=f*o.D/2;kx=K?26*f:0;if(nu==='cycle'&&o.open){hoog=o.H*1.33;breed=436;kx=160;diep=26}kaart.position.set(o.W/2+60,-o.H/2,46)}
+  else{const o=P[nu].o,f=plat()?deel(vouw,.62,1):1,vel=o.def?o.def.vel:[0,0];hoog=(1-f)*vel[1]*1.09+f*(o.H*1.33)*(K?1.25:1);breed=(1-f)*vel[0]*1.06+f*150*(K?1.75:1);diep=f*o.D/2;kx=K?26*f:0;if(nu==='cycle'&&o.open){hoog=o.H*1.33;breed=o.open===2?516:436;kx=o.open===2?200:-160;diep=26}kaart.position.set(o.W/2+60,-o.H/2,46)}
   const a=Math.max(hoog,breed/cam.aspect)/(2*t)/zoom+diep;
   cam.position.set(Math.sin(az)*Math.cos(el)*a+kx,Math.sin(el)*a,Math.cos(az)*Math.cos(el)*a);
   const la=az-.25;zon.position.set(Math.sin(la)*300,el<-.3?-200:300,Math.cos(la)*330);
@@ -195,7 +198,7 @@ const stil=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function druknop(n){document.querySelectorAll('#vlakken button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===n))}
 $('producten').innerHTML=reeks.map(k=>`<button type="button" data-p="${k}" style="--k:${P[k].k}">${P[k].n}</button>`).join('')+'<button type="button" data-p="reeks">Alles</button>';
 $('producten').addEventListener('click',e=>{const k=e.target.dataset.p;if(k)kies(k)});
-$('vlakken').addEventListener('click',e=>{const n=e.target.textContent,h=e.target.tagName==='BUTTON'&&HOEK(n);if(!h)return;druknop(n);P.cycle.o.open=nu==='cycle'&&(n==='Luiken'||n==='Ingrediënten')?1:0;if(nu==='cycle')P.cycle.o.zet(vouw);
+$('vlakken').addEventListener('click',e=>{const n=e.target.textContent,h=e.target.tagName==='BUTTON'&&HOEK(n);if(!h)return;druknop(n);P.cycle.o.open=nu==='cycle'&&n==='Accordeon'?1:nu==='cycle'&&n==='Ingrediënten'?2:0;if(nu==='cycle')P.cycle.o.zet(vouw);
   let a=h[0];while(a-az>Math.PI)a-=2*Math.PI;while(a-az<-Math.PI)a+=2*Math.PI;
   zoom=1;doelK=[a,h[1]];if(plat())doelV=1;if(stil){[az,el]=doelK;vouw=1;doelK=doelV=null;$('vouw').value=1;if(plat())P[nu].o.zet(1)}start()});
 $('vouw').addEventListener('input',e=>{vouw=+e.target.value;doelV=null;if(P.cycle.o.open){P.cycle.o.open=0;druknop('')}if(vouw<.5&&!doelK){doelK=[0,0];druknop('');if(stil){az=el=0;doelK=null}}P[nu].o.zet(vouw);start()});
