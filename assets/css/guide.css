@@ -442,7 +442,7 @@ em.lk { font-style: italic; }
 .product-colours { margin-top: 64px; }
 .product-colours h3 { font-family: var(--font-sans); font-size: 24px; font-weight: 600; margin-bottom: 10px; }
 .product-colours > p { color: var(--muted); max-width: 640px; margin-bottom: 28px; }
-.swatches-product { grid-template-columns: repeat(5, 1fr); }
+.swatches-product { grid-template-columns: repeat(3, 1fr); }
 .swatches-product .colour-swatch { height: 170px; padding-inline: 18px; }
 .swatches-product .colour-swatch > span { font-size: 17px; }
 #packaging .guide-section-heading a { text-decoration: underline; text-underline-offset: 3px; }
